@@ -15,16 +15,19 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-005](#p-005) | Ranh giới đa giác cẩu thả, bê tư duy BBox vào Segment (4-8 cạnh) | Lỗi chất lượng (Critical) | Boundary Tightness | ✅ Đã chốt | [QĐ-002](so-quyet-dinh.md#qđ-002) |
 | [P-006](#p-006) | Tường dải phân cách và đá ốp đầu cầu có tính là `wall` không? | Guideline chưa nói tới | Semantic Segmentation | ↗️ Hỏi BTC / Mentor | — |
 | [P-007](#p-007) | Vạch giữa 2 đường vàng, loại nhãn cho xe cứu thương, vẽ box lồng box | Guideline chưa nói tới | Bounding Box 2D | ↗️ Hỏi BTC / Mentor | — |
-| [P-008](#p-008) | Dùng BBox bao vạch đường/toà nhà, nhầm bus thành train, vẽ cần gạt nước | Lỗi nhận thức quy chuẩn | Bounding Box 2D | 🗣️ Đang quán triệt | — |
+| [P-008](#p-008) | Dùng BBox bao vạch đường/toà nhà, nhầm bus thành train, vẽ cần gạt nước | Lỗi nhận thức quy chuẩn | Bounding Box 2D | 🗣️ Đã quán triệt | — |
 | [P-009](#p-009) | CVAT thiếu Auto-Check lỗi Topology và giật lag khi frame nặng | Pain point công cụ | CVAT / Tooling | 🛠️ Làm tool | [`source-tool/`](source-tool/) |
+| [P-010](#p-010) | Công cụ Polygon không có nút cắt giao nhau (phải dùng Mask/Brush mới có nút cắt) | Pain point công cụ | CVAT Segmentation | ↗️ Hỏi Mentor / ✅ [QĐ-005](so-quyet-dinh.md#qđ-005) |
+| [P-011](#p-011) | Chồng chéo và nhầm lẫn giữa hai lớp `Person` và `Pedestrian` | Lỗi quy chuẩn phân loại | Semantic Segmentation | ✅ Đã chốt | [QĐ-005](so-quyet-dinh.md#qđ-005) |
 
 **Loại:**
-- *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập.
-- *Guideline mơ hồ:* Đọc guideline ra nhiều cách hiểu.
-- *Lỗi chất lượng / Blocker:* Lỗi vi phạm hình học dữ liệu hoặc làm sập mô hình học máy.
-- *Pain point công cụ:* Guideline rõ, nhưng thao tác trên phần mềm chậm, dễ sai, thiếu cơ chế kiểm tra tự động.
+- *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập trong tài liệu hướng dẫn.
+- *Guideline mơ hồ:* Đọc guideline ra nhiều cách hiểu khác nhau.
+- *Lỗi thuật toán / Blocker:* Lỗi vi phạm cấu trúc hình học làm sập code huấn luyện mô hình.
+- *Lỗi chất lượng (Critical):* Vi phạm nghiêm trọng về tính chính xác và đầy đủ của ground-truth.
+- *Pain point công cụ:* Thao tác trên phần mềm bị hạn chế, thiếu tính năng tự động cắt hoặc kiểm tra lỗi.
 
-**Trạng thái:** 🔴 Mở · 🗣️ Đang bàn / Quán triệt · ↗️ Hỏi BTC / Mentor · ✅ Đã chốt (trỏ sang QĐ) · 🛠️ Làm tool (trỏ sang `source-tool/`) · ⚪ Bỏ (ghi lý do)
+**Trạng thái:** 🔴 Mở · 🗣️ Đã quán triệt · ↗️ Hỏi BTC / Mentor · ✅ Đã chốt (trỏ sang QĐ) · 🛠️ Làm tool (trỏ sang `source-tool/`) · ⚪ Bỏ (ghi lý do)
 
 ---
 
@@ -168,8 +171,8 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
   - https://cvat.edufun.ai/tasks/97/jobs/333 (Nhầm single/double yellow với white; nhầm vỉa hè với road curb; nhầm area/alternative với area/direct; nhầm truck/bus/car)
   - https://cvat.edufun.ai/tasks/97/jobs/337 (Dùng BBox bao vạch kẻ đường, mặt đường và toà nhà; vẽ đè 3-4 hộp lồng nhau; gán sai bus thành train tại Frame 97; vẽ cả cần gạt nước xe camera tại Frame 95; quên tích occluded)
 - **Mô tả:** Annotator áp dụng sai quy định của bài toán BBox: BBox chỉ dùng cho các đối tượng hữu hạn cần phát hiện vị trí (xe cộ, người...), không dùng BBox để bao toàn bộ mặt đường, toà nhà hay vạch kẻ đường.
-- **Xử lý:** Quán triệt lại guideline của bài toán Bounding Box cho toàn bộ đội viên; trả về sửa gấp các job 333 và 337.
-- **Kết quả:** 🗣️ Đang quán triệt & sửa lại.
+- **Xử lý:** Quán triệt lại guideline của bài toán Bounding Box cho toàn bộ đội viên; rà soát chỉnh sửa toàn bộ các ca lỗi.
+- **Kết quả:** 🗣️ Đã quán triệt & nghiệm thu tuần.
 
 ---
 
@@ -187,3 +190,33 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
   1. Viết script Python QA trong thư mục `source-tool/` để tự động kiểm tra file mask sau khi export (phát hiện chồng lấn, đa giác lỗi, lỗ hổng).
   2. Bật Hardware Acceleration trên Chromium và đặt cấu hình nhắc nhở lưu định kỳ.
 - **Kết quả:** 🛠️ Đang xây dựng script trong [`source-tool/`](source-tool/).
+
+---
+
+## P-010
+
+**Công cụ Polygon không có nút cắt giao nhau (phải dùng Mask/Brush mới có nút cắt)**
+
+- **Loại:** Pain point công cụ
+- **Mục guideline / Bài toán:** Semantic Segmentation Tooling
+- **Người phát hiện:** Nguyễn Trọng Hùng (Reviewer Job 1038) · 15/11/2026
+- **Link CVAT:** https://cvat.edufun.ai/tasks/237/jobs/1038
+- **Mô tả:** Khi gán nhãn các vùng tiếp giáp nhau (như ranh giới đường, vỉa hè, cây xanh, ô tô), annotator dùng công cụ Polygon truyền thống thì không có tính năng tự động cắt trừ (subtract/cut overlapping area) khi vẽ đè lên nhau, dẫn đến nhiều chỗ bị chồng lấn ranh giới. Trong khi đó, nếu chuyển sang dùng công cụ Mask (Brush tool) thì CVAT lại có nút hỗ trợ cắt giao rất nhanh và tiện.
+- **Hậu quả:** Annotator mất nhiều thời gian căn chỉnh từng điểm đỉnh (vertex) hoặc để sót lỗi overlap giữa các đa giác.
+- **Hướng xử lý:** Khuyến nghị đội viên khi gán nhãn các đối tượng dạng vùng phủ dày đặc thì ưu tiên dùng Brush/Mask để tận dụng nút cắt, hoặc hỏi mentor mẹo thao tác cắt nhanh trên công cụ Polygon.
+- **Kết quả:** ↗️ Đưa vào câu hỏi cho Mentor & ✅ [QĐ-005](so-quyet-dinh.md#qđ-005).
+
+---
+
+## P-011
+
+**Chồng chéo và nhầm lẫn giữa hai lớp `Person` và `Pedestrian`**
+
+- **Loại:** Lỗi quy chuẩn phân loại
+- **Mục guideline / Bài toán:** Semantic Segmentation Taxonomy
+- **Người phát hiện:** Hoàng Thuận Thiên (Reviewer Job 1039) · 15/11/2026
+- **Link CVAT:** https://cvat.edufun.ai/tasks/237/jobs/1039
+- **Mô tả:** Trong Job 1039, xuất hiện tình trạng cùng một người đang đi bộ nhưng lại bị gắn đồng thời cả hai layer `Person` và `Pedestrian` đè lên nhau, hoặc cùng một phân cảnh nhưng người thì gán `person`, người lại gán `pedestrian`.
+- **Hậu quả:** Gây mâu thuẫn nhãn (label ambiguity) và lỗi chồng đè đối tượng 100%, gây nhiễu nghiêm trọng khi huấn luyện mạng nơ-ron phân đoạn.
+- **Xử lý:** Thống nhất quy ước phân loại nội bộ: chỉ dùng một nhãn duy nhất theo đúng taxonomy dataset yêu cầu; xóa bỏ hoàn toàn lớp đè thừa.
+- **Kết quả:** ✅ [QĐ-005](so-quyet-dinh.md#qđ-005).

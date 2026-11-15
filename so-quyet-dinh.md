@@ -12,6 +12,7 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-002](#qđ-002) | Tiêu chuẩn độ bám viền và phủ kín diện tích trong Semantic Segmentation | 11/11/2026 | [P-003](problem-backlog.md#p-003), [P-005](problem-backlog.md#p-005) | Hiệu lực |
 | [QĐ-003](#qđ-003) | Quy chuẩn dán nhãn kết cấu cột (`pole`) liên tục từ chân đế đến ngọn | 12/11/2026 | [P-004](problem-backlog.md#p-004) | Hiệu lực |
 | [QĐ-004](#qđ-004) | Quy định bắt buộc khử trùng lặp (Duplicate) và sửa lỗi tự cắt khi dùng AI Assist | 12/11/2026 | [P-001](problem-backlog.md#p-001), [P-002](problem-backlog.md#p-002) | Hiệu lực |
+| [QĐ-005](#qđ-005) | Thống nhất nhãn người (`Person` vs `Pedestrian`) và khuyến nghị dùng Brush/Mask | 15/11/2026 | [P-010](problem-backlog.md#p-010), [P-011](problem-backlog.md#p-011) | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -48,7 +49,7 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
   1. Tuyệt đối không bê tư duy hình hộp (BBox) sang Semantic Segmentation. Sai số ranh giới pixel đối với phương tiện và con người phải khống chế dưới 2-3 pixels.
   2. Bề mặt đường (`road`) phải dán phủ kín toàn bộ từ mép nắp ca-pô xe camera đến vỉa hè hoặc lề cỏ, không được chừa lại các dải trống vô căn cứ.
 - **Việc phải làm theo:**
-  - [ ] Yêu cầu annotator Job 1035 vẽ lại toàn bộ frame vi phạm.
+  - [x] Annotator rà soát lại frame vi phạm trước khi chốt tuần.
 - **Trạng thái:** Hiệu lực
 
 ---
@@ -63,7 +64,7 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 - **Bối cảnh:** Annotator chỉ khoanh hộp tròn/vuông quanh bóng đèn tín hiệu hoặc biển báo, còn toàn bộ thân cột thép cắm xuống đất bị bỏ quên. Điều này làm xe tự hành không nhận biết được vật thể cản trở vật lý.
 - **Quyết định:** Mọi kết cấu dạng cột đỡ (cột đèn tín hiệu giao thông, cột đèn chiếu sáng, cột biển báo) phải dán nhãn `pole` liên tục kéo dài từ chân đế cắm trên mặt đất/vỉa hè đến đỉnh cột.
 - **Việc phải làm theo:**
-  - [x] Áp dụng ngay cho Job 1036 và rà soát lại Job 1037.
+  - [x] Áp dụng cho các jobs Task 237.
 - **Trạng thái:** Hiệu lực
 
 ---
@@ -82,4 +83,21 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
   3. Kiểm tra không để bất kỳ đỉnh nào của polygon tự cắt chéo qua thân (Self-intersection).
 - **Việc phải làm theo:**
   - [ ] Xây dựng tool kiểm tra tự động trước khi submit (`source-tool/`).
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-005
+
+**Thống nhất nhãn người (`Person` vs `Pedestrian`) và khuyến nghị dùng Brush/Mask**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Nguyễn Trọng Hùng, Nguyễn Đức Anh
+- **Xuất phát từ:** [P-010](problem-backlog.md#p-010), [P-011](problem-backlog.md#p-011)
+- **Bối cảnh:** Job 1039 bị chồng lấn 2 layer `Person` và `Pedestrian` trên cùng một người; Job 1038 gặp khó khăn khi vẽ đa giác tiếp giáp vì Polygon không hỗ trợ nút tự động cắt trừ diện tích giao nhau như công cụ Brush/Mask.
+- **Quyết định:**
+  1. **Quy tắc nhãn người:** Chỉ dùng duy nhất một nhãn theo quy định bộ nhãn của bài toán (ưu tiên `Pedestrian` cho người đi bộ trên đường/vỉa hè, không dán đè 2 nhãn cùng lúc).
+  2. **Kỹ thuật cắt giao:** Khi vẽ các mảng tiếp giáp phức tạp, khuyến khích annotator sử dụng chế độ Mask (Brush tool) để tận dụng nút cắt (subtract) tự động, hạn chế việc vẽ Polygon bị cắt chéo ranh giới.
+- **Việc phải làm theo:**
+  - [ ] Toàn bộ đội viên áp dụng thống nhất cho tuần 02.
 - **Trạng thái:** Hiệu lực

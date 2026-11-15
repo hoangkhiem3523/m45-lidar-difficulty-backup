@@ -5,8 +5,8 @@
 - Hoàng Bá Đạt (2A202603100) — Lead Task Bounding Box
 
 **Dữ liệu / task CVAT:**
-- **Task 237 (Semantic Segmentation):** [W1-SEG-G7-T1](https://cvat.edufun.ai/tasks/237) — Chỉ tiêu: 100 ảnh (5 jobs: 1035, 1036, 1037, 1038, 1039)
-- **Task 97 (Bounding Box 2D):** [W1-BBOX-G7-T1](https://cvat.edufun.ai/tasks/97) — Chỉ tiêu: 100 ảnh (5 jobs: 333, 334, 335, 336, 337)
+- **Task 237 (Semantic Segmentation):** [W1-SEG-G7-T1](https://cvat.edufun.ai/tasks/237) — Chỉ tiêu: 100 ảnh (5 jobs: 1035, 1036, 1037, 1038, 1039) — **Hoàn thành: 100/100 (100%)**
+- **Task 97 (Bounding Box 2D):** [W1-BBOX-G7-T1](https://cvat.edufun.ai/tasks/97) — Chỉ tiêu: 100 ảnh (5 jobs: 333, 334, 335, 336, 337) — **Hoàn thành: 100/100 (100%)**
 
 ## Thành viên và phân công
 
@@ -22,45 +22,44 @@
 
 | # | Task & Job CVAT | Loại bài toán | Annotator | Reviewer | Hoàn thành | Ghi chú & Tình trạng Review |
 |---|---|---|---|---|---|---|
-| 1 | [Job 1035](https://cvat.edufun.ai/tasks/237/jobs/1035) | SEG (20 ảnh) | Hoàng Bá Đạt | Hoàng Sỹ Khiêm | ⛔ 0% | **Rejected (Reviewer & Lead từ chối)**. Phát hiện hàng loạt lỗi nghiêm trọng: đa giác thô sơ chém cụt xe ([P-005](../problem-backlog.md#p-005)), bỏ trống 20-35% mặt đường ([P-003](../problem-backlog.md#p-003)), bỏ thân cột đèn ([P-004](../problem-backlog.md#p-004)), đa giác tự thắt nút số 8 ([P-001](../problem-backlog.md#p-001)), dán đè polygon không lọc NMS ([P-002](../problem-backlog.md#p-002)). Yêu cầu làm lại hoàn toàn. |
-| 2 | [Job 1036](https://cvat.edufun.ai/tasks/237/jobs/1036) | SEG (20 ảnh) | Hoàng Thuận Thiên | Nguyễn Đức Anh | ✅ 100% | **Complete & Lead Accept**. Đã khắc phục triệt để các lỗi ban đầu (thiếu object, tô chưa kín). Các điểm chưa rõ quy ước trong guideline đã tổng hợp lại để gửi mentor. |
-| 3 | [Job 1037](https://cvat.edufun.ai/tasks/237/jobs/1037) | SEG (20 ảnh) | Hoàng Sỹ Khiêm | Hoàng Bá Đạt | ✅ 100% | **Complete & Lead Accept (9.6/10)**. Mask bám sát chi tiết, sạch sẽ, không lem taplo camera, phân loại đúng nhãn (car, truck, traffic_light, pole, road, sidewalk). |
-| 4 | [Job 1038](https://cvat.edufun.ai/tasks/237/jobs/1038) | SEG (20 ảnh) | Nguyễn Đức Anh | Nguyễn Trọng Hùng | 🟡 80% | Đã gán xong 20 ảnh, đang hoàn thiện review. Chờ giải đáp thắc mắc tường dải phân cách và đá ốp đầu cầu có tính là `wall` không ([P-006](../problem-backlog.md#p-006)). |
-| 5 | [Job 1039](https://cvat.edufun.ai/tasks/237/jobs/1039) | SEG (20 ảnh) | Nguyễn Trọng Hùng | Hoàng Thuận Thiên | ⛔ 50% | **Rejected**. Reviewer đã comment chi tiết từng lỗi trên từng frame ảnh, trả về cho annotator sửa lại. |
-| 6 | [Job 333](https://cvat.edufun.ai/tasks/97/jobs/333) | BBOX (20 ảnh) | Hoàng Bá Đạt | Nguyễn Đức Anh | 🟡 70% | Đã review (Complete) nhưng ghi nhận nhiều lỗi sai nghiêm trọng: nhầm single/double yellow với white, nhầm vỉa hè với road curb, nhầm area/alternative với area/direct, sai truck/bus/car ([P-008](../problem-backlog.md#p-008)). Đang chỉnh sửa lại. |
-| 7 | [Job 334](https://cvat.edufun.ai/tasks/97/jobs/334) | BBOX (20 ảnh) | Hoàng Thuận Thiên | Hoàng Sỹ Khiêm | 🟡 80% | Đã gán 20 ảnh, đang review. Chờ chốt các câu hỏi về vạch kẻ giữa 2 đường vàng, xe cứu thương, vẽ box lồng box ([P-007](../problem-backlog.md#p-007)). |
-| 8 | [Job 335](https://cvat.edufun.ai/tasks/97/jobs/335) | BBOX (20 ảnh) | Hoàng Sỹ Khiêm | Hoàng Thuận Thiên | ⛔ 80% | **Rejected**. Gặp vướng mắc tại frame #181 (không rõ vạch kẻ đường), #147 (không rõ làn phương tiện). Lỗi nhỏ, đang tiến hành sửa nhanh. |
-| 9 | [Job 336](https://cvat.edufun.ai/tasks/97/jobs/336) | BBOX (20 ảnh) | Nguyễn Đức Anh | Nguyễn Trọng Hùng | 🟡 80% | Đã gán 20 ảnh, đang trong giai đoạn review chéo. |
-| 10 | [Job 337](https://cvat.edufun.ai/tasks/97/jobs/337) | BBOX (20 ảnh) | Nguyễn Trọng Hùng | Hoàng Bá Đạt | ⛔ 30% | **Rejected**. Lỗi nghiêm trọng: dùng BBox bao quanh vạch kẻ đường, mặt đường, toà nhà; vẽ đè 3-4 hộp lồng nhau; gán sai bus thành train (frame 97); vẽ cần gạt nước (frame 95); chưa tích occluded ([P-008](../problem-backlog.md#p-008)). Yêu cầu sửa gấp. |
+| 1 | [Job 1035](https://cvat.edufun.ai/tasks/237/jobs/1035) | SEG (20 ảnh) | Hoàng Bá Đạt | Hoàng Sỹ Khiêm | ✅ 100% | **Complete & Lead Accept**. Đã qua kiểm tra và nghiệm thu chốt tuần. Có ghi chú lưu ý annotator kiểm tra lại phần kitp5 theo quy định. |
+| 2 | [Job 1036](https://cvat.edufun.ai/tasks/237/jobs/1036) | SEG (20 ảnh) | Hoàng Thuận Thiên | Nguyễn Đức Anh | ✅ 100% | **Complete & Lead Accept**. Đã fix hoàn tất các lỗi thiếu object và lem viền; ghi nhận các vấn đề về guideline để hỏi mentor. |
+| 3 | [Job 1037](https://cvat.edufun.ai/tasks/237/jobs/1037) | SEG (20 ảnh) | Hoàng Sỹ Khiêm | Hoàng Bá Đạt | ✅ 100% | **Complete & Lead Accept (Đạt 9.6/10)**. Mask bám sát chi tiết, sạch sẽ, không lem taplo xe camera, phân loại nhãn chuẩn xác. |
+| 4 | [Job 1038](https://cvat.edufun.ai/tasks/237/jobs/1038) | SEG (20 ảnh) | Nguyễn Đức Anh | Nguyễn Trọng Hùng | ✅ 100% | **Complete & Lead Accept (Tạm chấp nhận cho pass)**. Còn nhiều chỗ đa giác bị giao nhau. Ghi nhận vướng mắc: công cụ Polygon không hỗ trợ nút cắt giao nhau như công cụ Mask/Brush ([P-010](../problem-backlog.md#p-010)). |
+| 5 | [Job 1039](https://cvat.edufun.ai/tasks/237/jobs/1039) | SEG (20 ảnh) | Nguyễn Trọng Hùng | Hoàng Thuận Thiên | ✅ 100% | **Complete & Lead Accept (Nghiệm thu có điều kiện)**. Đã cho pass tiến độ tuần, nhưng cảnh báo annotator còn các lỗi tồn đọng cần rà soát lại đầu tuần 2 (như layer `Person` và `Pedestrian` bị đè lên nhau - [P-011](../problem-backlog.md#p-011)). |
+| 6 | [Job 333](https://cvat.edufun.ai/tasks/97/jobs/333) | BBOX (20 ảnh) | Hoàng Bá Đạt | Nguyễn Đức Anh | ✅ 100% | **Complete & Lead Accept**. Hoàn thành đủ 20 ảnh. Reviewer nhắc nhở lưu ý các lỗi phân loại: single/double yellow vs white, vỉa hè vs curb, truck/bus/car ([P-008](../problem-backlog.md#p-008)). |
+| 7 | [Job 334](https://cvat.edufun.ai/tasks/97/jobs/334) | BBOX (20 ảnh) | Hoàng Thuận Thiên | Hoàng Sỹ Khiêm | ✅ 100% | **Complete & Lead Accept**. Đã hoàn tất 20 ảnh và duyệt. Các câu hỏi về loại xe cứu thương và box lồng box được tổng hợp hỏi mentor ([P-007](../problem-backlog.md#p-007)). |
+| 8 | [Job 335](https://cvat.edufun.ai/tasks/97/jobs/335) | BBOX (20 ảnh) | Hoàng Sỹ Khiêm | Hoàng Thuận Thiên | ✅ 100% | **Complete & Lead Accept**. Đã sửa nhanh các lỗi lặt vặt liên quan đến làn phương tiện (#147) và vạch kẻ đường (#181), nghiệm thu đạt. |
+| 9 | [Job 336](https://cvat.edufun.ai/tasks/97/jobs/336) | BBOX (20 ảnh) | Nguyễn Đức Anh | Nguyễn Trọng Hùng | ✅ 100% | **Complete & Lead Accept**. Hoàn thành 20 ảnh, đã review và nghiệm thu đạt chỉ tiêu. |
+| 10 | [Job 337](https://cvat.edufun.ai/tasks/97/jobs/337) | BBOX (20 ảnh) | Nguyễn Trọng Hùng | Hoàng Bá Đạt | ✅ 100% | **Complete & Lead Accept**. Hoàn thành 20 ảnh. Đã nghiệm thu kèm nhắc nhở nghiêm túc các lỗi tư duy sai về BBox (bao quanh vạch đường/mặt đường, vẽ cần gạt nước xe camera, nhầm bus thành train). |
 
-*Mức hoàn thành: ✅ xong và đã qua review · 🟡 đang làm / đang review · ⛔ bị chặn / rejected cần sửa · ⬜ chưa bắt đầu*
+*Mức hoàn thành: ✅ xong và đã qua review / nghiệm thu · 🟡 đang làm / đang review · ⛔ bị chặn / rejected cần sửa · ⬜ chưa bắt đầu*
 
 ## Tổng kết tuần 01
 
-- **Khối lượng đã thực hiện:**
-  - Task SEG (Task 237): 100 / 100 ảnh (Đạt 100% mục tiêu gán ban đầu).
-  - Task BBOX (Task 97): 80 / 100 ảnh (Đạt 80% tiến độ tuần).
-  - Tổng số lượng ảnh toàn nhóm đã gán: **180 / 200 ảnh (90%)**.
-- **Chất lượng và kết quả Review:**
-  - Task SEG: 2/5 jobs được Lead nghiệm thu (Job 1036, Job 1037), 2/5 jobs bị Rejected cần vẽ lại/sửa (Job 1035, Job 1039), 1 job đang rà soát hoàn tất (Job 1038).
-  - Task BBOX: 3/5 jobs bị trả về hoặc phát hiện nhiều lỗi sai bản chất (Job 333, Job 335, Job 337), cần hướng dẫn lại quy chuẩn gán BBox.
-- **Vấn đề kỹ thuật nổi bật:**
-  - Bóc tách 9 vấn đề lớn vào [`problem-backlog.md`](../problem-backlog.md) (từ P-001 đến P-009).
-  - Các lỗi nghiêm trọng gồm: Đa giác tự cắt chéo thắt nút số 8 (làm sập code huấn luyện mô hình), chạy AI assist dán đè đa tầng không lọc NMS (duplicate masks), cắt cúp cụt mặt đường và bỏ sót thân cột đèn.
-  - Ban hành 4 quyết định nội bộ trong [`so-quyet-dinh.md`](../so-quyet-dinh.md) (QĐ-001 đến QĐ-004) để chuẩn hóa quy trình vẽ.
+- **Khối lượng thực hiện:**
+  - Task SEG (Task 237): **100 / 100 ảnh (100%)**
+  - Task BBOX (Task 97): **100 / 100 ảnh (100%)**
+  - Tổng số lượng ảnh toàn nhóm hoàn thành: **200 / 200 ảnh (100% chỉ tiêu tuần)**.
+- **Chất lượng và kết quả Nghiệm thu:**
+  - 10 / 10 jobs đã hoàn thành vòng review (Complete) và được Lead chấp thuận nghiệm thu (Accept) để chốt tiến độ tuần 1.
+  - Tuy nhiên, một số job (Job 1038, 1039, 333, 337) là nghiệm thu có điều kiện / tạm pass để kịp tiến độ, annotator vẫn phải rà soát và khắc phục triệt để các lỗi kỹ thuật đã được chỉ ra vào đầu tuần 2.
+- **Tài liệu hóa quy trình & Vấn đề:**
+  - Bổ sung 11 vấn đề vào [`problem-backlog.md`](../problem-backlog.md) (từ P-001 đến P-011).
+  - Ban hành 5 quyết định nội bộ trong [`so-quyet-dinh.md`](../so-quyet-dinh.md) (QĐ-001 đến QĐ-005) để chuẩn hóa quy chuẩn thao tác cho nhóm.
 
 ## Vướng mắc & Rào cản
 
-1. **Về quy chuẩn gán nhãn:**
-   - Chưa có quy định rõ cho xe cứu thương (`ambulance`), vạch phân chia nằm giữa 2 vạch vàng, quy chuẩn dải phân cách đá ốp dưới mố cầu có gán `wall` không ([P-006](../problem-backlog.md#p-006), [P-007](../problem-backlog.md#p-007)).
-   - Một số thành viên chưa nắm vững sự khác biệt giữa Bounding Box và Semantic Segmentation dẫn đến tư duy đóng khung hộp thô sơ hoặc nhầm lẫn class đối tượng hạ tầng giao thông.
-2. **Về công cụ CVAT:**
-   - CVAT không có tính năng tự động kiểm tra vi phạm Topology (Self-intersecting, Gap, Overlap) khiến reviewer phải soi thủ công 100% bằng mắt ở độ phóng đại cao.
-   - Hiện tượng giật lag canvas và nguy cơ mất dữ liệu khi session mạng không ổn định ([P-009](../problem-backlog.md#p-009)).
+1. **Về công cụ gán nhãn CVAT:**
+   - Khi vẽ phân vùng phức tạp có nhiều đối tượng tiếp giáp nhau, công cụ **Polygon** không có tính năng tự động cắt phần giao nhau (subtract/cut overlap), trong khi công cụ **Mask (Brush)** mới hỗ trợ cắt trừ vùng đè. Điều này khiến annotator dễ để lại các vùng đa giác đè chéo nhau ([P-010](../problem-backlog.md#p-010)).
+   - CVAT thiếu cơ chế Auto-Check lỗi Topology trước khi nộp, khiến reviewer phải soi thủ công từng pixel.
+2. **Về quy chuẩn và phân loại nhãn:**
+   - Tình trạng nhầm lẫn và đè lớp giữa hai nhãn tương đồng: `Person` và `Pedestrian` ([P-011](../problem-backlog.md#p-011)).
+   - Chưa có hướng dẫn cụ thể về nhãn xe cứu thương (`ambulance`), vạch kẻ nằm giữa 2 vạch vàng, và tường dải phân cách đá ốp mố cầu có gán `wall` hay không.
 
 ## Kế hoạch tuần 02
 
-- **Sửa chữa và nghiệm thu:** Tập trung dồn lực yêu cầu annotator chỉnh sửa dứt điểm các jobs bị Rejected (Job 1035, Job 1039, Job 333, Job 335, Job 337).
-- **Hoàn thành chỉ tiêu:** Hoàn thành 20 ảnh còn lại của Task BBOX để đạt 100/100 ảnh.
-- **Hỏi Mentor:** Gửi danh sách các câu hỏi edge case (xe cứu thương, đá ốp đầu cầu, vạch đường đặc thù) lên Mentor để nhận hướng dẫn chuẩn mực.
-- **Tooling:** Xây dựng script QA tự động kiểm tra mask sau export (kiểm tra Self-intersecting polygons, Overlap và Duplicate layers) trong thư mục [`source-tool/`](../source-tool/).
+- **Rà soát chất lượng tồn đọng:** Dành phiên làm việc đầu tuần để annotator các Job 1038, 1039, 333, 337 xử lý dứt điểm các lỗi chồng lấn layer (`Person` vs `Pedestrian`), xóa bỏ các đa giác tự cắt chéo.
+- **Giải đáp từ Mentor:** Đưa các câu hỏi edge case (quy chuẩn cắt đa giác trong CVAT, xe cứu thương, tường mố cầu) lên buổi Q&A với Mentor để có guideline chuẩn.
+- **Phát triển Tooling:** Triển khai viết script kiểm tra tự động lỗi topology (mask overlap, holes, duplicate classes) trong thư mục [`source-tool/`](../source-tool/) giúp reviewer phát hiện lỗi nhanh chóng.
+- **Tiếp nhận Task Tuần 02:** Nhận phân bổ task mới từ BTC và duy trì mục tiêu hoàn thành 100% đúng hạn.
