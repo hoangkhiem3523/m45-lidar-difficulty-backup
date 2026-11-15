@@ -19,6 +19,7 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-009](#qđ-009) | Quy định không gán nhãn đối với xe cứu thương (Ambulance) | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
 | [QĐ-010](#qđ-010) | Quy chuẩn vẽ vạch kẻ đường nằm giữa 2 vạch màu vàng (`lane/double yellow`) | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
 | [QĐ-011](#qđ-011) | Vẽ Bounding Box lồng nhau (người trong cabin) và set trạng thái `truncated` | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
+| [QĐ-012](#qđ-012) | Gán nhãn tường dải phân cách bê tông và phần đá ốp mố cầu là `wall` | 15/11/2026 | [P-006](problem-backlog.md#p-006) | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -201,4 +202,19 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
   2. **Thuộc tính bắt buộc:** Bắt buộc **set tình trạng là `truncated`** (bị cắt cúp / che khuất bởi khung xe).
 - **Việc phải làm theo:**
   - [x] Phổ biến toàn đội kiểm tra và tích chọn thuộc tính `truncated` khi vẽ box lồng trong box.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-012
+
+**Gán nhãn tường dải phân cách bê tông và phần đá ốp mố cầu là `wall`**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-006](problem-backlog.md#p-006)
+- **Bối cảnh:** Khi gán nhãn hạ tầng đường bộ tại Job 1038, annotator phân vân phần tường dải phân cách cứng bằng bê tông và phần đá ốp vào mặt đất dưới hai bên đầu cầu có được coi là `wall` hay gán nhãn `curb` / `construction`.
+- **Quyết định:** Thống nhất toàn bộ phần **tường của dải phân cách cứng bê tông** và **phần đá ốp vào mặt đất dưới hai bên đầu cầu / mố cầu** được quy ước **gán nhãn là `wall`** trong bài toán Semantic Segmentation.
+- **Việc phải làm theo:**
+  - [x] Áp dụng cho Job 1038 và toàn bộ các job Semantic Segmentation về sau.
 - **Trạng thái:** Hiệu lực

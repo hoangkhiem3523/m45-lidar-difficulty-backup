@@ -9,21 +9,21 @@ Copy từng phần bên dưới dán vào các ô tương ứng trên form Phoen
 Mọi ô đều đã được tính toán kỹ để vượt qua yêu cầu số ký tự tối thiểu của hệ thống.
 
 --------------------------------------------------------------------------------
-MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 602 ký tự)
+MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 652 ký tự)
 --------------------------------------------------------------------------------
-Trong tuần 01, nhóm A-058 (Group 7) đã hoàn thành xuất sắc 100% chỉ tiêu với 200/200 ảnh trên hệ thống CVAT (100 ảnh SEG Task 237 và 100 ảnh BBOX Task 97) và được nghiệm thu toàn bộ 10/10 jobs. Cá nhân tôi đã hoàn thành 20 ảnh Job 1036, 20 ảnh Job 334; hoàn thành review chéo Job 1039 và Job 335. Đội ngũ đã thống nhất ban hành 11 quyết định nội bộ chốt toàn bộ các quy chuẩn gán nhãn: xe van hiểu là car, chỉ tô chân trụ cầu cắm đất, biển báo quay ngược vẫn gán traffic_sign, xe cứu thương không gán nhãn, vạch giữa 2 đường vàng vẽ lane/double yellow và vẽ box lồng box set truncated; cập nhật toàn bộ tài liệu lên GitHub.
+Trong tuần 01, nhóm A-058 (Group 7) đã hoàn thành xuất sắc 100% chỉ tiêu với 200/200 ảnh trên hệ thống CVAT (100 ảnh SEG Task 237 và 100 ảnh BBOX Task 97) và được nghiệm thu toàn bộ 10/10 jobs. Cá nhân tôi đã hoàn thành 20 ảnh Job 1036, 20 ảnh Job 334; hoàn thành review chéo Job 1039 và Job 335. Đội ngũ đã thống nhất ban hành 12 quyết định nội bộ chốt sạch các quy chuẩn gán nhãn: xe van hiểu là car, chỉ tô chân trụ cầu cắm đất, biển báo quay ngược vẫn gán traffic_sign, xe cứu thương không gán nhãn, vạch giữa 2 đường vàng vẽ lane/double yellow, box lồng box set truncated và tường dải phân cách/đá ốp mố cầu gán là wall; cập nhật toàn bộ tài liệu lên GitHub.
 
 
 --------------------------------------------------------------------------------
 MỤC 2: ĐANG LÀM (Yêu cầu tối thiểu: 80 ký tự | Hiện tại: 344 ký tự)
 --------------------------------------------------------------------------------
-Đang cùng nhóm rà soát lại toàn bộ dữ liệu tuần 1 theo 11 quyết định nội bộ đã ban hành, đảm bảo triệt tiêu các lỗi tự cắt chéo và nhầm lẫn nhãn. Đồng thời chuẩn bị kế hoạch cho tuần 02, nghiên cứu xây dựng script Python tự động kiểm tra lỗi topology (mask overlap, self-intersection) cho bài toán Segmentation trong thư mục source-tool.
+Đang cùng nhóm rà soát lại toàn bộ dữ liệu tuần 1 theo 12 quyết định nội bộ đã ban hành, đảm bảo triệt tiêu các lỗi tự cắt chéo và nhầm lẫn nhãn. Đồng thời chuẩn bị kế hoạch cho tuần 02, nghiên cứu xây dựng script Python tự động kiểm tra lỗi topology (mask overlap, self-intersection) cho bài toán Segmentation trong thư mục source-tool.
 
 
 --------------------------------------------------------------------------------
-MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 231 ký tự)
+MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 271 ký tự)
 --------------------------------------------------------------------------------
-Nhóm đã chủ động chốt hầu hết các vướng mắc quy chuẩn phát sinh; hiện chỉ còn chờ giải đáp từ Mentor về việc tường dải phân cách bê tông và phần đá ốp dưới mố cầu có được coi là wall không; CVAT thiếu cơ chế auto-check topology.
+Toàn bộ các vướng mắc về quy chuẩn gán nhãn của tuần 1 đã được nhóm xử lý và chốt dứt điểm. Khó khăn còn lại nằm ở công cụ: CVAT chưa có tính năng tự động phát hiện lỗi Topology (Gap, Overlap, Self-intersection), khiến reviewer phải soi thủ công bằng mắt khá tốn thời gian.
 
 
 --------------------------------------------------------------------------------
@@ -37,10 +37,10 @@ https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/nhat-ky-tuan/tuan-
 
 
 --------------------------------------------------------------------------------
-MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 351 ký tự)
+MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 338 ký tự)
 --------------------------------------------------------------------------------
-1. Tường dải phân cách cứng bằng bê tông và phần đá ốp vào mặt đất dưới 2 bên đầu cầu có được coi là nhãn wall trong semantic segmentation không, hay nên gán là curb/construction?
-2. BTC có khuyến nghị script hoặc công cụ nào để tự động kiểm tra nhanh lỗi Topology (Self-intersecting polygon) sau khi export dữ liệu từ CVAT không?
+1. BTC có gợi ý hoặc khuyến nghị script / thư viện nào để tự động kiểm tra nhanh lỗi Topology (như đa giác tự cắt chéo Self-intersecting polygon) sau khi export dữ liệu từ CVAT không?
+2. Có công cụ hoặc checklist nào để tối ưu tốc độ review mask semantic segmentation khi số lượng đỉnh (vertices) trong frame quá lớn không?
 
 
 ================================================================================

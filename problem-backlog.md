@@ -13,7 +13,7 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-003](#p-003) | Bỏ sót diện tích mặt đường nghiêm trọng (Under-Segmentation) | Lỗi quy chuẩn (Critical) | Dense Annotation | ✅ Đã chốt | [QĐ-002](so-quyet-dinh.md#qđ-002) |
 | [P-004](#p-004) | Bỏ thân cột đèn/biển báo, chỉ khoanh bóng đèn lơ lửng | Lỗi phân loại (Critical) | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-003](so-quyet-dinh.md#qđ-003) |
 | [P-005](#p-005) | Ranh giới đa giác cẩu thả, bê tư duy BBox vào Segment (4-8 cạnh) | Lỗi chất lượng (Critical) | Boundary Tightness | ✅ Đã chốt | [QĐ-002](so-quyet-dinh.md#qđ-002) |
-| [P-006](#p-006) | Tường dải phân cách và đá ốp đầu cầu có tính là `wall` không? | Guideline chưa nói tới | Semantic Segmentation | ↗️ Hỏi BTC / Mentor | — |
+| [P-006](#p-006) | Tường dải phân cách và đá ốp đầu cầu có tính là `wall` không? | Guideline chưa nói tới | Semantic Segmentation | ✅ Đã chốt | [QĐ-012](so-quyet-dinh.md#qđ-012) |
 | [P-007](#p-007) | Vạch giữa 2 đường vàng, xe cứu thương, vẽ box lồng box | Guideline chưa nói tới | Bounding Box 2D | ✅ Đã chốt | [QĐ-009](so-quyet-dinh.md#qđ-009) – [QĐ-011](so-quyet-dinh.md#qđ-011) |
 | [P-008](#p-008) | Dùng BBox bao vạch đường/toà nhà, nhầm bus thành train, vẽ cần gạt nước | Lỗi nhận thức quy chuẩn | Bounding Box 2D | 🗣️ Đã quán triệt | — |
 | [P-009](#p-009) | CVAT thiếu Auto-Check lỗi Topology và giật lag khi frame nặng | Pain point công cụ | CVAT / Tooling | 🛠️ Làm tool | [`source-tool/`](source-tool/) |
@@ -139,11 +139,8 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 - **Người phát hiện:** Nguyễn Đức Anh (Job 1038) · 12/11/2026
 - **Link CVAT:** https://cvat.edufun.ai/tasks/237/jobs/1038
 - **Mô tả:** Tường của dải phân cách cứng bằng bê tông và phần đá ốp vào mặt đất dưới 2 bên đầu cầu không rõ thuộc lớp `wall`, `fence` hay `curb` / `construction`.
-- **Hướng đang cân nhắc:**
-  1. Gán là `wall` nếu là tường bê tông/đá đứng cố định.
-  2. Gán là `curb` nếu là phần viền thấp dải phân cách.
-- **Xử lý tạm thời:** Tạm ghi nhận, gom lại hỏi Mentor để có chỉ dẫn chính xác.
-- **Kết quả:** ↗️ Chờ Mentor giải đáp.
+- **Kết quả chốt:** Đã thống nhất **gán là `wall`** đối với toàn bộ phần tường dải phân cách cứng bằng bê tông và phần đá ốp mặt đất dưới hai bên đầu cầu / mố cầu ([QĐ-012](so-quyet-dinh.md#qđ-012)).
+- **Kết quả:** ✅ Đã chốt ([QĐ-012](so-quyet-dinh.md#qđ-012)).
 
 ---
 
