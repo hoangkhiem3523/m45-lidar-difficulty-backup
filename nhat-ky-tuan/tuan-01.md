@@ -45,8 +45,12 @@
   - 10 / 10 jobs đã hoàn thành vòng review (Complete) và được Lead chấp thuận nghiệm thu (Accept) để chốt tiến độ tuần 1.
   - Các lỗi kỹ thuật phát sinh ở đợt review cuối (lỗi cắt trừ vùng đè polygon trên Job 1038 và lỗi chồng lấn `Person`/`Pedestrian` trên Job 1039) đã được đội ngũ xử lý dứt điểm bằng cách áp dụng cơ chế Z-Order và loại bỏ hoàn toàn layer duplicate.
 - **Tài liệu hóa quy trình & Vấn đề:**
-  - Bổ sung 11 vấn đề vào [`problem-backlog.md`](../problem-backlog.md) (từ P-001 đến P-011).
-  - Ban hành 5 quyết định nội bộ trong [`so-quyet-dinh.md`](../so-quyet-dinh.md) (QĐ-001 đến QĐ-005) để chuẩn hóa quy chuẩn thao tác cho nhóm.
+  - Bổ sung 14 vấn đề vào [`problem-backlog.md`](../problem-backlog.md) (từ P-001 đến P-014).
+  - Ban hành 8 quyết định nội bộ trong [`so-quyet-dinh.md`](../so-quyet-dinh.md) (QĐ-001 đến QĐ-008) để chuẩn hóa quy chuẩn thao tác cho nhóm.
+  - Đã chốt các quy tắc gán nhãn quan trọng:
+    1. Trong segment đối với xe van thì tự động hiểu là `car` ([QĐ-006](../so-quyet-dinh.md#qđ-006)).
+    2. Đối với vật thể là chân cầu (có cột chắn dưới mặt đường, vỉa hè) thì chỉ tô cột chân, không tô phần cầu ở phía trên ([QĐ-007](../so-quyet-dinh.md#qđ-007)).
+    3. Đối với cột biển hiệu giao thông (`traffic_sign`) mà bị quay ngược mặt lưng (không hiển thị) thì vẫn tô thành `traffic_sign` ([QĐ-008](../so-quyet-dinh.md#qđ-008)).
 
 ## Vướng mắc & Rào cản
 

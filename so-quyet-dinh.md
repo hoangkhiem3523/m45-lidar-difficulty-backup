@@ -13,6 +13,9 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-003](#qđ-003) | Quy chuẩn dán nhãn kết cấu cột (`pole`) liên tục từ chân đế đến ngọn | 12/11/2026 | [P-004](problem-backlog.md#p-004) | Hiệu lực |
 | [QĐ-004](#qđ-004) | Quy định bắt buộc khử trùng lặp (Duplicate) và sửa lỗi tự cắt khi dùng AI Assist | 12/11/2026 | [P-001](problem-backlog.md#p-001), [P-002](problem-backlog.md#p-002) | Hiệu lực |
 | [QĐ-005](#qđ-005) | Xử lý cắt trừ vùng đè polygon bằng Z-Order và thống nhất nhãn người | 15/11/2026 | [P-010](problem-backlog.md#p-010), [P-011](problem-backlog.md#p-011) | Hiệu lực |
+| [QĐ-006](#qđ-006) | Xe Van trong bài toán Semantic Segmentation: Tự động gán nhãn `car` | 15/11/2026 | [P-012](problem-backlog.md#p-012) | Hiệu lực |
+| [QĐ-007](#qđ-007) | Gán nhãn chân cầu/trụ cầu: Chỉ tô chân cột cắm dưới đất, không tô thân cầu trên | 15/11/2026 | [P-013](problem-backlog.md#p-013) | Hiệu lực |
+| [QĐ-008](#qđ-008) | Cột biển báo giao thông quay ngược mặt sau: Vẫn gán là `traffic_sign` | 15/11/2026 | [P-014](problem-backlog.md#p-014) | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -103,4 +106,49 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 - **Việc phải làm theo:**
   - [x] Đã xử lý và nghiệm thu xong trên Job 1038 và Job 1039.
   - [x] Phổ biến cho toàn đội quy tắc áp dụng Z-Order khi vẽ các vùng giao nhau.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-006
+
+**Xe Van trong bài toán Semantic Segmentation: Tự động gán nhãn `car`**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-012](problem-backlog.md#p-012)
+- **Bối cảnh:** Xe dạng Van (minivan, van chở hàng nhỏ) thường gây phân vân giữa hai nhãn `car` và `truck`, dẫn đến việc các annotator gán nhãn không đồng nhất giữa các frame.
+- **Quyết định:** Trong bài toán Semantic Segmentation, toàn bộ các phương tiện dạng **xe van** được quy ước tự động gán nhãn là **`car`**.
+- **Việc phải làm theo:**
+  - [x] Quán triệt toàn đội áp dụng thống nhất từ tuần 01 trở đi.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-007
+
+**Gán nhãn chân cầu/trụ cầu: Chỉ tô chân cột cắm dưới đất, không tô thân cầu trên**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-013](problem-backlog.md#p-013)
+- **Bối cảnh:** Khi gặp cầu vượt hoặc công trình cầu bắc ngang đường, việc xác định phạm vi gán nhãn hạ tầng dễ gây nhập nhằng giữa phần cản trở giao thông trên mặt đất và phần không gian trên cao.
+- **Quyết định:** Đối với vật thể là chân cầu / trụ cầu (có cột chắn hoặc trụ mố cắm xuống mặt đường, vỉa hè): **chỉ tô phần chân cột / trụ chống** cắm dưới mặt đất/vỉa hè; **tuyệt đối không tô phần thân cầu bắc ngang ở phía trên**.
+- **Việc phải làm theo:**
+  - [x] Áp dụng cho các jobs có hình ảnh hạ tầng cầu vượt.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-008
+
+**Cột biển báo giao thông quay ngược mặt sau: Vẫn gán là `traffic_sign`**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-014](problem-backlog.md#p-014)
+- **Bối cảnh:** Nhiều biển báo giao thông bên đường bị quay ngược mặt lưng về phía camera (không nhìn thấy biểu tượng hoặc nội dung biển báo), gây lúng túng cho annotator không biết nên bỏ qua hay dán nhãn.
+- **Quyết định:** Cột biển báo giao thông kể cả khi bị quay ngược mặt (mặt lưng quay về camera, không hiển thị nội dung) vẫn được xác định là đối tượng biển báo giao thông và **phải tô nhãn `traffic_sign`** (phần biển) kết hợp `pole` (phần cột đỡ theo QĐ-003).
+- **Việc phải làm theo:**
+  - [x] Phổ biến cho annotator và reviewer áp dụng đồng bộ.
 - **Trạng thái:** Hiệu lực

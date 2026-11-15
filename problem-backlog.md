@@ -19,6 +19,9 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-009](#p-009) | CVAT thiếu Auto-Check lỗi Topology và giật lag khi frame nặng | Pain point công cụ | CVAT / Tooling | 🛠️ Làm tool | [`source-tool/`](source-tool/) |
 | [P-010](#p-010) | Công cụ Polygon không có nút cắt giao nhau (xử lý bằng Z-Order) | Pain point công cụ | CVAT Segmentation | ✅ Đã chốt & Đã giải quyết | [QĐ-005](so-quyet-dinh.md#qđ-005) |
 | [P-011](#p-011) | Chồng chéo và nhầm lẫn giữa hai lớp `Person` và `Pedestrian` | Lỗi quy chuẩn phân loại | Semantic Segmentation | ✅ Đã chốt & Đã fix | [QĐ-005](so-quyet-dinh.md#qđ-005) |
+| [P-012](#p-012) | Phân loại xe Van trong Semantic Segmentation (gán là `car` hay `truck`) | Guideline mơ hồ | Semantic Segmentation | ✅ Đã chốt | [QĐ-006](so-quyet-dinh.md#qđ-006) |
+| [P-013](#p-013) | Quy chuẩn gán nhãn vật thể là chân cầu / trụ cầu vượt | Guideline chưa nói tới | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-007](so-quyet-dinh.md#qđ-007) |
+| [P-014](#p-014) | Cột biển báo giao thông (`traffic_sign`) bị quay ngược mặt sau | Guideline chưa nói tới | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-008](so-quyet-dinh.md#qđ-008) |
 
 **Loại:**
 - *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập trong tài liệu hướng dẫn.
@@ -219,3 +222,42 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 - **Hậu quả:** Gây mâu thuẫn nhãn (label ambiguity) và lỗi chồng đè đối tượng 100%, gây nhiễu khi huấn luyện mạng nơ-ron phân đoạn.
 - **Giải pháp đã xử lý:** Đã tiến hành rà soát và fix trực tiếp trên Job 1039: xóa bỏ hoàn toàn layer bị duplicate, thống nhất chỉ dùng duy nhất nhãn chuẩn xác cho người đi bộ, đảm bảo không còn đối tượng nào bị chồng lấn hai lớp.
 - **Kết quả:** ✅ Đã fix & nghiệm thu hoàn tất ([QĐ-005](so-quyet-dinh.md#qđ-005)).
+
+---
+
+## P-012
+
+**Phân loại xe Van trong Semantic Segmentation (gán là `car` hay `truck`)**
+
+- **Loại:** Guideline mơ hồ
+- **Mục guideline / Bài toán:** Semantic Segmentation Taxonomy
+- **Người phát hiện:** Toàn đội A-058 · 15/11/2026
+- **Mô tả:** Các dòng xe van (như van chở hàng, minivan gia đình) có kích thước nằm giữa ô tô con và xe tải nhỏ, khiến annotator phân vân giữa hai nhãn `car` và `truck`.
+- **Kết quả chốt:** Trong bài toán Semantic Segmentation, toàn bộ các phương tiện dạng **xe van** được quy ước tự động gán nhãn là **`car`**.
+- **Kết quả:** ✅ [QĐ-006](so-quyet-dinh.md#qđ-006)
+
+---
+
+## P-013
+
+**Quy chuẩn gán nhãn vật thể là chân cầu / trụ cầu vượt**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline / Bài toán:** Infrastructure Taxonomy (Semantic Segmentation)
+- **Người phát hiện:** Toàn đội A-058 · 15/11/2026
+- **Mô tả:** Đối với các công trình cầu vượt bắc qua đường giao thông có hệ thống chân cột/trụ chống cắm xuống mặt đường hoặc vỉa hè, chưa rõ phạm vi gán nhãn hạ tầng có bao gồm cả dầm/thân cầu trên không hay không.
+- **Kết quả chốt:** Chỉ tô phần **chân cột / trụ chống** cắm dưới mặt đường hoặc vỉa hè; **tuyệt đối không tô phần thân cầu bắc ngang ở phía trên**.
+- **Kết quả:** ✅ [QĐ-007](so-quyet-dinh.md#qđ-007)
+
+---
+
+## P-014
+
+**Cột biển báo giao thông (`traffic_sign`) bị quay ngược mặt sau**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline / Bài toán:** Infrastructure Taxonomy
+- **Người phát hiện:** Toàn đội A-058 · 15/11/2026
+- **Mô tả:** Biển báo giao thông cắm ven đường có mặt sau (mặt lưng) quay về phía camera (không nhìn thấy ký hiệu mặt trước). Chưa rõ có được coi là biển báo giao thông cần gán hay bỏ qua.
+- **Kết quả chốt:** Vẫn xác định là biển báo giao thông và **phải tô nhãn `traffic_sign`** (phần biển) kết hợp `pole` (phần thân cột đỡ theo QĐ-003).
+- **Kết quả:** ✅ [QĐ-008](so-quyet-dinh.md#qđ-008)

@@ -9,9 +9,9 @@ Copy từng phần bên dưới dán vào các ô tương ứng trên form Phoen
 Mọi ô đều đã được tính toán kỹ để vượt qua yêu cầu số ký tự tối thiểu của hệ thống.
 
 --------------------------------------------------------------------------------
-MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 504 ký tự)
+MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 531 ký tự)
 --------------------------------------------------------------------------------
-Trong tuần 01, nhóm A-058 (Group 7) đã hoàn thành xuất sắc 100% chỉ tiêu với 200/200 ảnh trên hệ thống CVAT (gồm 100/100 ảnh Semantic Segmentation Task 237 và 100/100 ảnh Bounding Box Task 97). Cả 10/10 jobs đều đã được nghiệm thu (Accept). Bản thân tôi đã hoàn thành 20 ảnh Job 1036 (SEG), 20 ảnh Job 334 (BBOX); review chéo Job 1039 và Job 335; cùng đội giải quyết dứt điểm vấn đề cắt trừ vùng đè polygon bằng cơ chế Z-Order và fix triệt để lỗi chồng lấn Person/Pedestrian; cập nhật đầy đủ nhật ký tuần, backlog và sổ quyết định lên GitHub.
+Trong tuần 01, nhóm A-058 (Group 7) đã hoàn thành xuất sắc 100% chỉ tiêu với 200/200 ảnh trên CVAT (100 ảnh SEG Task 237 và 100 ảnh BBOX Task 97) và được nghiệm thu toàn bộ 10/10 jobs. Cá nhân tôi hoàn thành 20 ảnh Job 1036, 20 ảnh Job 334; review chéo Job 1039 và 335. Đội đã chốt xong các quy tắc gán nhãn quan trọng: xe van gán là car, chân cầu chỉ tô cột chân cắm dưới đất không tô thân cầu trên cao, biển báo quay ngược vẫn tô traffic_sign; cập nhật đầy đủ nhật ký tuần, backlog và sổ quyết định lên repo GitHub.
 
 
 --------------------------------------------------------------------------------
