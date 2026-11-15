@@ -1,106 +1,189 @@
 # Problem backlog
 
-Những chỗ gặp trong lúc gán nhãn mà **guideline chưa trả lời được**, cộng các pain point về công cụ.
+Những chỗ gặp trong lúc gán nhãn mà **guideline chưa trả lời được**, các ca lỗi sai quy chuẩn nghiêm trọng, cộng các pain point về công cụ.
 
-Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge case không được ghi lại thì
-mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn lớn nhất của nhãn không nhất quán.
-
-> Các mục bên dưới là **ví dụ**, tên và link CVAT đều giả. Mẫu trống để copy nằm cuối file.
+Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge case không được ghi lại thì mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn lớn nhất của nhãn không nhất quán.
 
 ## Danh sách
 
-| Mã | Tóm tắt | Loại | Mục guideline | Trạng thái | Kết quả |
+| Mã | Tóm tắt | Loại | Mục guideline / Bài toán | Trạng thái | Kết quả |
 |---|---|---|---|---|---|
-| [P-001](#p-001) | Người ngồi sau xe máy: box riêng hay gộp với người lái | Guideline mơ hồ | §3.2 | ✅ Đã chốt | [QĐ-001](so-quyet-dinh.md#qđ-001) |
-| [P-002](#p-002) | Xe bị che khuất hơn một nửa | Guideline chưa nói tới | §3.4 | ↗️ Hỏi BTC | — |
-| [P-003](#p-003) | Phải vẽ lại box y hệt qua nhiều frame liên tiếp | Pain point công cụ | — | 🗣️ Đang bàn | — |
+| [P-001](#p-001) | Lỗi hình học OGC — Đa giác tự thắt nút số 8 (Self-Intersecting Polygons) | Lỗi thuật toán (Blocker) | Semantic Segmentation | ✅ Đã chốt | [QĐ-004](so-quyet-dinh.md#qđ-004) |
+| [P-002](#p-002) | AI — Dán đè đa tầng không qua lọc NMS (Duplicate Stacking) | Lỗi chất lượng (Critical) | Semantic Segmentation | ✅ Đã chốt | [QĐ-004](so-quyet-dinh.md#qđ-004) |
+| [P-003](#p-003) | Bỏ sót diện tích mặt đường nghiêm trọng (Under-Segmentation) | Lỗi quy chuẩn (Critical) | Dense Annotation | ✅ Đã chốt | [QĐ-002](so-quyet-dinh.md#qđ-002) |
+| [P-004](#p-004) | Bỏ thân cột đèn/biển báo, chỉ khoanh bóng đèn lơ lửng | Lỗi phân loại (Critical) | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-003](so-quyet-dinh.md#qđ-003) |
+| [P-005](#p-005) | Ranh giới đa giác cẩu thả, bê tư duy BBox vào Segment (4-8 cạnh) | Lỗi chất lượng (Critical) | Boundary Tightness | ✅ Đã chốt | [QĐ-002](so-quyet-dinh.md#qđ-002) |
+| [P-006](#p-006) | Tường dải phân cách và đá ốp đầu cầu có tính là `wall` không? | Guideline chưa nói tới | Semantic Segmentation | ↗️ Hỏi BTC / Mentor | — |
+| [P-007](#p-007) | Vạch giữa 2 đường vàng, loại nhãn cho xe cứu thương, vẽ box lồng box | Guideline chưa nói tới | Bounding Box 2D | ↗️ Hỏi BTC / Mentor | — |
+| [P-008](#p-008) | Dùng BBox bao vạch đường/toà nhà, nhầm bus thành train, vẽ cần gạt nước | Lỗi nhận thức quy chuẩn | Bounding Box 2D | 🗣️ Đang quán triệt | — |
+| [P-009](#p-009) | CVAT thiếu Auto-Check lỗi Topology và giật lag khi frame nặng | Pain point công cụ | CVAT / Tooling | 🛠️ Làm tool | [`source-tool/`](source-tool/) |
 
-**Loại**
+**Loại:**
+- *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập.
+- *Guideline mơ hồ:* Đọc guideline ra nhiều cách hiểu.
+- *Lỗi chất lượng / Blocker:* Lỗi vi phạm hình học dữ liệu hoặc làm sập mô hình học máy.
+- *Pain point công cụ:* Guideline rõ, nhưng thao tác trên phần mềm chậm, dễ sai, thiếu cơ chế kiểm tra tự động.
 
-| Loại | Nghĩa là |
-|---|---|
-| Guideline chưa nói tới | Tình huống không có trong guideline |
-| Guideline mơ hồ | Đọc guideline ra được hai cách hiểu trở lên |
-| Guideline mâu thuẫn | Hai mục trong guideline nói ngược nhau |
-| Pain point công cụ | Guideline rõ, nhưng làm trên CVAT chậm hoặc dễ sai |
-
-**Trạng thái:** 🔴 Mở · 🗣️ Đang bàn · ↗️ Hỏi BTC · ✅ Đã chốt (trỏ sang QĐ) · 🛠️ Làm tool (trỏ sang `source-tool/`) · ⚪ Bỏ (ghi lý do)
+**Trạng thái:** 🔴 Mở · 🗣️ Đang bàn / Quán triệt · ↗️ Hỏi BTC / Mentor · ✅ Đã chốt (trỏ sang QĐ) · 🛠️ Làm tool (trỏ sang `source-tool/`) · ⚪ Bỏ (ghi lý do)
 
 ---
 
 ## P-001
 
-**Người ngồi sau xe máy: box riêng hay gộp chung với người lái**
+**Lỗi hình học OGC — Đa giác tự thắt nút số 8 (Self-Intersecting Polygons)**
 
-- **Loại:** Guideline mơ hồ
-- **Mục guideline:** §3.2 — "mỗi người một bounding box"
-- **Người phát hiện:** @thanh-vien-b · dd/mm/yyyy
+- **Loại:** Lỗi thuật toán (Blocker)
+- **Mục guideline / Bài toán:** Semantic Segmentation
+- **Người phát hiện:** Hoàng Sỹ Khiêm (Reviewer Job 1035) · 10/11/2026
 - **Link CVAT:**
-  - https://cvat.example.com/tasks/12/jobs/101?frame=37 — hai người, gần như chồng khít
-  - https://cvat.example.com/tasks/12/jobs/101?frame=112 — người ngồi sau chỉ lộ đầu
-- **Mô tả:** §3.2 nói mỗi người một box, nhưng hình minh hoạ trong guideline lại vẽ một box
-  cho cả xe máy lẫn người trên xe.
-- **Các cách hiểu:**
-  1. Theo câu chữ: người ngồi sau có box `nguoi` riêng.
-  2. Theo hình minh hoạ: không vẽ box `nguoi` cho ai đang ngồi trên xe.
-- **Xử lý tạm trong lúc chờ:** vẽ box riêng và gắn tag `can_xem_lai` để dễ lọc ra sửa.
-- **Kết quả:** ✅ [QĐ-001](so-quyet-dinh.md#qđ-001)
-
-## P-002
-
-**Xe bị che khuất hơn một nửa**
-
-- **Loại:** Guideline chưa nói tới
-- **Mục guideline:** §3.4 — chỉ nói về vật thể bị cắt ở mép ảnh, không nói về bị che
-- **Người phát hiện:** @thanh-vien-c · dd/mm/yyyy
-- **Link CVAT:**
-  - https://cvat.example.com/tasks/12/jobs/103?frame=8 — ô tô sau xe buýt, lộ khoảng 30%
-  - https://cvat.example.com/tasks/12/jobs/103?frame=64 — xe máy sau cột điện, lộ khoảng 50%
-- **Mô tả:** Không rõ có gán nhãn vật thể bị che không, và nếu có thì box ôm phần nhìn thấy
-  hay ôm cả phần ước lượng bị che.
-- **Các cách hiểu:**
-  1. Bỏ qua khi lộ dưới 50%.
-  2. Luôn gán, box chỉ ôm phần nhìn thấy.
-  3. Luôn gán, box ôm cả phần ước lượng.
-- **Xử lý tạm trong lúc chờ:** dừng job 103, chuyển sang job khác ít ca che khuất.
-- **Kết quả:** ↗️ Đã hỏi BTC ngày dd/mm/yyyy, chờ trả lời.
-
-## P-003
-
-**Phải vẽ lại box y hệt qua nhiều frame liên tiếp**
-
-- **Loại:** Pain point công cụ
-- **Mục guideline:** —
-- **Người phát hiện:** @thanh-vien-d · dd/mm/yyyy
-- **Link CVAT:** https://cvat.example.com/tasks/12/jobs/105?frame=200 — frame 200–260, xe đỗ không di chuyển
-- **Mô tả:** Ảnh chụp liên tiếp từ camera cố định. Xe đỗ bên đường xuất hiện y nguyên ở hàng chục
-  frame, annotator phải vẽ lại ở từng frame. Ước tính chiếm ~40% thời gian job 105.
-- **Hướng đang cân nhắc:**
-  1. Dùng chế độ *Track* sẵn có của CVAT — cần thử xem có hợp với dữ liệu dạng ảnh rời không.
-  2. Viết script đọc file export của CVAT, nhân box sang các frame kế tiếp, rồi import lại.
-- **Kết quả:** 🗣️ Đang bàn. Nếu chọn hướng 2 thì đổi trạng thái sang 🛠️ và làm trong
-  [`source-tool/`](source-tool/).
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 00: Shape #673493 `building` và Shape #673498 `lane/crosswalk` cắt chéo thân)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 01: Shape #673552 `building` bị thắt nút)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 02: Shape #673608 `car` bị thắt nút xoắn ruột gà)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 18: Shape #673590 `fence` và Shape #673571 `sidewalk` bị thắt nút 2 vị trí)
+- **Mô tả:** Vi phạm định lý đa giác đơn giản OGC (Open Geospatial Consortium). Các cạnh của polygon tự cắt chéo qua nhau tạo thành hình số 8 / thắt nút cánh bướm.
+- **Hậu quả:** Khi nạp vào `pycocotools` / `torchvision`, quy tắc Even-Odd Fill Rule bị đảo ngược, biến đối tượng thành lỗ thủng và ném `TopologyException` làm sập quá trình huấn luyện mô hình.
+- **Xử lý:** Xóa bỏ và vẽ lại đa giác khép kín theo đúng chiều kim đồng hồ hoặc ngược chiều kim đồng hồ, tuyệt đối không để các cạnh cắt nhau.
+- **Kết quả:** ✅ [QĐ-004](so-quyet-dinh.md#qđ-004)
 
 ---
 
-## Mẫu để copy
+## P-002
 
-```markdown
-## P-NNN
+**AI — Dán đè đa tầng không qua lọc NMS (Duplicate Stacking)**
 
-**Tóm tắt một dòng**
+- **Loại:** Lỗi chất lượng (Critical)
+- **Mục guideline / Bài toán:** Semantic Segmentation
+- **Người phát hiện:** Hoàng Sỹ Khiêm (Reviewer Job 1035) · 10/11/2026
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 00: `area/alternative` có tới 8 lớp polygon đè khít 100%: Shapes #673489, #673490, #673486...)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 01: Xe Toyota đỏ bị 2 nhãn `car` đè nhau 100%: Shapes #673542 & #673532)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 05: Cây cối đè nhau 100% #673699 & #673698; xe hơi đè nhau 95% #673684 & #673681)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 13: Người đi bộ đè nhau 83% #673830 & #673828)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 18: Cây cối bị đè 3 lớp 100% #673563, #673575, #673567)
+- **Mô tả:** Chạy công cụ hỗ trợ AI tự động nhưng không kiểm tra lại bằng mắt, dẫn đến nhiều lớp polygon đè khít lên nhau 80% – 100%.
+- **Hậu quả:** Gây sai lệch nghiêm trọng trọng số loss function khi train, mô hình bị tính loss nhiều lần cho cùng một pixel, dẫn đến overfitting và dự đoán chồng chéo.
+- **Xử lý:** Lọc và xóa bỏ toàn bộ các lớp duplicate, chỉ giữ lại duy nhất 1 nhãn chuẩn xác nhất cho mỗi vùng không gian trước khi nộp review.
+- **Kết quả:** ✅ [QĐ-004](so-quyet-dinh.md#qđ-004)
 
-- **Loại:** Guideline chưa nói tới | Guideline mơ hồ | Guideline mâu thuẫn | Pain point công cụ
-- **Mục guideline:** §
-- **Người phát hiện:** @ · dd/mm/yyyy
-- **Link CVAT:** (bỏ trống nếu không có)
-  - https://…/tasks/<id>/jobs/<id>?frame=<n> — frame này có gì
+---
+
+## P-003
+
+**Bỏ sót diện tích mặt đường nghiêm trọng (Under-Segmentation / Incomplete Road)**
+
+- **Loại:** Lỗi quy chuẩn (Critical)
+- **Mục guideline / Bài toán:** Semantic Segmentation (Dense Annotation)
+- **Người phát hiện:** Hoàng Sỹ Khiêm (Reviewer Job 1035) · 10/11/2026
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 03: Mảng nhựa đường lớn nhất trước taxi bỏ trắng 100%)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 05: Mặt đường bị thủng ruột dải 100px ở giữa)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 17: Lỗ hổng lớn không dán giữa làn trước mũi xe)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 16: Đường tối dưới gầm cầu vượt bỏ trắng 100%)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 07, 08, 09, 10: Đáy mặt đường cắt ngang phẳng lì, bỏ sót 20% - 35% diện tích)
+- **Mô tả:** Semantic Segmentation là bài toán phân vùng kín (Dense Annotation), nhưng mặt đường bị cắt phẳng lì bằng thước kẻ, bỏ trắng diện tích lớn phía trước xe camera hoặc bị khoét lỗ lủng đoạn giữa đường.
+- **Hậu quả:** Xe tự hành (Autonomous Driving) sẽ nhận diện đây là chướng ngại vật hoặc vùng không thể di chuyển (non-drivable area), gây ra hiện tượng phanh khẩn cấp ảo (Phantom Braking).
+- **Xử lý:** Dán nhãn phủ kín toàn bộ bề mặt nhựa đường từ mép nắp ca-pô xe camera đến ranh giới vỉa hè / hàng rào, không để khoảng trống vô thừa nhận.
+- **Kết quả:** ✅ [QĐ-002](so-quyet-dinh.md#qđ-002)
+
+---
+
+## P-004
+
+**Bỏ thân cột đèn, chỉ khoanh bóng đèn lơ lửng (Missing Pole Bodies)**
+
+- **Loại:** Lỗi phân loại (Critical)
+- **Mục guideline / Bài toán:** Infrastructure Taxonomy
+- **Người phát hiện:** Hoàng Sỹ Khiêm (Reviewer Job 1035) · 10/11/2026
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 03: Cột thép treo đèn tín hiệu và cột đèn vỉa hè bỏ rơi, chỉ khoanh hộp đèn vàng)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 10: Chỉ khoanh bóng đèn xanh, bỏ qua thân cột)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 04, 08, 09, 12: Cột biển báo, cột đèn, giàn thép bỏ chân đế)
+- **Mô tả:** Vi phạm nghiêm trọng quy chuẩn phân loại hạ tầng. Chỉ khoanh hộp quanh bóng đèn tín hiệu hoặc biển báo, còn toàn bộ thân cột thép cắm xuống đất bị bỏ qua.
+- **Hậu quả:** Mô hình không học được cấu trúc vật lý của cột đèn / biển báo giao thông; camera xe tự hành sẽ bỏ qua cột đèn, dẫn đến nguy cơ va chạm vật lý nguy hiểm.
+- **Xử lý:** Dán nhãn toàn bộ kết cấu từ chân đế cắm trên vỉa hè/mặt đường lên đến ngọn cột với nhãn `pole`.
+- **Kết quả:** ✅ [QĐ-003](so-quyet-dinh.md#qđ-003)
+
+---
+
+## P-005
+
+**Ranh giới đa giác cẩu thả, bê tư duy BBox vào Segment (Coarse Boundary)**
+
+- **Loại:** Lỗi chất lượng (Critical)
+- **Mục guideline / Bài toán:** Semantic Segmentation (Boundary Tightness)
+- **Người phát hiện:** Hoàng Sỹ Khiêm (Reviewer Job 1035) · 10/11/2026
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 19: Xe SUV trắng chiếm nửa màn hình vẽ đúng 8 đỉnh, 2 gương chiếu hậu lòi ra ngoài 100%)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 04: Xe tải thùng trắng ở giữa bị đóng hình bát giác chém cụt nóc và bỏ rơi 2 bánh)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 12: Vespa vẽ hình chữ nhật 4 cạnh; Người đi bộ đóng khung chữ nhật quanh hai chân)
+  - https://cvat.edufun.ai/tasks/237/jobs/1035 (Frame 16: Lexus RX350 vẽ lục giác thô sơ)
+- **Mô tả:** Không bám sát ranh giới pixel (Poor Boundary Tightness). Đa giác vẽ thô sơ 4-8 cạnh như hình hộp BBox, chém cụt gương, lốp, cản xe hoặc phình to nuốt không khí.
+- **Hậu quả:** Giảm nghiêm trọng chỉ số mIoU và Boundary F1-score; mô hình nhận diện xe bị méo mó, mất chi tiết an toàn.
+- **Xử lý:** Bắt buộc vẽ đa giác bám sát mép viền thực tế của xe cộ và người (dung sai sai lệch < 2-3 pixels).
+- **Kết quả:** ✅ [QĐ-002](so-quyet-dinh.md#qđ-002)
+
+---
+
+## P-006
+
+**Tường dải phân cách và đá ốp đầu cầu có tính là `wall` không?**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline / Bài toán:** Semantic Segmentation
+- **Người phát hiện:** Nguyễn Đức Anh (Job 1038) · 12/11/2026
+- **Link CVAT:** https://cvat.edufun.ai/tasks/237/jobs/1038
+- **Mô tả:** Tường của dải phân cách cứng bằng bê tông và phần đá ốp vào mặt đất dưới 2 bên đầu cầu không rõ thuộc lớp `wall`, `fence` hay `curb` / `construction`.
+- **Hướng đang cân nhắc:**
+  1. Gán là `wall` nếu là tường bê tông/đá đứng cố định.
+  2. Gán là `curb` nếu là phần viền thấp dải phân cách.
+- **Xử lý tạm thời:** Tạm ghi nhận, gom lại hỏi Mentor để có chỉ dẫn chính xác.
+- **Kết quả:** ↗️ Chờ Mentor giải đáp.
+
+---
+
+## P-007
+
+**Vạch giữa 2 đường vàng, loại nhãn cho xe cứu thương, vẽ box lồng box**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline / Bài toán:** Bounding Box 2D
+- **Người phát hiện:** Hoàng Thuận Thiên (Job 334) · 12/11/2026
+- **Link CVAT:** https://cvat.edufun.ai/tasks/97/jobs/334
 - **Mô tả:**
-- **Các cách hiểu:** (với pain point công cụ thì ghi **Hướng đang cân nhắc:**)
-  1.
-  2.
-- **Xử lý tạm trong lúc chờ:**
-- **Kết quả:** 🔴 Mở
-```
+  1. Đường vạch ở giữa 2 đường vàng vẽ là loại gì?
+  2. Xe cứu thương (Ambulance) nên chọn nhãn `car`, `truck` hay có nhãn chuyên dụng riêng?
+  3. Có phải vẽ Bounding Box lồng trong Bounding Box không (ví dụ tài xế ngồi trong cabin xe)?
+- **Kết quả:** ↗️ Chờ Mentor giải đáp trong buổi Q&A tuần.
 
-Nhớ thêm một dòng vào bảng **Danh sách** ở đầu file.
+---
+
+## P-008
+
+**Lỗi nhầm lẫn phân loại nghiêm trọng và vẽ BBox bao quanh hạ tầng tĩnh**
+
+- **Loại:** Lỗi nhận thức quy chuẩn
+- **Mục guideline / Bài toán:** Bounding Box 2D
+- **Người phát hiện:** Nguyễn Đức Anh (Job 333) & Hoàng Bá Đạt (Job 337) · 13/11/2026
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/97/jobs/333 (Nhầm single/double yellow với white; nhầm vỉa hè với road curb; nhầm area/alternative với area/direct; nhầm truck/bus/car)
+  - https://cvat.edufun.ai/tasks/97/jobs/337 (Dùng BBox bao vạch kẻ đường, mặt đường và toà nhà; vẽ đè 3-4 hộp lồng nhau; gán sai bus thành train tại Frame 97; vẽ cả cần gạt nước xe camera tại Frame 95; quên tích occluded)
+- **Mô tả:** Annotator áp dụng sai quy định của bài toán BBox: BBox chỉ dùng cho các đối tượng hữu hạn cần phát hiện vị trí (xe cộ, người...), không dùng BBox để bao toàn bộ mặt đường, toà nhà hay vạch kẻ đường.
+- **Xử lý:** Quán triệt lại guideline của bài toán Bounding Box cho toàn bộ đội viên; trả về sửa gấp các job 333 và 337.
+- **Kết quả:** 🗣️ Đang quán triệt & sửa lại.
+
+---
+
+## P-009
+
+**Pain point công cụ CVAT: Thiếu Auto-Check lỗi Topology và rủi ro giật lag/mất dữ liệu**
+
+- **Loại:** Pain point công cụ
+- **Mục guideline / Bài toán:** QA Tooling & Workflow
+- **Người phát hiện:** Nhóm A-058 tổng hợp · 14/11/2026
+- **Mô tả:**
+  1. *Thiếu QA Tooling:* CVAT không tự phát hiện lỗi hình học (Gap hở ranh giới, Overlap đè class, Self-intersecting polygon). Reviewer phải soi kính lúp 300-500% bằng mắt thường rất chậm và dễ sót.
+  2. *Lag & Mất dữ liệu:* Canvas giật lag khi frame có hàng chục nghìn điểm; không có auto-save mượt, khi rớt mạng dễ mất 30-45 phút công sức.
+- **Hướng giải quyết:**
+  1. Viết script Python QA trong thư mục `source-tool/` để tự động kiểm tra file mask sau khi export (phát hiện chồng lấn, đa giác lỗi, lỗ hổng).
+  2. Bật Hardware Acceleration trên Chromium và đặt cấu hình nhắc nhở lưu định kỳ.
+- **Kết quả:** 🛠️ Đang xây dựng script trong [`source-tool/`](source-tool/).
