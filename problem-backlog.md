@@ -14,7 +14,7 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-004](#p-004) | Bỏ thân cột đèn/biển báo, chỉ khoanh bóng đèn lơ lửng | Lỗi phân loại (Critical) | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-003](so-quyet-dinh.md#qđ-003) |
 | [P-005](#p-005) | Ranh giới đa giác cẩu thả, bê tư duy BBox vào Segment (4-8 cạnh) | Lỗi chất lượng (Critical) | Boundary Tightness | ✅ Đã chốt | [QĐ-002](so-quyet-dinh.md#qđ-002) |
 | [P-006](#p-006) | Tường dải phân cách và đá ốp đầu cầu có tính là `wall` không? | Guideline chưa nói tới | Semantic Segmentation | ↗️ Hỏi BTC / Mentor | — |
-| [P-007](#p-007) | Vạch giữa 2 đường vàng, loại nhãn cho xe cứu thương, vẽ box lồng box | Guideline chưa nói tới | Bounding Box 2D | ↗️ Hỏi BTC / Mentor | — |
+| [P-007](#p-007) | Vạch giữa 2 đường vàng, xe cứu thương, vẽ box lồng box | Guideline chưa nói tới | Bounding Box 2D | ✅ Đã chốt | [QĐ-009](so-quyet-dinh.md#qđ-009) – [QĐ-011](so-quyet-dinh.md#qđ-011) |
 | [P-008](#p-008) | Dùng BBox bao vạch đường/toà nhà, nhầm bus thành train, vẽ cần gạt nước | Lỗi nhận thức quy chuẩn | Bounding Box 2D | 🗣️ Đã quán triệt | — |
 | [P-009](#p-009) | CVAT thiếu Auto-Check lỗi Topology và giật lag khi frame nặng | Pain point công cụ | CVAT / Tooling | 🛠️ Làm tool | [`source-tool/`](source-tool/) |
 | [P-010](#p-010) | Công cụ Polygon không có nút cắt giao nhau (xử lý bằng Z-Order) | Pain point công cụ | CVAT Segmentation | ✅ Đã chốt & Đã giải quyết | [QĐ-005](so-quyet-dinh.md#qđ-005) |
@@ -155,11 +155,11 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 - **Mục guideline / Bài toán:** Bounding Box 2D
 - **Người phát hiện:** Hoàng Thuận Thiên (Job 334) · 12/11/2026
 - **Link CVAT:** https://cvat.edufun.ai/tasks/97/jobs/334
-- **Mô tả:**
-  1. Đường vạch ở giữa 2 đường vàng vẽ là loại gì?
-  2. Xe cứu thương (Ambulance) nên chọn nhãn `car`, `truck` hay có nhãn chuyên dụng riêng?
-  3. Có phải vẽ Bounding Box lồng trong Bounding Box không (ví dụ tài xế ngồi trong cabin xe)?
-- **Kết quả:** ↗️ Chờ Mentor giải đáp trong buổi Q&A tuần.
+- **Mô tả & Kết quả chốt:**
+  1. *Xe cứu thương (Ambulance):* Quyết định **không gán nhãn** ([QĐ-009](so-quyet-dinh.md#qđ-009)).
+  2. *Vạch kẻ đường nằm giữa 2 vạch màu vàng:* Chốt vẽ thành nhãn **`lane/double yellow` và vẽ một đường ở giữa** ([QĐ-010](so-quyet-dinh.md#qđ-010)).
+  3. *Vẽ Bounding Box lồng trong Box (người trong cabin xe):* **Có vẽ**, và bắt buộc **set tình trạng là `truncated`** ([QĐ-011](so-quyet-dinh.md#qđ-011)).
+- **Kết quả:** ✅ Đã chốt toàn bộ ([QĐ-009](so-quyet-dinh.md#qđ-009) – [QĐ-011](so-quyet-dinh.md#qđ-011)).
 
 ---
 

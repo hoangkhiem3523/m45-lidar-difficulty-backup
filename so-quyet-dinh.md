@@ -16,6 +16,9 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-006](#qđ-006) | Xe Van trong bài toán Semantic Segmentation: Tự động gán nhãn `car` | 15/11/2026 | [P-012](problem-backlog.md#p-012) | Hiệu lực |
 | [QĐ-007](#qđ-007) | Gán nhãn chân cầu/trụ cầu: Chỉ tô chân cột cắm dưới đất, không tô thân cầu trên | 15/11/2026 | [P-013](problem-backlog.md#p-013) | Hiệu lực |
 | [QĐ-008](#qđ-008) | Cột biển báo giao thông quay ngược mặt sau: Vẫn gán là `traffic_sign` | 15/11/2026 | [P-014](problem-backlog.md#p-014) | Hiệu lực |
+| [QĐ-009](#qđ-009) | Quy định không gán nhãn đối với xe cứu thương (Ambulance) | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
+| [QĐ-010](#qđ-010) | Quy chuẩn vẽ vạch kẻ đường nằm giữa 2 vạch màu vàng (`lane/double yellow`) | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
+| [QĐ-011](#qđ-011) | Vẽ Bounding Box lồng nhau (người trong cabin) và set trạng thái `truncated` | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -151,4 +154,51 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 - **Quyết định:** Cột biển báo giao thông kể cả khi bị quay ngược mặt (mặt lưng quay về camera, không hiển thị nội dung) vẫn được xác định là đối tượng biển báo giao thông và **phải tô nhãn `traffic_sign`** (phần biển) kết hợp `pole` (phần cột đỡ theo QĐ-003).
 - **Việc phải làm theo:**
   - [x] Phổ biến cho annotator và reviewer áp dụng đồng bộ.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-009
+
+**Quy định không gán nhãn đối với xe cứu thương (Ambulance)**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-007](problem-backlog.md#p-007)
+- **Bối cảnh:** Xe cứu thương (Ambulance) là phương tiện chuyên dụng đặc thù nhưng tập nhãn quy định của bài toán không có class riêng, gây phân vân giữa việc gán `car`, `truck` hay bỏ qua.
+- **Quyết định:** Xe cứu thương (Ambulance) **quyết định không gán nhãn** (bỏ qua, không vẽ bounding box hay mask).
+- **Việc phải làm theo:**
+  - [x] Quán triệt toàn đội bỏ qua không gán nhãn khi gặp xe cứu thương.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-010
+
+**Quy chuẩn vẽ vạch kẻ đường nằm giữa 2 vạch màu vàng (`lane/double yellow`)**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-007](problem-backlog.md#p-007)
+- **Bối cảnh:** Khi gặp đoạn đường có vạch kẻ nằm ở khoảng giữa hai đường vạch vàng song song, annotator không rõ phân loại vào nhãn nào và cách vẽ như thế nào.
+- **Quyết định:** Đối với vạch kẻ đường nằm giữa 2 vạch màu vàng: **chốt vẽ thành `lane/double yellow` và vẽ một đường ở giữa** (thể hiện chuẩn xác vùng tim đường phân cách hai chiều).
+- **Việc phải làm theo:**
+  - [x] Áp dụng thống nhất cho các jobs gán nhãn làn đường / BBox.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-011
+
+**Vẽ Bounding Box lồng nhau (người trong cabin) và set trạng thái `truncated`**
+
+- **Ngày:** 15/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-007](problem-backlog.md#p-007)
+- **Bối cảnh:** Tình huống người ngồi bên trong xe (tài xế, hành khách nhìn qua kính lái/cửa sổ cabin), annotator băn khoăn có cần vẽ Bounding Box lồng trong Bounding Box của xe không và thiết lập thuộc tính gì.
+- **Quyết định:**
+  1. **Có vẽ Bounding Box lồng nhau:** Vẫn vẽ box riêng cho người (`person` / `pedestrian`) bên trong cabin xe.
+  2. **Thuộc tính bắt buộc:** Bắt buộc **set tình trạng là `truncated`** (bị cắt cúp / che khuất bởi khung xe).
+- **Việc phải làm theo:**
+  - [x] Phổ biến toàn đội kiểm tra và tích chọn thuộc tính `truncated` khi vẽ box lồng trong box.
 - **Trạng thái:** Hiệu lực
