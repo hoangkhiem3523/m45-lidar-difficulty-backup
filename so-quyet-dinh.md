@@ -12,7 +12,7 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-002](#qđ-002) | Tiêu chuẩn độ bám viền và phủ kín diện tích trong Semantic Segmentation | 11/11/2026 | [P-003](problem-backlog.md#p-003), [P-005](problem-backlog.md#p-005) | Hiệu lực |
 | [QĐ-003](#qđ-003) | Quy chuẩn dán nhãn kết cấu cột (`pole`) liên tục từ chân đế đến ngọn | 12/11/2026 | [P-004](problem-backlog.md#p-004) | Hiệu lực |
 | [QĐ-004](#qđ-004) | Quy định bắt buộc khử trùng lặp (Duplicate) và sửa lỗi tự cắt khi dùng AI Assist | 12/11/2026 | [P-001](problem-backlog.md#p-001), [P-002](problem-backlog.md#p-002) | Hiệu lực |
-| [QĐ-005](#qđ-005) | Thống nhất nhãn người (`Person` vs `Pedestrian`) và khuyến nghị dùng Brush/Mask | 15/11/2026 | [P-010](problem-backlog.md#p-010), [P-011](problem-backlog.md#p-011) | Hiệu lực |
+| [QĐ-005](#qđ-005) | Xử lý cắt trừ vùng đè polygon bằng Z-Order và thống nhất nhãn người | 15/11/2026 | [P-010](problem-backlog.md#p-010), [P-011](problem-backlog.md#p-011) | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -89,15 +89,18 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 
 ## QĐ-005
 
-**Thống nhất nhãn người (`Person` vs `Pedestrian`) và khuyến nghị dùng Brush/Mask**
+**Xử lý cắt trừ vùng đè polygon bằng Z-Order và thống nhất nhãn người**
 
 - **Ngày:** 15/11/2026
 - **Người tham gia:** @Tiny208 (chốt), Hoàng Bá Đạt, Nguyễn Trọng Hùng, Nguyễn Đức Anh
 - **Xuất phát từ:** [P-010](problem-backlog.md#p-010), [P-011](problem-backlog.md#p-011)
-- **Bối cảnh:** Job 1039 bị chồng lấn 2 layer `Person` và `Pedestrian` trên cùng một người; Job 1038 gặp khó khăn khi vẽ đa giác tiếp giáp vì Polygon không hỗ trợ nút tự động cắt trừ diện tích giao nhau như công cụ Brush/Mask.
+- **Bối cảnh:**
+  1. Job 1038 thắc mắc về việc công cụ Polygon không có nút cắt trừ vùng giao nhau như Brush/Mask, lo ngại bị đè mask khi xuất dữ liệu.
+  2. Job 1039 bị chồng lấn 2 layer `Person` và `Pedestrian` trên cùng một người đi bộ.
 - **Quyết định:**
-  1. **Quy tắc nhãn người:** Chỉ dùng duy nhất một nhãn theo quy định bộ nhãn của bài toán (ưu tiên `Pedestrian` cho người đi bộ trên đường/vỉa hè, không dán đè 2 nhãn cùng lúc).
-  2. **Kỹ thuật cắt giao:** Khi vẽ các mảng tiếp giáp phức tạp, khuyến khích annotator sử dụng chế độ Mask (Brush tool) để tận dụng nút cắt (subtract) tự động, hạn chế việc vẽ Polygon bị cắt chéo ranh giới.
+  1. **Cắt trừ vùng đè nhau bằng Z-Order:** Khi vẽ các đa giác tiếp giáp nhau bằng công cụ Polygon, không cần cắt gọt thủ công ranh giới. Áp dụng quy tắc **Z-Order** (lớp đối tượng phía trên/tiền cảnh luôn có Z-Order cao hơn lớp nền bên dưới). Khi xuất mask semantic segmentation, hệ thống CVAT tự động lấy lớp có Z-Order cao hơn đè lên lớp dưới, tạo đường cắt chuẩn xác 100% không để lại khe hở.
+  2. **Thống nhất nhãn người & khử trùng lặp:** Chỉ dùng 1 nhãn duy nhất cho mỗi đối tượng (ưu tiên `Pedestrian` cho người đi bộ). Đã rà soát và xóa bỏ toàn bộ layer duplicate trên Job 1039 trước khi nghiệm thu.
 - **Việc phải làm theo:**
-  - [ ] Toàn bộ đội viên áp dụng thống nhất cho tuần 02.
+  - [x] Đã xử lý và nghiệm thu xong trên Job 1038 và Job 1039.
+  - [x] Phổ biến cho toàn đội quy tắc áp dụng Z-Order khi vẽ các vùng giao nhau.
 - **Trạng thái:** Hiệu lực

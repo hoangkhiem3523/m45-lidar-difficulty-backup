@@ -9,21 +9,21 @@ Copy từng phần bên dưới dán vào các ô tương ứng trên form Phoen
 Mọi ô đều đã được tính toán kỹ để vượt qua yêu cầu số ký tự tối thiểu của hệ thống.
 
 --------------------------------------------------------------------------------
-MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 466 ký tự)
+MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 504 ký tự)
 --------------------------------------------------------------------------------
-Trong tuần 01, nhóm A-058 (Group 7) đã hoàn thành xuất sắc 100% chỉ tiêu với 200/200 ảnh trên hệ thống CVAT (gồm 100/100 ảnh Semantic Segmentation Task 237 và 100/100 ảnh Bounding Box Task 97). Cả 10/10 jobs đều đã hoàn thành vòng review và được nghiệm thu (Accept). Bản thân tôi đã hoàn thành 20 ảnh Job 1036 (SEG) đạt nghiệm thu, 20 ảnh Job 334 (BBOX); hoàn tất review chéo Job 1039 (SEG) và Job 335 (BBOX); đồng thời cập nhật toàn bộ nhật ký tuần, backlog và sổ quyết định lên repo GitHub.
+Trong tuần 01, nhóm A-058 (Group 7) đã hoàn thành xuất sắc 100% chỉ tiêu với 200/200 ảnh trên hệ thống CVAT (gồm 100/100 ảnh Semantic Segmentation Task 237 và 100/100 ảnh Bounding Box Task 97). Cả 10/10 jobs đều đã được nghiệm thu (Accept). Bản thân tôi đã hoàn thành 20 ảnh Job 1036 (SEG), 20 ảnh Job 334 (BBOX); review chéo Job 1039 và Job 335; cùng đội giải quyết dứt điểm vấn đề cắt trừ vùng đè polygon bằng cơ chế Z-Order và fix triệt để lỗi chồng lấn Person/Pedestrian; cập nhật đầy đủ nhật ký tuần, backlog và sổ quyết định lên GitHub.
 
 
 --------------------------------------------------------------------------------
-MỤC 2: ĐANG LÀM (Yêu cầu tối thiểu: 80 ký tự | Hiện tại: 337 ký tự)
+MỤC 2: ĐANG LÀM (Yêu cầu tối thiểu: 80 ký tự | Hiện tại: 332 ký tự)
 --------------------------------------------------------------------------------
-Đang cùng nhóm rà soát lại các điểm lưu ý kỹ thuật sau nghiệm thu (lỗi chồng lấn layer Person/Pedestrian, xử lý triệt để các đa giác tự cắt chéo). Đồng thời chuẩn bị kế hoạch cho tuần 02, nghiên cứu xây dựng script Python tự động kiểm tra lỗi topology (mask overlap, self-intersection) cho bài toán Segmentation trong source-tool.
+Đang cùng nhóm rà soát lại toàn bộ dữ liệu tuần 1 theo quy chuẩn Z-Order đã thống nhất, kiểm tra chuẩn hóa không còn lỗi tự cắt chéo. Đồng thời chuẩn bị kế hoạch cho tuần 02, nghiên cứu xây dựng script Python tự động kiểm tra lỗi topology (mask overlap, self-intersection) cho bài toán Segmentation trong thư mục source-tool.
 
 
 --------------------------------------------------------------------------------
-MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 279 ký tự)
+MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 260 ký tự)
 --------------------------------------------------------------------------------
-Công cụ Polygon trên CVAT không có tính năng tự động cắt vùng giao nhau như Mask (Brush), gây khó khăn khi xử lý biên giáp ranh; một số nhãn chưa rõ ràng trong guideline (xe cứu thương, vạch giữa 2 đường vàng, tường đá mố cầu); tình trạng nhầm lẫn giữa 2 lớp Person và Pedestrian.
+Một số tình huống thực tế chưa có trong guideline: phân loại cho xe cứu thương (Ambulance) nên chọn car hay truck, vạch kẻ nằm giữa 2 vạch vàng, và quy chuẩn tường dải phân cách đá ốp mố cầu có được coi là wall không; CVAT thiếu cơ chế auto-check topology.
 
 
 --------------------------------------------------------------------------------
@@ -37,11 +37,11 @@ https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/nhat-ky-tuan/tuan-
 
 
 --------------------------------------------------------------------------------
-MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 395 ký tự)
+MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 300 ký tự)
 --------------------------------------------------------------------------------
-1. Khi vẽ bằng Polygon trên CVAT, có mẹo hoặc tính năng nào để tự động cắt phần giao nhau (subtract) như khi dùng Brush/Mask không?
-2. Xe cứu thương (Ambulance) nên chọn nhãn car, truck hay nhãn chuyên dụng? Vạch giữa 2 đường vàng và tường đá mố cầu có tính là wall không?
-3. Hai nhãn Person và Pedestrian trong guideline phân biệt thế nào để tránh annotator bị nhầm lẫn hoặc dán đè lên nhau?
+1. Xe cứu thương (Ambulance) nên chọn nhãn car, truck hay nhãn chuyên dụng riêng?
+2. Vạch kẻ đường nằm giữa 2 vạch liền màu vàng và tường dải phân cách/đá ốp mố cầu có được coi là wall không?
+3. Có cần vẽ Bounding Box lồng trong Bounding Box (ví dụ tài xế ngồi trong cabin xe) không?
 
 
 ================================================================================

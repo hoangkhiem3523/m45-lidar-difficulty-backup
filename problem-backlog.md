@@ -17,8 +17,8 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-007](#p-007) | Vạch giữa 2 đường vàng, loại nhãn cho xe cứu thương, vẽ box lồng box | Guideline chưa nói tới | Bounding Box 2D | ↗️ Hỏi BTC / Mentor | — |
 | [P-008](#p-008) | Dùng BBox bao vạch đường/toà nhà, nhầm bus thành train, vẽ cần gạt nước | Lỗi nhận thức quy chuẩn | Bounding Box 2D | 🗣️ Đã quán triệt | — |
 | [P-009](#p-009) | CVAT thiếu Auto-Check lỗi Topology và giật lag khi frame nặng | Pain point công cụ | CVAT / Tooling | 🛠️ Làm tool | [`source-tool/`](source-tool/) |
-| [P-010](#p-010) | Công cụ Polygon không có nút cắt giao nhau (phải dùng Mask/Brush mới có nút cắt) | Pain point công cụ | CVAT Segmentation | ↗️ Hỏi Mentor / ✅ [QĐ-005](so-quyet-dinh.md#qđ-005) |
-| [P-011](#p-011) | Chồng chéo và nhầm lẫn giữa hai lớp `Person` và `Pedestrian` | Lỗi quy chuẩn phân loại | Semantic Segmentation | ✅ Đã chốt | [QĐ-005](so-quyet-dinh.md#qđ-005) |
+| [P-010](#p-010) | Công cụ Polygon không có nút cắt giao nhau (xử lý bằng Z-Order) | Pain point công cụ | CVAT Segmentation | ✅ Đã chốt & Đã giải quyết | [QĐ-005](so-quyet-dinh.md#qđ-005) |
+| [P-011](#p-011) | Chồng chéo và nhầm lẫn giữa hai lớp `Person` và `Pedestrian` | Lỗi quy chuẩn phân loại | Semantic Segmentation | ✅ Đã chốt & Đã fix | [QĐ-005](so-quyet-dinh.md#qđ-005) |
 
 **Loại:**
 - *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập trong tài liệu hướng dẫn.
@@ -195,16 +195,15 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 
 ## P-010
 
-**Công cụ Polygon không có nút cắt giao nhau (phải dùng Mask/Brush mới có nút cắt)**
+**Công cụ Polygon không có nút cắt giao nhau (Xử lý bằng Z-Order)**
 
 - **Loại:** Pain point công cụ
 - **Mục guideline / Bài toán:** Semantic Segmentation Tooling
 - **Người phát hiện:** Nguyễn Trọng Hùng (Reviewer Job 1038) · 15/11/2026
 - **Link CVAT:** https://cvat.edufun.ai/tasks/237/jobs/1038
-- **Mô tả:** Khi gán nhãn các vùng tiếp giáp nhau (như ranh giới đường, vỉa hè, cây xanh, ô tô), annotator dùng công cụ Polygon truyền thống thì không có tính năng tự động cắt trừ (subtract/cut overlapping area) khi vẽ đè lên nhau, dẫn đến nhiều chỗ bị chồng lấn ranh giới. Trong khi đó, nếu chuyển sang dùng công cụ Mask (Brush tool) thì CVAT lại có nút hỗ trợ cắt giao rất nhanh và tiện.
-- **Hậu quả:** Annotator mất nhiều thời gian căn chỉnh từng điểm đỉnh (vertex) hoặc để sót lỗi overlap giữa các đa giác.
-- **Hướng xử lý:** Khuyến nghị đội viên khi gán nhãn các đối tượng dạng vùng phủ dày đặc thì ưu tiên dùng Brush/Mask để tận dụng nút cắt, hoặc hỏi mentor mẹo thao tác cắt nhanh trên công cụ Polygon.
-- **Kết quả:** ↗️ Đưa vào câu hỏi cho Mentor & ✅ [QĐ-005](so-quyet-dinh.md#qđ-005).
+- **Mô tả:** Khi gán nhãn các vùng tiếp giáp nhau (như ranh giới đường, vỉa hè, cây xanh, ô tô), annotator dùng công cụ Polygon truyền thống thì không có tính năng tự động cắt trừ (subtract/cut overlapping area) khi vẽ đè lên nhau, dẫn đến lo ngại các mảng bị đè lớp. Trong khi đó, nếu chuyển sang dùng công cụ Mask (Brush tool) thì CVAT lại có nút hỗ trợ cắt giao.
+- **Giải pháp đã chốt & xử lý:** Không cần phải cắt thủ công đường biên polygon hay chuyển đổi công cụ. Trong CVAT, khi xuất mask semantic segmentation, hệ thống tự động xử lý dựa trên thuộc tính **Z-Order** (lớp có Z-Order cao hơn sẽ tự động đè lên và cắt trừ phần pixel của lớp có Z-Order thấp hơn bên dưới). Do đó, chỉ cần gán đúng thứ tự Z-Order (vật nhỏ/tiền cảnh > nền) là giải quyết triệt để vấn đề mà không tốn công căn chỉnh đỉnh polygon.
+- **Kết quả:** ✅ Đã giải quyết & áp dụng ([QĐ-005](so-quyet-dinh.md#qđ-005)).
 
 ---
 
@@ -216,7 +215,7 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 - **Mục guideline / Bài toán:** Semantic Segmentation Taxonomy
 - **Người phát hiện:** Hoàng Thuận Thiên (Reviewer Job 1039) · 15/11/2026
 - **Link CVAT:** https://cvat.edufun.ai/tasks/237/jobs/1039
-- **Mô tả:** Trong Job 1039, xuất hiện tình trạng cùng một người đang đi bộ nhưng lại bị gắn đồng thời cả hai layer `Person` và `Pedestrian` đè lên nhau, hoặc cùng một phân cảnh nhưng người thì gán `person`, người lại gán `pedestrian`.
-- **Hậu quả:** Gây mâu thuẫn nhãn (label ambiguity) và lỗi chồng đè đối tượng 100%, gây nhiễu nghiêm trọng khi huấn luyện mạng nơ-ron phân đoạn.
-- **Xử lý:** Thống nhất quy ước phân loại nội bộ: chỉ dùng một nhãn duy nhất theo đúng taxonomy dataset yêu cầu; xóa bỏ hoàn toàn lớp đè thừa.
-- **Kết quả:** ✅ [QĐ-005](so-quyet-dinh.md#qđ-005).
+- **Mô tả:** Trong Job 1039, xuất hiện tình trạng cùng một người đang đi bộ nhưng lại bị gắn đồng thời cả hai layer `Person` và `Pedestrian` đè lên nhau.
+- **Hậu quả:** Gây mâu thuẫn nhãn (label ambiguity) và lỗi chồng đè đối tượng 100%, gây nhiễu khi huấn luyện mạng nơ-ron phân đoạn.
+- **Giải pháp đã xử lý:** Đã tiến hành rà soát và fix trực tiếp trên Job 1039: xóa bỏ hoàn toàn layer bị duplicate, thống nhất chỉ dùng duy nhất nhãn chuẩn xác cho người đi bộ, đảm bảo không còn đối tượng nào bị chồng lấn hai lớp.
+- **Kết quả:** ✅ Đã fix & nghiệm thu hoàn tất ([QĐ-005](so-quyet-dinh.md#qđ-005)).
