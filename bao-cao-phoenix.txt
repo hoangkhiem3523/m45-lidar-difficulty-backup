@@ -9,21 +9,21 @@ Copy từng phần bên dưới dán vào các ô tương ứng trên form Phoen
 Mọi ô đều đã được tính toán kỹ để vượt qua yêu cầu số ký tự tối thiểu của hệ thống.
 
 --------------------------------------------------------------------------------
-MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 578 ký tự)
+MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự | Hiện tại: 566 ký tự)
 --------------------------------------------------------------------------------
-Trong tuần 02, nhóm A-058 (Group 7) đã tiếp nhận 2 bài toán mới mã W2 gồm Human Pose Estimation (Task W2-POSE-G7-T1) và Face Annotation (Task W2-FACE-G7-T1) với tổng chỉ tiêu 300 ảnh. Tính đến thời điểm hiện tại, nhóm đã hoàn thành gán nhãn 150/300 ảnh (đạt 50% tiến độ tuần 2), trong đó Task POSE đạt 90/150 ảnh (60%) và Task FACE đạt 60/150 ảnh (40%). Bản thân tôi đã hoàn thành 100% chỉ tiêu gán nhãn cá nhân gồm 30 ảnh Job 1667 (POSE) và 30 ảnh Job 2023 (FACE), đồng thời sẵn sàng tiến hành review chéo cho đồng đội và cập nhật nhật ký tuần 2 lên repo GitHub.
+Trong tuần 02, nhóm A-058 (Group 7) đã bứt phá tiến độ gán nhãn đạt 270/300 ảnh (đạt 90% chỉ tiêu tuần), trong đó hoàn thành 100% Task W2-POSE-G7-T1 (150/150 ảnh) và 80% Task W2-FACE-G7-T1 (120/150 ảnh). Đã có 2 jobs Pose (Job 1667 và Job 1669) hoàn tất review và được nghiệm thu Complete & Accept sau khi sửa triệt để các lỗi lệch keypoint khớp tay/chân. Cá nhân tôi đã hoàn thành 60/60 ảnh (Job 1667 và 2023), đã qua nghiệm thu Job 1667; cùng nhóm chốt quy chuẩn người quay mặt đi thì không đánh nhãn theo mentor và cập nhật toàn bộ tài liệu lên GitHub.
 
 
 --------------------------------------------------------------------------------
-MỤC 2: ĐANG LÀM (Yêu cầu tối thiểu: 80 ký tự | Hiện tại: 332 ký tự)
+MỤC 2: ĐANG LÀM (Yêu cầu tối thiểu: 80 ký tự | Hiện tại: 280 ký tự)
 --------------------------------------------------------------------------------
-Đang tiến hành review chéo các job của thành viên khác (Job 1665 bài toán Pose và Job 2022 bài toán Face); cùng Lead tuần 2 đôn đốc các thành viên còn lại đẩy nhanh tiến độ để hoàn thành 150 ảnh còn lại trước hạn chốt tuần; đồng thời tổng hợp các trường hợp khớp bị che khuất và mặt nghiêng góc lớn để chuẩn hóa quy chuẩn.
+Đang tiến hành review chéo các job Pose và Face của thành viên khác (Job 1665 và Job 2022); đôn đốc hoàn thành nốt 30 ảnh của Job 2026 để đạt 100% khối lượng tuần 2 (300/300 ảnh); đồng thời chuẩn hóa dữ liệu keypoint theo hướng dẫn giải phẫu học cơ thể người.
 
 
 --------------------------------------------------------------------------------
-MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 262 ký tự)
+MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 245 ký tự)
 --------------------------------------------------------------------------------
-Đối với Task Pose, các điểm khớp bị che khuất (occluded joints) do tư thế ngồi hoặc vật cản chưa rõ có cần ước lượng vị trí giải phẫu không; đối với Task Face, các khuôn mặt nghiêng góc lớn hoặc đeo khẩu trang/kính râm khó xác định landmark chuẩn xác.
+Vấn đề người quay mặt đi đã được mentor chốt giải quyết. Hiện tại khó khăn chủ yếu nằm ở việc xác định hướng xoay cổ chân, ống chân và nội suy các khớp bị che khuất trong bài toán Pose, đòi hỏi reviewer phải kiểm tra kỹ từng frame.
 
 
 --------------------------------------------------------------------------------
@@ -31,16 +31,16 @@ MỤC 4: LINK (Tối đa 5 link)
 --------------------------------------------------------------------------------
 https://github.com/AI20K-Build-Phase-Cohort-5/A-058
 https://docs.google.com/spreadsheets/d/13k1hD0St-UsLqLsiJYgnMikl6_yPTfiATxO-zaxuk_E/edit?gid=2085677865#gid=2085677865
+https://cvat.edufun.ai/tasks/412
 https://cvat.edufun.ai/tasks/483
 https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/nhat-ky-tuan/tuan-02.md
-https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/so-quyet-dinh.md
 
 
 --------------------------------------------------------------------------------
-MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 391 ký tự)
+MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự | Hiện tại: 367 ký tự)
 --------------------------------------------------------------------------------
-1. Với bài toán Pose Estimation, khi một điểm keypoint bị che khuất hoàn toàn (ví dụ tay/chân bị thân người hoặc vật thể khác che), quy chuẩn là nên ước lượng vị trí giải phẫu học và đánh dấu occluded hay bỏ qua không chấm điểm đó?
-2. Với bài toán Face, các khuôn mặt bị che khuất phần lớn bởi khẩu trang y tế hoặc tóc thì các điểm landmark mũi và khóe miệng có cần đánh ước lượng không?
+1. Với bài toán Pose Estimation, trường hợp các khớp chân bị che khuất (như người ngồi khuất chân sau bàn/ghế) thì mức độ dung sai cho phép khi nội suy vị trí xương cẳng chân và cổ chân là bao nhiêu pixel?
+2. Có mẹo hoặc phím tắt nào trên CVAT để kiểm tra nhanh thứ tự các điểm skeleton tránh nhầm lẫn giữa bên trái và bên phải không?
 
 
 ================================================================================

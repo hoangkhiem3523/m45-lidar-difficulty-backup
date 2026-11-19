@@ -22,6 +22,8 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-012](#p-012) | Phân loại xe Van trong Semantic Segmentation (gán là `car` hay `truck`) | Guideline mơ hồ | Semantic Segmentation | ✅ Đã chốt | [QĐ-006](so-quyet-dinh.md#qđ-006) |
 | [P-013](#p-013) | Quy chuẩn gán nhãn vật thể là chân cầu / trụ cầu vượt | Guideline chưa nói tới | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-007](so-quyet-dinh.md#qđ-007) |
 | [P-014](#p-014) | Cột biển báo giao thông (`traffic_sign`) bị quay ngược mặt sau | Guideline chưa nói tới | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-008](so-quyet-dinh.md#qđ-008) |
+| [P-015](#p-015) | Người quay mặt đi trong Face Annotation: Có đánh hay để outside? | Guideline chưa nói tới | Face Annotation | ✅ Đã chốt | [QĐ-013](so-quyet-dinh.md#qđ-013) |
+| [P-016](#p-016) | Lỗi định hướng keypoints trong Pose: Nhầm cổ chân, ống chân, hông | Lỗi kỹ thuật gán nhãn | Pose Estimation | ✅ Đã chốt & Đã fix | Hướng dẫn Task 412 |
 
 **Loại:**
 - *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập trong tài liệu hướng dẫn.
@@ -258,3 +260,31 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 - **Mô tả:** Biển báo giao thông cắm ven đường có mặt sau (mặt lưng) quay về phía camera (không nhìn thấy ký hiệu mặt trước). Chưa rõ có được coi là biển báo giao thông cần gán hay bỏ qua.
 - **Kết quả chốt:** Vẫn xác định là biển báo giao thông và **phải tô nhãn `traffic_sign`** (phần biển) kết hợp `pole` (phần thân cột đỡ theo QĐ-003).
 - **Kết quả:** ✅ [QĐ-008](so-quyet-dinh.md#qđ-008)
+
+---
+
+## P-015
+
+**Người quay mặt đi trong Face Annotation: Có đánh hay để outside?**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline / Bài toán:** Face Detection & Landmarks (Task `W2-FACE-G7-T1`)
+- **Người phát hiện:** Hoàng Thuận Thiên (Job 2023) · 19/11/2026
+- **Mô tả:** Trong Job 2023, xuất hiện tình huống người quay lưng lại hoặc ngoảnh mặt đi khiến toàn bộ các đặc điểm khuôn mặt (mắt, mũi, miệng) không nhìn thấy được. Annotator băn khoăn nên gán nhãn hay gắn cờ trạng thái `outside`.
+- **Kết quả chốt:** Đã xin ý kiến Mentor và Mentor chốt: **Không đánh** (không vẽ bounding box hay landmark cho người quay mặt đi) ([QĐ-013](so-quyet-dinh.md#qđ-013)).
+- **Kết quả:** ✅ Đã chốt ([QĐ-013](so-quyet-dinh.md#qđ-013)).
+
+---
+
+## P-016
+
+**Lỗi định hướng keypoints trong Pose: Nhầm cổ chân, ống chân, hông**
+
+- **Loại:** Lỗi kỹ thuật gán nhãn
+- **Mục guideline / Bài toán:** Human Pose Estimation (Task 412 / `W2-POSE-G7-T1`)
+- **Người phát hiện:** Hoàng Sỹ Khiêm (Review Job 1667) & Hoàng Bá Đạt (Review Job 1669) · 19/11/2026
+- **Mô tả:** Trong quá trình review Task Pose, phát hiện các lỗi sai lệch keypoint:
+  - Sai vị trí khuỷu tay và hông ở nhiều frame (Job 1667).
+  - Nhầm hướng cổ chân điểm 16 (ảnh 73); nhầm hướng ống chân và cổ chân điểm 15, 17 (ảnh 76); nhầm hông và ống chân điểm 13, 15 (ảnh 77); nội suy chưa chuẩn phần ống chân bị che khuất (ảnh 78 - Job 1669).
+- **Xử lý:** Reviewer đã cắm issue trực tiếp trên CVAT và Annotator đã sửa xong toàn bộ (Đã fix), Lead đã nghiệm thu Complete. Quán triệt đội ngũ chú ý thứ tự số hiệu keypoint theo sơ đồ giải phẫu học cơ thể người.
+- **Kết quả:** ✅ Đã fix & nghiệm thu hoàn tất.

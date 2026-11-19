@@ -20,6 +20,7 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-010](#qđ-010) | Quy chuẩn vẽ vạch kẻ đường nằm giữa 2 vạch màu vàng (`lane/double yellow`) | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
 | [QĐ-011](#qđ-011) | Vẽ Bounding Box lồng nhau (người trong cabin) và set trạng thái `truncated` | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
 | [QĐ-012](#qđ-012) | Gán nhãn tường dải phân cách bê tông và phần đá ốp mố cầu là `wall` | 15/11/2026 | [P-006](problem-backlog.md#p-006) | Hiệu lực |
+| [QĐ-013](#qđ-013) | Quy chuẩn Face Annotation: Người quay mặt đi thì không gán nhãn | 19/11/2026 | [P-015](problem-backlog.md#p-015) · Mentor chốt | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -217,4 +218,19 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 - **Quyết định:** Thống nhất toàn bộ phần **tường của dải phân cách cứng bê tông** và **phần đá ốp vào mặt đất dưới hai bên đầu cầu / mố cầu** được quy ước **gán nhãn là `wall`** trong bài toán Semantic Segmentation.
 - **Việc phải làm theo:**
   - [x] Áp dụng cho Job 1038 và toàn bộ các job Semantic Segmentation về sau.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-013
+
+**Quy chuẩn Face Annotation: Người quay mặt đi thì không gán nhãn**
+
+- **Ngày:** 19/11/2026
+- **Người tham gia:** Mentor (chốt), @Tiny208, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Hoàng Bá Đạt, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-015](problem-backlog.md#p-015) (Job 2023 - Task `W2-FACE-G7-T1`)
+- **Bối cảnh:** Khi gán nhãn bài toán Face Detection & Landmarks, xuất hiện tình huống người trong ảnh quay lưng lại hoặc quay mặt đi chỗ khác khiến các đặc trưng diện mạo không nhìn thấy được. Annotator phân vân nên đánh dấu hay để nhãn trạng thái `outside`.
+- **Quyết định:** Mentor đã chốt chính thức: Đối với tình huống **người quay mặt đi (không hiển thị các đặc điểm nhận diện khuôn mặt) thì quyết định KHÔNG ĐÁNH (không gán nhãn, không vẽ box hay landmark)**.
+- **Việc phải làm theo:**
+  - [x] Áp dụng ngay cho Job 2023 và toàn bộ các job Face của Task `W2-FACE-G7-T1`.
 - **Trạng thái:** Hiệu lực
