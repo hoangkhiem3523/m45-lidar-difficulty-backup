@@ -24,6 +24,7 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-014](#p-014) | Cột biển báo giao thông (`traffic_sign`) bị quay ngược mặt sau | Guideline chưa nói tới | Infrastructure Taxonomy | ✅ Đã chốt | [QĐ-008](so-quyet-dinh.md#qđ-008) |
 | [P-015](#p-015) | Người quay mặt đi trong Face Annotation: Có đánh hay để outside? | Guideline chưa nói tới | Face Annotation | ✅ Đã chốt | [QĐ-013](so-quyet-dinh.md#qđ-013) |
 | [P-016](#p-016) | Lỗi định hướng keypoints trong Pose: Nhầm cổ chân, ống chân, hông | Lỗi kỹ thuật gán nhãn | Pose Estimation | ✅ Đã chốt & Đã fix | Hướng dẫn Task 412 |
+| [P-017](#p-017) | Quy chuẩn gán nhãn lông mày và trường hợp người không có lông mày | Guideline chưa nói tới | Face Annotation | ✅ Đã chốt & Đã fix | [QĐ-014](so-quyet-dinh.md#qđ-014) |
 
 **Loại:**
 - *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập trong tài liệu hướng dẫn.
@@ -288,3 +289,20 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
   - Nhầm hướng cổ chân điểm 16 (ảnh 73); nhầm hướng ống chân và cổ chân điểm 15, 17 (ảnh 76); nhầm hông và ống chân điểm 13, 15 (ảnh 77); nội suy chưa chuẩn phần ống chân bị che khuất (ảnh 78 - Job 1669).
 - **Xử lý:** Reviewer đã cắm issue trực tiếp trên CVAT và Annotator đã sửa xong toàn bộ (Đã fix), Lead đã nghiệm thu Complete. Quán triệt đội ngũ chú ý thứ tự số hiệu keypoint theo sơ đồ giải phẫu học cơ thể người.
 - **Kết quả:** ✅ Đã fix & nghiệm thu hoàn tất.
+
+---
+
+## P-017
+
+**Quy chuẩn gán nhãn lông mày và trường hợp người không có lông mày**
+
+- **Loại:** Guideline chưa nói tới / Lỗi kỹ thuật gán nhãn
+- **Mục guideline / Bài toán:** Face Detection & Landmarks (Task `W2-FACE-G7-T1`)
+- **Người phát hiện:** Hoàng Sỹ Khiêm (Review Job 2023), Nguyễn Đức Anh (Review Job 2024 & Annotate Job 2025) · 21/11/2026
+- **Mô tả:**
+  1. *Vị trí landmark lông mày:* Annotator dễ bị đánh lệch hoặc đánh vào giữa/dưới lông mày. Quy định chuẩn yêu cầu phải **đánh sát mép trên của lông mày** (Job 2024).
+  2. *Người không có lông mày:* Trường hợp người cạo lông mày hoặc lông mày bị che khuất hoàn toàn (Job 2025).
+- **Kết quả chốt:**
+  1. Landmark lông mày bắt buộc phải bám sát mép trên lông mày (Job 2023 và 2024 đã annotate lại và fix hoàn tất).
+  2. Trường hợp người không có lông mày: **chốt để trạng thái `outside`** theo hướng dẫn của Mentor ([QĐ-014](so-quyet-dinh.md#qđ-014)).
+- **Kết quả:** ✅ Đã chốt & Đã fix ([QĐ-014](so-quyet-dinh.md#qđ-014)).

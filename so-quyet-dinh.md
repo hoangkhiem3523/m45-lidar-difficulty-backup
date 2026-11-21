@@ -21,6 +21,7 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-011](#qđ-011) | Vẽ Bounding Box lồng nhau (người trong cabin) và set trạng thái `truncated` | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực |
 | [QĐ-012](#qđ-012) | Gán nhãn tường dải phân cách bê tông và phần đá ốp mố cầu là `wall` | 15/11/2026 | [P-006](problem-backlog.md#p-006) | Hiệu lực |
 | [QĐ-013](#qđ-013) | Quy chuẩn Face Annotation: Người quay mặt đi thì không gán nhãn | 19/11/2026 | [P-015](problem-backlog.md#p-015) · Mentor chốt | Hiệu lực |
+| [QĐ-014](#qđ-014) | Quy chuẩn gán nhãn lông mày: Bám sát mép trên; không có thì để `outside` | 21/11/2026 | [P-017](problem-backlog.md#p-017) · Mentor Duty | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -233,4 +234,22 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 - **Quyết định:** Mentor đã chốt chính thức: Đối với tình huống **người quay mặt đi (không hiển thị các đặc điểm nhận diện khuôn mặt) thì quyết định KHÔNG ĐÁNH (không gán nhãn, không vẽ box hay landmark)**.
 - **Việc phải làm theo:**
   - [x] Áp dụng ngay cho Job 2023 và toàn bộ các job Face của Task `W2-FACE-G7-T1`.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-014
+
+**Quy chuẩn gán nhãn lông mày: Bám sát mép trên; không có thì để `outside`**
+
+- **Ngày:** 21/11/2026
+- **Người tham gia:** Mentor (chốt), @Tiny208, Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Hoàng Bá Đạt, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-017](problem-backlog.md#p-017) (Job 2023, Job 2024, Job 2025 - Task `W2-FACE-G7-T1`)
+- **Bối cảnh:** Trong đợt review cuối tuần (Mentor Duty) bài toán Face Annotation, phát hiện tình trạng annotator đánh lệch điểm lông mày hoặc nhầm vị trí đường viền lông mày; đồng thời gặp tình huống người không có lông mày (do cạo hoặc che khuất) chưa rõ xử lý thế nào.
+- **Quyết định:**
+  1. **Vị trí landmark lông mày:** Khi gán nhãn điểm mốc lông mày, bắt buộc phải đánh **bám sát mép trên của lông mày**, không đánh vào giữa hay mép dưới.
+  2. **Trường hợp không có lông mày:** Đối với người không có lông mày (hoặc bị che khuất hoàn toàn), quy ước **set trạng thái là `outside`**.
+- **Việc phải làm theo:**
+  - [x] Đã rà soát và fix dứt điểm trên toàn bộ các Job 2023, 2024, 2025.
+  - [x] Áp dụng chuẩn mực cho các bài toán Face về sau.
 - **Trạng thái:** Hiệu lực
