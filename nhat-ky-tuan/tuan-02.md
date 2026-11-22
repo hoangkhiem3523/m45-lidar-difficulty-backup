@@ -35,28 +35,38 @@
 
 *Mức hoàn thành: ✅ xong và đã qua review / nghiệm thu · 🟡 đang làm / chờ review · ⛔ bị chặn / rejected cần sửa · ⬜ chưa bắt đầu*
 
-## Tổng kết tuần 02 (Báo cáo Mentor Duty cuối tuần)
+## Tổng kết tuần 02 (Kết quả Mentor Duty & Nghiệm thu chính thức)
 
 - **Khối lượng thực hiện:**
-  - Task POSE (`W2-POSE-G7-T1`): **150 / 150 ảnh (100%)** — Cả 5/5 jobs đã review và nghiệm thu `Complete`.
-  - Task FACE (`W2-FACE-G7-T1`): **150 / 150 ảnh (100%)** — Cả 5/5 jobs đã review và nghiệm thu `Complete`.
+  - Task POSE (`W2-POSE-G7-T1`): **150 / 150 ảnh (100%)** — Cả 5/5 jobs đã review, sửa lỗi theo tool mentor và nghiệm thu `Complete / Acceptance`.
+  - Task FACE (`W2-FACE-G7-T1`): **150 / 150 ảnh (100%)** — Cả 5/5 jobs đã review, sửa lỗi mép trên lông mày và nghiệm thu `Complete / Acceptance`.
   - Tổng số lượng ảnh hoàn thành toàn nhóm: **300 / 300 ảnh (100% chỉ tiêu tuần 02)**.
-- **Chất lượng và kết quả Nghiệm thu:**
-  - **10 / 10 jobs** đã hoàn thành vòng review chéo (Complete) và được Lead nghiệm thu chính thức (Complete), sẵn sàng cho buổi Mentor Duty cuối tuần.
-  - 100% các issues cắm trên CVAT (lệch khuỷu tay, nhầm hướng cổ chân/ống chân, lệch lông mày) đều đã được annotator sửa chữa triệt để trước khi chốt nghiệm thu.
+- **Chất lượng và kết quả Mentor Duty tối 22/11/2026:**
+  - **Tool tự động quét lỗi của Mentor:** Mentor sử dụng tool QA tự động quét Task Pose và phát hiện:
+    - *Frame 88:* Bị bỏ trống.
+    - *18 frame thiếu skeleton (< 7 items):* Do annotator xóa skeleton khi gặp chi thể bị che khuất.
+    - *10 frame thừa/trùng skeleton (13–14 items):* Do ảnh chụp xe máy chở 2 người và annotator gán cả 2.
+  - **Xử lý nhanh chóng và triệt để:**
+    - Toàn đội đã họp trao đổi nhanh, quán triệt quy định bắt buộc: **mỗi frame phải có đúng 7 items**, chi thể khuất set **`Outside`** (không được xóa), và đối với xe chở 2 người thì **chỉ gán nhãn người lái xe** ([QĐ-015](../so-quyet-dinh.md#qđ-015)).
+    - Quán triệt quy trình đóng issue trên CVAT: **chỉ bấm `Resolve`**, tuyệt đối **không xóa (`Delete`) issue** để giữ lịch sử nghiệm thu cho Mentor kiểm tra ([QĐ-016](../so-quyet-dinh.md#qđ-016)).
+    - Cả nhóm đồng loạt rà soát và fix dứt điểm toàn bộ các frame lỗi ngay trong buổi làm việc.
+  - **Kết quả nghiệm thu:** 10/10 jobs của cả hai Task Pose và Face đều đã được chuyển trạng thái sang **Acceptance** và **Complete**.
 - **Quy chuẩn ban hành mới trong tuần 02:**
   - **[QĐ-013](../so-quyet-dinh.md#qđ-013):** Tình huống người quay mặt đi (không hiển thị các đặc điểm khuôn mặt) thì **không đánh nhãn** (đã chốt cùng Mentor).
   - **[QĐ-014](../so-quyet-dinh.md#qđ-014):** Điểm landmark lông mày bắt buộc phải đánh **bám sát mép trên của lông mày**; trường hợp người không có lông mày thì quy ước để trạng thái **`outside`**.
+  - **[QĐ-015](../so-quyet-dinh.md#qđ-015):** Quy chuẩn Pose: Bắt buộc đúng 7 items/frame, không thấy để `Outside`, chỉ gán người lái xe (xóa skeleton người ngồi sau).
+  - **[QĐ-016](../so-quyet-dinh.md#qđ-016):** Quy trình đóng issue trên CVAT: Bắt buộc bấm `Resolve`, tuyệt đối không `Delete` issue.
   - **[P-016](../problem-backlog.md#p-016):** Đúc rút cẩm nang các lỗi keypoint dễ nhầm lẫn trong Pose Estimation (hướng cổ chân #16, ống chân #15/#17, hông #13/#15 và kỹ thuật nội suy chi thể bị che khuất).
+  - **[P-018](../problem-backlog.md#p-018) & [P-019](../problem-backlog.md#p-019):** Xử lý dứt điểm các lỗi phát hiện qua tool kiểm tra tự động của mentor và chuẩn hóa thao tác resolve issue trên CVAT.
 
 ## Vướng mắc & Rào cản đã giải quyết
 
 1. **Về quy chuẩn kỹ thuật:**
    - Đã giải quyết triệt để vấn đề người quay mặt đi ([QĐ-013](../so-quyet-dinh.md#qđ-013)) và trường hợp người không có lông mày / vị trí mép trên lông mày ([QĐ-014](../so-quyet-dinh.md#qđ-014)).
-   - Toàn bộ các thắc mắc về nội suy khớp bị che khuất và hướng xoay cổ chân/ống chân trong Task Pose đã được rà soát và fix dứt điểm.
+   - Giải quyết triệt để lỗi thiếu/thừa skeleton trong Pose thông qua quy tắc "chuẩn 7 items/frame, chi thể khuất để Outside, chỉ gán người lái" ([QĐ-015](../so-quyet-dinh.md#qđ-015)).
 2. **Về quy trình làm việc:**
-   - Nhóm duy trì tốt cơ chế review chéo nghiêm túc: reviewer cắm issue chi tiết trên từng ảnh/frame, annotator sửa trực tiếp trên CVAT và báo cáo "Đã fix" trước khi Lead bấm Complete.
-   - Thống nhất quy ước cập nhật bảng theo dõi (Reviewer điền cột K, Annotator ghi chú cột G).
+   - Đội ngũ phối hợp phản ứng nhanh: khi mentor quét ra lỗi qua tool tự động, toàn nhóm đã cùng đăng nhập CVAT, chia nhau đối chiếu theo bảng object list và fix dứt điểm chỉ trong vòng 30 phút.
+   - Thống nhất quy trình xử lý issue: chuyển toàn bộ các issue đã sửa sang trạng thái `Resolve` ([QĐ-016](../so-quyet-dinh.md#qđ-016)), đảm bảo tính minh bạch và truy vết chất lượng cho ban mentor.
 
 ## Kế hoạch tuần 03
 

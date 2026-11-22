@@ -25,6 +25,8 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-015](#p-015) | Người quay mặt đi trong Face Annotation: Có đánh hay để outside? | Guideline chưa nói tới | Face Annotation | ✅ Đã chốt | [QĐ-013](so-quyet-dinh.md#qđ-013) |
 | [P-016](#p-016) | Lỗi định hướng keypoints trong Pose: Nhầm cổ chân, ống chân, hông | Lỗi kỹ thuật gán nhãn | Pose Estimation | ✅ Đã chốt & Đã fix | Hướng dẫn Task 412 |
 | [P-017](#p-017) | Quy chuẩn gán nhãn lông mày và trường hợp người không có lông mày | Guideline chưa nói tới | Face Annotation | ✅ Đã chốt & Đã fix | [QĐ-014](so-quyet-dinh.md#qđ-014) |
+| [P-018](#p-018) | Lỗi thiếu/thừa skeleton trong Pose (quét tool mentor: 7 items/frame, xe 2 người) | Lỗi quy chuẩn gán nhãn | Pose Estimation | ✅ Đã chốt & Đã fix | [QĐ-015](so-quyet-dinh.md#qđ-015) |
+| [P-019](#p-019) | Thói quen bấm Delete thay vì Resolve khi đóng issue trên CVAT | Sai quy trình kiểm soát | CVAT / Quy trình Review | ✅ Đã chốt | [QĐ-016](so-quyet-dinh.md#qđ-016) |
 
 **Loại:**
 - *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập trong tài liệu hướng dẫn.
@@ -306,3 +308,37 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
   1. Landmark lông mày bắt buộc phải bám sát mép trên lông mày (Job 2023 và 2024 đã annotate lại và fix hoàn tất).
   2. Trường hợp người không có lông mày: **chốt để trạng thái `outside`** theo hướng dẫn của Mentor ([QĐ-014](so-quyet-dinh.md#qđ-014)).
 - **Kết quả:** ✅ Đã chốt & Đã fix ([QĐ-014](so-quyet-dinh.md#qđ-014)).
+
+---
+
+## P-018
+
+**Lỗi thiếu/thừa skeleton trong Pose Estimation (quét tool tự động của Mentor)**
+
+- **Loại:** Lỗi quy chuẩn gán nhãn / Lỗi số lượng đối tượng
+- **Mục guideline / Bài toán:** Human Pose Estimation (Task 412 / `W2-POSE-G7-T1`)
+- **Người phát hiện:** Mentor (quét bằng tool kiểm tra tự động trong buổi Mentor Duty tối 22/11/2026) · Phổ biến bởi Hoàng Sỹ Khiêm, Nguyễn Đức Anh, @Tiny208
+- **Mô tả:**
+  - Mentor chạy tool tự động quét toàn bộ Task Pose và phát hiện:
+    1. *Frame 88:* Bị bỏ trống hoàn toàn (chưa có skeleton).
+    2. *18 frame bị thiếu skeleton (< 7 items):* Ví dụ frame 36 chỉ có 1 skeleton, frame 64 có 2, frame 86 có 3. Nguyên nhân do annotator thấy bộ phận người bị che khuất thì tự ý xóa skeleton đi thay vì giữ lại.
+    3. *10 frame bị gán thừa/trùng (13–14 items):* Gồm các frame 11, 33, 41, 81, 96, 105, 109, 113, 119, 129. Nguyên nhân do ảnh chụp xe máy chở 2 người (tài xế và người ngồi sau), annotator gán cả 2 người dẫn tới gấp đôi số skeleton (14 items thay vì 7).
+- **Xử lý:**
+  - Quy chuẩn bắt buộc: Mỗi frame phải có **chính xác 7 items**.
+  - Bộ phận nào không nhìn thấy thì phải set trạng thái **`Outside`**, tuyệt đối **không được xóa skeleton**.
+  - Đối với xe chở 2 người, chỉ gán nhãn cho người lái xe chính, xóa bỏ skeleton của người ngồi sau.
+  - Cả nhóm đã phối hợp rà soát nhanh qua bảng danh sách đối tượng, bổ sung frame 88, kéo đủ 7 items ở 18 frame thiếu và xóa người phụ ở 10 frame thừa.
+- **Kết quả:** ✅ Đã chốt & Đã fix ([QĐ-015](so-quyet-dinh.md#qđ-015)). Toàn bộ Task Pose đã được chấp thuận (Acceptance) và chuyển trạng thái Complete.
+
+---
+
+## P-019
+
+**Quy trình đóng issue bằng nút Resolve trên CVAT (tránh xóa mất lịch sử issue)**
+
+- **Loại:** Sai quy trình kiểm soát chất lượng
+- **Mục guideline / Bài toán:** CVAT / Quy trình Review & Mentor Duty
+- **Người phát hiện:** Hoàng Thuận Thiên, Hoàng Sỹ Khiêm, Nguyễn Đức Anh · 22/11/2026
+- **Mô tả:** Trong quá trình xử lý phản hồi từ Mentor Duty, một số thành viên có thói quen xóa bỏ (Delete) issue sau khi sửa xong thay vì bấm `Resolve`. Việc này làm mất lịch sử comment và checklist của reviewer/mentor, khiến mentor không thể đối chiếu lại các lỗi đã được sửa hay chưa.
+- **Xử lý:** Quán triệt trong đội ngũ quy trình bắt buộc: Sau khi hoàn thành việc sửa lỗi theo yêu cầu của reviewer hoặc mentor, **chỉ bấm nút `Resolve`**, tuyệt đối **không được bấm xóa (Delete)** issue.
+- **Kết quả:** ✅ Đã chốt ([QĐ-016](so-quyet-dinh.md#qđ-016)).

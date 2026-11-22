@@ -22,6 +22,8 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 | [QĐ-012](#qđ-012) | Gán nhãn tường dải phân cách bê tông và phần đá ốp mố cầu là `wall` | 15/11/2026 | [P-006](problem-backlog.md#p-006) | Hiệu lực |
 | [QĐ-013](#qđ-013) | Quy chuẩn Face Annotation: Người quay mặt đi thì không gán nhãn | 19/11/2026 | [P-015](problem-backlog.md#p-015) · Mentor chốt | Hiệu lực |
 | [QĐ-014](#qđ-014) | Quy chuẩn gán nhãn lông mày: Bám sát mép trên; không có thì để `outside` | 21/11/2026 | [P-017](problem-backlog.md#p-017) · Mentor Duty | Hiệu lực |
+| [QĐ-015](#qđ-015) | Quy chuẩn Pose: Bắt buộc đúng 7 items/frame, không thấy để Outside, chỉ gán người lái | 22/11/2026 | [P-018](problem-backlog.md#p-018) · Mentor Duty | Hiệu lực |
+| [QĐ-016](#qđ-016) | Quy trình đóng issue trên CVAT: Bấm Resolve, tuyệt đối không xóa issue | 22/11/2026 | [P-019](problem-backlog.md#p-019) · Thống nhất nội bộ | Hiệu lực |
 
 **Trạng thái:** Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -252,4 +254,40 @@ Ghi lại những gì đội đã chốt, và **vì sao**. Ba tuần sau không 
 - **Việc phải làm theo:**
   - [x] Đã rà soát và fix dứt điểm trên toàn bộ các Job 2023, 2024, 2025.
   - [x] Áp dụng chuẩn mực cho các bài toán Face về sau.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-015
+
+**Quy chuẩn Pose: Bắt buộc đúng 7 items/frame, không thấy để Outside, chỉ gán người lái**
+
+- **Ngày:** 22/11/2026
+- **Người tham gia:** Mentor (chốt), Hoàng Sỹ Khiêm (Lead Pose), Nguyễn Đức Anh (Lead Face), @Tiny208, Hoàng Bá Đạt, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-018](problem-backlog.md#p-018) (Phản hồi từ tool kiểm tra tự động của Mentor trong buổi Mentor Duty tối 22/11/2026)
+- **Bối cảnh:** Mentor quét tự động phát hiện: frame 88 bị trống; 18 frame thiếu skeleton (< 7 items do annotator tự ý xóa bộ phận không thấy); 10 frame bị gán thừa/trùng (13–14 items do trong ảnh có 2 người và annotator gán cả 2).
+- **Quyết định:**
+  1. **Đủ 7 items là bắt buộc:** Mọi frame trong Task Pose bắt buộc phải có **chính xác 7 items (skeleton)**, không được thừa và không được thiếu.
+  2. **Không thấy thì để Outside:** Bộ phận/chi thể nào không nhìn thấy (bị khuất hoặc nằm ngoài khung hình) thì bắt buộc phải gán nhãn trạng thái **`Outside`**, tuyệt đối **không được xóa skeleton**.
+  3. **Chỉ gán người lái xe:** Trường hợp trong khung hình có từ 2 người trở lên (xe chở 2 người), quy ước **chỉ vẽ người lái chính** (người điều khiển phương tiện), xóa bỏ skeleton của người ngồi sau/người phụ để đảm bảo mỗi frame chỉ có đúng 7 items.
+- **Việc phải làm theo:**
+  - [x] Đã rà soát và fix xong 100% các frame vi phạm (frame 88, các frame thiếu và 10 frame bị trùng) ngay trong buổi Mentor Duty tối 22/11.
+  - [x] Quán triệt toàn đội ghi nhớ quy tắc "7 items/frame" cho các task Pose tiếp theo.
+- **Trạng thái:** Hiệu lực
+
+---
+
+## QĐ-016
+
+**Quy trình đóng issue trên CVAT: Bấm Resolve, tuyệt đối không xóa issue**
+
+- **Ngày:** 22/11/2026
+- **Người tham gia:** @Tiny208 (chốt), Hoàng Sỹ Khiêm, Nguyễn Đức Anh, Hoàng Bá Đạt, Nguyễn Trọng Hùng
+- **Xuất phát từ:** [P-019](problem-backlog.md#p-019) & Thảo luận quy trình Mentor Duty
+- **Bối cảnh:** Khi reviewer hoặc mentor cắm issue chỉ ra lỗi trên từng frame, một số bạn có thói quen xóa bỏ issue (Delete) sau khi sửa xong, làm mất lịch sử rà soát và khiến Mentor/Reviewer không đối chiếu lại được.
+- **Quyết định:** Khi sửa xong lỗi được cắm trên CVAT:
+  1. Bắt buộc **chỉ bấm nút `Resolve`** để đánh dấu đã xử lý xong.
+  2. Tuyệt đối **không được xóa (Delete) issue**.
+- **Việc phải làm theo:**
+  - [x] Áp dụng đồng bộ cho tất cả thành viên trong nhóm.
 - **Trạng thái:** Hiệu lực
