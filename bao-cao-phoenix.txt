@@ -1,5 +1,5 @@
 ================================================================================
-                    NỘI DUNG ĐIỀN BÁO CÁO PHOENIX (TUẦN 02)
+              NỘI DUNG ĐIỀN BÁO CÁO PHOENIX (GIỮA TUẦN 03 - 26/11/2026)
                              Nhóm A-058 (Group 7)
                Người nộp: Hoàng Thuận Thiên (MSSV: 2A202603270)
 ================================================================================
@@ -11,19 +11,19 @@ Mọi ô đều đã được tính toán kỹ để vượt qua yêu cầu số
 --------------------------------------------------------------------------------
 MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự)
 --------------------------------------------------------------------------------
-Trong tuần 02, nhóm A-058 (Group 7) đã xuất sắc hoàn thành 100% chỉ tiêu với 300/300 ảnh trên hệ thống CVAT (gồm 150/150 ảnh Task W2-POSE-G7-T1 và 150/150 ảnh Task W2-FACE-G7-T1). Bản thân tôi đã hoàn thành 60/60 ảnh (Job 1667 và Job 2023), đồng thời hoàn thành review chéo Job 1665 và Job 2022. Trong buổi Mentor Duty tối 22/11/2026, nhóm đã phối hợp xử lý dứt điểm toàn bộ các phản hồi từ tool kiểm tra tự động của Mentor: bổ sung frame 88 bị trống, kéo đủ 7 items cho 18 frame thiếu (không thấy để Outside), và xóa người phụ cho 10 frame thừa đối với xe chở 2 người (chỉ gán người lái); đồng thời resolve toàn bộ các issue trên CVAT. Cả 10/10 jobs của 2 task đều đã được chuyển trạng thái sang Acceptance và Complete. Đã ban hành và tài liệu hóa QĐ-013, QĐ-014, QĐ-015, QĐ-016 cùng P-018, P-019 lên GitHub và cập nhật đồng bộ Google Sheet.
+Trong nửa đầu tuần 03 (23/11 – 26/11/2026), nhóm A-058 (Group 7) đã tiếp nhận Task W3-Cuboid3d-G7-T1 (chỉ tiêu 120 ảnh) do Nguyễn Trọng Hùng làm Lead. Tính đến thời điểm báo cáo Mentor Duty giữa tuần, nhóm đã hoàn thành gán nhãn 60/120 ảnh (đạt 50% tiến độ) qua 3 jobs đầu tiên gồm Job 2816 (Hoàng Bá Đạt - 20 ảnh), Job 2817 (Hoàng Thuận Thiên - 20 ảnh) và Job 2818 (Hoàng Sỹ Khiêm - 20 ảnh). Bản thân tôi đã hoàn thành 100% phần gán nhãn được giao (20/20 ảnh của Job 2817) và tổng hợp tiến độ lên Google Sheet cùng GitHub.
 
 
 --------------------------------------------------------------------------------
 MỤC 2: ĐANG LÀM (Yêu cầu tối thiểu: 80 ký tự)
 --------------------------------------------------------------------------------
-Đã hoàn tất nghiệm thu toàn bộ 10/10 jobs của tuần 02 sang trạng thái Acceptance và Complete; đang chuẩn hóa và hoàn thiện bộ tài liệu quy chuẩn (so-quyet-dinh, problem-backlog, nhat-ky-tuan); sẵn sàng tiếp nhận phân công dữ liệu và bài toán tuần 03 từ Ban tổ chức.
+Nhóm đang tiến hành phân công nốt 60 ảnh còn lại của Task W3-Cuboid3d-G7-T1, đồng thời bố trí Reviewer chéo cho 3 jobs đã gán xong (2816, 2817, 2818) để kiểm tra chất lượng, cắm issue và sửa lỗi kịp thời trước đợt nghiệm thu cuối tuần.
 
 
 --------------------------------------------------------------------------------
 MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự)
 --------------------------------------------------------------------------------
-Hiện tại nhóm không còn vướng mắc nào. Toàn bộ các vấn đề kỹ thuật và phản hồi từ tool tự động của Mentor trong buổi Mentor Duty tối 22/11 đều đã được nhóm rà soát, xử lý dứt điểm và đạt chuẩn 100%.
+Hiện tại 3 jobs đã gán xong (2816, 2817, 2818) chưa có Reviewer chéo và 60 ảnh còn lại chưa cập nhật đầy đủ Job ID/người phụ trách trên Google Sheet; ngoài ra nhóm cần lưu ý thêm về chuẩn gán nhãn Cuboid 3D cho các ca vật thể bị che khuất.
 
 
 --------------------------------------------------------------------------------
@@ -31,16 +31,14 @@ MỤC 4: LINK (Tối đa 5 link)
 --------------------------------------------------------------------------------
 https://github.com/AI20K-Build-Phase-Cohort-5/A-058
 https://docs.google.com/spreadsheets/d/13k1hD0St-UsLqLsiJYgnMikl6_yPTfiATxO-zaxuk_E/edit?gid=2085677865#gid=2085677865
-https://cvat.edufun.ai/tasks/412
-https://cvat.edufun.ai/tasks/483
-https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/nhat-ky-tuan/tuan-02.md
+https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/nhat-ky-tuan/tuan-03.md
 
 
 --------------------------------------------------------------------------------
 MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự)
 --------------------------------------------------------------------------------
-1. Sau khi nhóm đã khắc phục triệt để các phản hồi từ tool tự động (chuẩn 7 skeleton/frame, resolve 100% issue) và chuyển toàn bộ sang Acceptance & Complete, Mentor đánh giá chất lượng tổng thể của nhóm đạt mức nào và có cần lưu ý thêm điểm gì không?
-2. Định hướng và khối lượng bài toán của tuần 03 sẽ tập trung vào dạng gán nhãn nào (tiếp tục Pose/Face hay chuyển sang bài toán khác) để nhóm chủ động tìm hiểu trước tài liệu và chuẩn bị quy chuẩn?
+1. Với bài toán mới Cuboid 3D của tuần 03, Mentor có lưu ý đặc biệt nào về cách xác định kích thước hộp 3D, hướng xoay (orientation) hoặc xử lý các phương tiện bị che khuất một phần không?
+2. Khi review chéo Cuboid 3D trên CVAT, tiêu chí sai số (về góc xoay hoặc độ bám viền 3D) mức nào thì bắt buộc phải cắm issue sửa lại?
 
 
 ================================================================================
