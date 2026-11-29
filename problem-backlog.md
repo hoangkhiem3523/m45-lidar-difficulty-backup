@@ -27,6 +27,7 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 | [P-017](#p-017) | Quy chuẩn gán nhãn lông mày và trường hợp người không có lông mày | Guideline chưa nói tới | Face Annotation | ✅ Đã chốt & Đã fix | [QĐ-014](so-quyet-dinh.md#qđ-014) |
 | [P-018](#p-018) | Lỗi thiếu/thừa skeleton trong Pose (quét tool mentor: 7 items/frame, xe 2 người) | Lỗi quy chuẩn gán nhãn | Pose Estimation | ✅ Đã chốt & Đã fix | [QĐ-015](so-quyet-dinh.md#qđ-015) |
 | [P-019](#p-019) | Thói quen bấm Delete thay vì Resolve khi đóng issue trên CVAT | Sai quy trình kiểm soát | CVAT / Quy trình Review | ✅ Đã chốt | [QĐ-016](so-quyet-dinh.md#qđ-016) |
+| [P-020](#p-020) | Cách vẽ Cuboid 3D cho xe đầu kéo và rơ-moóc (`truck` vs `trailer`) | Guideline chưa nói tới | Cuboid 3D Annotation | ↗️ Hỏi BTC / Mentor | Chờ Mentor chốt |
 
 **Loại:**
 - *Guideline chưa nói tới:* Tình huống thực tế chưa được đề cập trong tài liệu hướng dẫn.
@@ -342,3 +343,18 @@ Ghi ngay khi gặp, kể cả lúc chưa biết xử lý thế nào. Một edge 
 - **Mô tả:** Trong quá trình xử lý phản hồi từ Mentor Duty, một số thành viên có thói quen xóa bỏ (Delete) issue sau khi sửa xong thay vì bấm `Resolve`. Việc này làm mất lịch sử comment và checklist của reviewer/mentor, khiến mentor không thể đối chiếu lại các lỗi đã được sửa hay chưa.
 - **Xử lý:** Quán triệt trong đội ngũ quy trình bắt buộc: Sau khi hoàn thành việc sửa lỗi theo yêu cầu của reviewer hoặc mentor, **chỉ bấm nút `Resolve`**, tuyệt đối **không được bấm xóa (Delete)** issue.
 - **Kết quả:** ✅ Đã chốt ([QĐ-016](so-quyet-dinh.md#qđ-016)).
+
+---
+
+## P-020
+
+**Cách vẽ và phân nhãn xe đầu kéo & rơ-moóc (`truck` vs `trailer`) trong Cuboid 3D**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline / Bài toán:** Cuboid 3D Annotation (Task `W3-Cuboid3d-G7-T1`)
+- **Người phát hiện:** Hoàng Thuận Thiên (`@Tiny208`, Job `2817`) · 29/11/2026
+- **Mô tả:** Khi gán nhãn Cuboid 3D trong Job `2817`, gặp tình huống xe đầu kéo nối liền với phần thân rơ-moóc phía sau. Annotator chưa rõ quy chuẩn:
+  1. Đánh tách riêng 2 cuboid (phần đầu kéo là `truck`, phần thân rơ-moóc là `trailer`)?
+  2. Hay gộp chung lại thành 1 cuboid duy nhất? Và nếu đánh 1 cái thì chọn nhãn `truck` hay `trailer`?
+- **Xử lý:** Đưa vào báo cáo Mentor Duty cuối tuần 03 (29/11/2026) để xin ý kiến chốt chính thức từ Mentor và thống nhất áp dụng cho toàn bộ 5 jobs của Task `W3-Cuboid3d-G7-T1`.
+- **Kết quả:** ↗️ Chờ Mentor chốt.
