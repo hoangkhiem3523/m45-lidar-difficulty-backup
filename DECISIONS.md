@@ -8,4 +8,5 @@
 | 30/11 | Chiếu 3D→2D | Dùng trực tiếp `get_sample_data` & `Box.render` của `nuscenes-devkit` | Tránh tự viết ma trận chiếu gây lệch vị trí box trên ảnh camera | Khiêm |
 | 30/11 | Demo App | Dùng `Streamlit + Plotly`, đọc dữ liệu pre-extract nhẹ trong `app/demo_cases/` | Chạy mượt offline khi thuyết trình, không load 4GB raw lúc demo | Khiêm, Đạt |
 | 30/11 | Thư viện Python | Ghim `numpy<2.0` trong `requirements.txt` | Tránh lỗi tương thích với `nuscenes-devkit` | Khiêm |
+| 30/11 | Chiến lược 100 CU Colab | Không train lại model 3D; chỉ dùng ~10–20 CU cho inference CenterPoint (1-sweep vs 5-sweep) + chạy mở rộng thống kê trên 1 phần `trainval` (nếu kịp tiến độ) | Đúng trọng tâm Data-centric, tránh sa lầy debug train, tăng sức nặng số liệu (cỡ mẫu lớn + chứng minh AI pre-label cũng mạnh lên nhờ multi-sweep) | Khiêm |
 | *TBD* | Ngưỡng Baseline & Pilot | *Cập nhật sau J1.1 (EDA) & khóa cứng sau J1.5* | Dựa trên phân bố P10/P25 và kết quả chấm mù 60 mẫu | Khiêm, Thiên |
