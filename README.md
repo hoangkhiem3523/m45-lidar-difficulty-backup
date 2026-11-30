@@ -2,12 +2,20 @@
 
 Tự động chấm **độ khó hình học 3D** cho từng vật thể LiDAR (`nuScenes v1.0-mini`, 404 samples) theo 3 mức **Xanh / Vàng / Đỏ** để phân luồng gán nhãn, và **gộp 3–5 frame LiDAR (multi-sweep)** nhằm cứu các ca thưa điểm.
 
-## Xem nhanh tổng quan & chia việc
-Mở trực tiếp file [`index.html`](index.html) bằng trình duyệt (1 file duy nhất, 3 tab):
-1. **Tổng quan:** Bài toán, 3 chỉ số cần chứng minh, 4 sản phẩm đầu ra, luồng chạy.
-2. **Chia việc 5 người:** Bảng phân công lọc theo tên + bảng tick kỹ năng.
-3. **Chi tiết 16 Job:** Input, Output (DoD), các bước làm và bẫy kỹ thuật cho từng job.
+## Tài liệu nhanh cho cả team
+- [`index.html`](index.html) — **Trang chính 3 tab** (Tổng quan · Chia việc 5 người · Chi tiết 16 Job), mở trực tiếp bằng trình duyệt.
+- [`configs/thresholds.yaml`](configs/thresholds.yaml) — Toàn bộ ngưỡng Baseline, Pilot và tham số Multi-sweep.
+- [`DECISIONS.md`](DECISIONS.md) — Nhật ký chốt quyết định kỹ thuật (dùng khi phản biện).
+- [`EXPERIMENTS.md`](EXPERIMENTS.md) — Bảng chốt số liệu thực nghiệm duy nhất (dùng chung cho biểu đồ, báo cáo, slide).
+- [`docs/annotation_guideline.md`](docs/annotation_guideline.md) — Quy tắc chấm mù 60 mẫu (`J1.5`) và bấm giờ 15 cuboid (`J3.3`).
 
-## Cấu trúc thư mục
-- `index.html` — Trang tổng hợp chính gửi cho cả team xem.
-- `document/` — Tài liệu chi tiết & bản nháp tham khảo.
+## Data Contract (khóa join: `sample_token, ann_token`)
+1. `data/objects.csv` — `sample_token, ann_token, class, dist, num_pts, w, l, h, visibility`
+2. `outputs/reports/hard_case_list.csv` — thêm `density, pca_ratio, cam_visible, tier_baseline, tier_pilot, reason`
+3. `outputs/reports/multisweep_rescue.csv` — thêm `tier_1s, tier_3s, tier_5s, rescued`
+4. `outputs/reports/correlation_metrics.csv` — thêm `iou_3d, yaw_err_deg, matched`
+
+## 3 Quy ước làm việc gọn
+1. **Không push dữ liệu thô** (`data/v1.0-mini/` ~4GB đã có trong `.gitignore`).
+2. **Không hard-code ngưỡng** trong Python — đọc từ `configs/thresholds.yaml`.
+3. **Pull trước khi push**; mọi số liệu chốt ghi vào `EXPERIMENTS.md`.

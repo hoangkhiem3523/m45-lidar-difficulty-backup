@@ -1,0 +1,11 @@
+# DECISIONS — Nhật ký chốt quyết định kỹ thuật (M45)
+
+> Chỉ ghi những quyết định ảnh hưởng đến thuật toán, ngưỡng hoặc kiến trúc để có bằng chứng khi phản biện.
+
+| Ngày | Hạng mục | Quyết định đã chốt | Lý do | Người chốt |
+| :--- | :--- | :--- | :--- | :--- |
+| 30/11 | Hệ tọa độ chuẩn | Quy toàn bộ point cloud & GT box về hệ `LIDAR_TOP` của keyframe hiện tại; tính PCA/mật độ trong hệ local của từng box | Tránh lệch tọa độ giữa `extract`, `scoring`, `multisweep` và `eval_corr` | Khiêm |
+| 30/11 | Chiếu 3D→2D | Dùng trực tiếp `get_sample_data` & `Box.render` của `nuscenes-devkit` | Tránh tự viết ma trận chiếu gây lệch vị trí box trên ảnh camera | Khiêm |
+| 30/11 | Demo App | Dùng `Streamlit + Plotly`, đọc dữ liệu pre-extract nhẹ trong `app/demo_cases/` | Chạy mượt offline khi thuyết trình, không load 4GB raw lúc demo | Khiêm, Đạt |
+| 30/11 | Thư viện Python | Ghim `numpy<2.0` trong `requirements.txt` | Tránh lỗi tương thích với `nuscenes-devkit` | Khiêm |
+| *TBD* | Ngưỡng Baseline & Pilot | *Cập nhật sau J1.1 (EDA) & khóa cứng sau J1.5* | Dựa trên phân bố P10/P25 và kết quả chấm mù 60 mẫu | Khiêm, Thiên |
