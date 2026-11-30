@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M45 — LiDAR Annotation Difficulty Analyzer</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --ok: #15803d;
+      --warn: #a16207;
+      --danger: #b91c1c;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px 0;
+    }
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .doc-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .doc-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 2px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* Main */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Typography & Layout */
+    .lead {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2:first-child { margin-top: 0; }
+    h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+      background: #fff;
+    }
+    .box-subtle {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+      background: var(--bg-subtle);
+    }
+    .box ul, .box-subtle ul {
+      padding-left: 18px;
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+    .box li, .box-subtle li { margin-bottom: 5px; }
+    .box li:last-child, .box-subtle li:last-child { margin-bottom: 0; }
+    .box p { font-size: 14px; color: var(--ink-2); }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.hidden { display: none; }
+
+    .c { text-align: center; }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .dot-g { background: var(--ok); }
+    .dot-y { background: var(--warn); }
+    .dot-r { background: var(--danger); }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .tag-crit {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    /* Simple Filter Bar */
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .f-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .f-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .f-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Pipeline SVG */
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      background: #fff;
+    }
+    .svg-box svg { width: 100%; min-width: 760px; height: auto; display: block; }
+
+    /* Tab 3: Job Explorer (Minimal Split) */
+    .split {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .job-list {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .job-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--bg-subtle);
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .job-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .job-row:last-child { border-bottom: none; }
+    .job-row:hover { background: var(--bg-subtle); }
+    .job-row.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .job-row .jid {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    .job-row.active .jid { color: var(--accent); font-weight: 700; }
+    .job-row .jowner {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .detail-card {
+      position: sticky;
+      top: 102px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      background: #fff;
+    }
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-title { font-size: 17px; font-weight: 700; }
+    .detail-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .detail-sec { margin-bottom: 14px; }
+    .detail-sec:last-child { margin-bottom: 0; }
+    .detail-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .detail-steps {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .detail-steps li { margin-bottom: 5px; }
+    .note-warn {
+      border-left: 3px solid var(--danger);
+      background: #fef2f2;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: #7f1d1d;
+      border-radius: 0 6px 6px 0;
+    }
+    .jump-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 4px;
+      display: inline-block;
+    }
+    .jump-link:hover { text-decoration: underline; }
+
+    /* Tick table */
+    .tick { font-weight: 700; color: var(--ink); }
+    .no-tick { color: #cbd5e1; }
+
+    @media (max-width: 820px) {
+      .split { grid-template-columns: 1fr; }
+      .detail-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="title-row">
+        <div class="doc-title">M45 — LiDAR Point Density &amp; Annotation Difficulty Analyzer</div>
+        <div class="doc-meta">nuScenes v1.0-mini (404 samples) · Team 5 người</div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="overview">1. Tổng quan</button>
+        <button class="tab-btn" data-tab="team">2. Chia việc 5 người</button>
+        <button class="tab-btn" data-tab="jobs">3. Chi tiết 16 Job</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
+    <section class="panel active" id="tab-overview">
+      <p class="lead">
+        Tự động chấm <strong>độ khó hình học 3D</strong> cho từng vật thể LiDAR (chia 3 mức <strong>Xanh / Vàng / Đỏ</strong>) để phân luồng người gán nhãn, và <strong>gộp 3–5 frame LiDAR (multi-sweep)</strong> nhằm cứu các ca thưa điểm cho dễ vẽ hơn.
+      </p>
+
+      <h2>Bài toán &amp; Cách giải quyết</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Vấn đề thực tế</h3>
+          <ul>
+            <li>Thiếu người gán nhãn 3D cứng, trong khi LiDAR nhiều vật thể ở xa hoặc bị che khuất.</li>
+            <li>Điểm thưa hoặc chỉ dính 1 cạnh → phải đoán mò góc xoay <code>yaw</code> &amp; kích thước → vẽ lâu, sai IoU.</li>
+            <li>Cách cũ chỉ đếm số điểm (<code>num_pts</code>) hay báo nhầm: xe tải 15 điểm rất khó vẽ, vật nhỏ 15 điểm lại dễ.</li>
+          </ul>
+        </div>
+        <div class="box-subtle">
+          <h3>Hướng xử lý của M45</h3>
+          <ul>
+            <li><strong>Pilot Scoring:</strong> tính mật độ theo diện tích + độ trải hình học XY (PCA L-shape) + check chéo camera 2D.</li>
+            <li><strong>Auto-Routing (Xanh / Vàng / Đỏ):</strong> đúng ca cho đúng người hoặc AI pre-label.</li>
+            <li><strong>Multi-sweep:</strong> gộp 3–5 frame LiDAR (có bù <code>ego-pose</code>) làm dày point cloud trước khi vẽ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>3 Chỉ số phải chứng minh</h2>
+      <div class="grid-3">
+        <div class="box">
+          <div class="kicker">KPI 01</div>
+          <h3>Hard-case Precision</h3>
+          <p>Pilot (hình học 3D + 2D) bắt ca khó chuẩn hơn Baseline (chỉ đếm <code>num_pts</code>). Chứng minh bằng <strong>chấm mù 60 mẫu</strong> (30 Baseline + 30 Pilot, ẩn nhãn).</p>
+        </div>
+        <div class="box">
+          <div class="kicker">KPI 02</div>
+          <h3>Correlation density–error</h3>
+          <p>Điểm càng thưa/méo → 3D IoU càng giảm, lệch <code>yaw</code> càng tăng. Chứng minh bằng <strong>CenterPoint trên 404 sample</strong> (Pearson/Spearman + p-value).</p>
+        </div>
+        <div class="box">
+          <div class="kicker">KPI 03</div>
+          <h3>Multi-sweep Rescue Rate</h3>
+          <p>Gộp 3–5 sweeps kéo được bao nhiêu % ca Đỏ lên Vàng/Xanh + <strong>bấm giờ người vẽ 15 cuboid khó</strong> (1-sweep vs 5-sweep).</p>
+        </div>
+      </div>
+
+      <h2>4 Sản phẩm đầu ra</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thành phần</th>
+              <th>File chính</th>
+              <th>Đầu vào → Đầu ra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Bộ chấm độ khó</strong></td>
+              <td><code>src/scoring.py</code></td>
+              <td><code>objects.csv</code> → <code>hard_case_list.csv</code> (<code>tier_baseline</code>, <code>tier_pilot</code> Xanh/Vàng/Đỏ + lý do)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Module Multi-sweep</strong></td>
+              <td><code>src/multisweep.py</code></td>
+              <td>nuScenes-mini + Pilot → gộp 1/3/5 sweeps (bù <code>ego-pose</code>) → <code>multisweep_rescue.csv</code></td>
+            </tr>
+            <tr>
+              <td><strong>3. App Demo 2D–3D</strong></td>
+              <td><code>app/ (Streamlit + Plotly)</code></td>
+              <td>Lọc Tier, xem song song Camera 2D + Point Cloud 3D xoay được, nút gạt 1↔5 sweep (≥ 10 ca mẫu + <code>demo_backup.mp4</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>4. Báo cáo &amp; Policy</strong></td>
+              <td><code>final_report.md</code> + Slide</td>
+              <td>≥ 6 biểu đồ 300 DPI + luật chia việc thực tế: <span class="dot dot-g"></span>Xanh (AI/Junior) · <span class="dot dot-y"></span>Vàng (bật sweep) · <span class="dot dot-r"></span>Đỏ (cứu sweep / Senior)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Luồng chạy &amp; Tránh Bottleneck</h2>
+      <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
+        <strong>Critical Path (chuỗi chặn tiến độ)</strong> duy nhất là <code>J0.2 → J1.2 → J1.3 → J1.4 → J1.5 (Chốt Pilot)</code>.
+        Các nhánh CenterPoint (<code>J2.1</code>), lõi gộp sweep (<code>J3.1</code>), khung UI (<code>J4.1</code>) chạy <strong>song song ngay sau <code>J0.1</code></strong>, không ngồi đợi nhau.
+      </p>
+      <div class="svg-box">
+        <svg viewBox="0 0 880 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luồng chạy M45">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            </marker>
+            <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+            </marker>
+          </defs>
+
+          <!-- Foundation -->
+          <rect x="8" y="92" width="102" height="44" rx="6" fill="#0f172a" />
+          <text x="59" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">J0.1 Setup</text>
+          <text x="59" y="126" text-anchor="middle" font-size="10" fill="#cbd5e1">nuScenes-mini</text>
+
+          <rect x="8" y="18" width="102" height="44" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3" />
+          <text x="59" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">J0.2 extract</text>
+          <text x="59" y="52" text-anchor="middle" font-size="10" fill="#64748b">objects.csv</text>
+          <line x1="59" y1="92" x2="59" y2="64" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)" />
+
+          <!-- Lane A: Critical Path -->
+          <rect x="145" y="12" width="110" height="24" rx="5" fill="#fff" stroke="#cbd5e1" />
+          <text x="200" y="28" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J1.1 EDA (Thiên)</text>
+          <rect x="145" y="42" width="110" height="24" rx="5" fill="#fef2f2" stroke="#b91c1c" />
+          <text x="200" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">J1.2 PCA (Khiêm)</text>
+
+          <rect x="290" y="22" width="128" height="36" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4" />
+          <text x="354" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">J1.3 scoring.py</text>
+
+          <rect x="452" y="22" width="125" height="36" rx="6" fill="#fff" stroke="#b91c1c" />
+          <text x="514" y="44" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">J1.4 60 ảnh mù</text>
+
+          <rect x="612" y="20" width="126" height="40" rx="6" fill="#b91c1c" />
+          <text x="675" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">J1.5 Chốt Pilot</text>
+          <text x="675" y="52" text-anchor="middle" font-size="9.5" fill="#fecaca">Critical Path</text>
+
+          <line x1="110" y1="30" x2="143" y2="24" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+          <line x1="110" y1="48" x2="143" y2="54" stroke="#b91c1c" stroke-width="1.3" marker-end="url(#arR)" />
+          <line x1="255" y1="24" x2="288" y2="35" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+          <line x1="255" y1="54" x2="288" y2="45" stroke="#b91c1c" stroke-width="1.3" marker-end="url(#arR)" />
+          <line x1="418" y1="40" x2="450" y2="40" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#arR)" />
+          <line x1="577" y1="40" x2="610" y2="40" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#arR)" />
+
+          <!-- Lane B -->
+          <rect x="145" y="88" width="175" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="232" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J2.1 CenterPoint (Đức Anh)</text>
+          <rect x="358" y="88" width="218" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="467" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J2.2 eval_corr IoU/yaw (Thiên)</text>
+          <line x1="110" y1="108" x2="143" y2="104" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+          <line x1="320" y1="104" x2="356" y2="104" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+
+          <!-- Lane C -->
+          <rect x="145" y="138" width="195" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="242" y="158" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J3.1 Lõi 1/3/5 sweeps (Khiêm)</text>
+          <rect x="612" y="138" width="126" height="32" rx="6" fill="#f8fafc" stroke="#0f172a" />
+          <text x="675" y="158" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J3.2 Rescue Rate</text>
+          <rect x="758" y="138" width="112" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="814" y="158" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J3.3 Bấm giờ</text>
+          <path d="M 110 120 C 126 120, 126 154, 143 154" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+          <line x1="340" y1="154" x2="610" y2="154" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ar)" />
+          <line x1="738" y1="154" x2="756" y2="154" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+
+          <!-- Convergence from J1.5 -->
+          <line x1="675" y1="60" x2="675" y2="136" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arR)" />
+          <path d="M 675 76 L 592 76 L 592 104 L 578 104" fill="none" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arR)" />
+
+          <!-- Lane D -->
+          <rect x="145" y="188" width="215" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="252" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J4.1 Khung UI Streamlit (Đạt)</text>
+          <rect x="612" y="188" width="126" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="675" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">J4.2+3 Data/Chart</text>
+          <rect x="758" y="188" width="112" height="32" rx="6" fill="#0f172a" />
+          <text x="814" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">J4.4 Final + Slide</text>
+          <path d="M 110 128 C 122 128, 122 204, 143 204" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+          <line x1="360" y1="204" x2="610" y2="204" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ar)" />
+          <line x1="738" y1="204" x2="756" y2="204" stroke="#64748b" stroke-width="1.3" marker-end="url(#ar)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHIA VIỆC 5 NGƯỜI ==================== -->
+    <section class="panel" id="tab-team">
+      <p class="lead">
+        Chia theo đúng điểm năng lực thật của 5 người: <strong>Khiêm</strong> gánh trọn 1 luồng code lõi 3D, <strong>Thiên</strong> gánh phân tích/thống kê/nội dung, <strong>Đạt</strong> gánh UI &amp; biểu đồ, <strong>Đức Anh</strong> gánh CenterPoint &amp; xuất bộ test mù, <strong>Thành viên #5</strong> lo thực nghiệm no-code &amp; đóng gói cuối.
+      </p>
+
+      <h2>Vai trò tóm tắt</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thành viên</th>
+              <th>Điểm mạnh chính</th>
+              <th>Việc chính (DRI)</th>
+              <th>Hỗ trợ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hoàng Sỹ Khiêm</strong> (Lead)</td>
+              <td>Git 5 · 3D 5 · Annotate 5 · ML 4</td>
+              <td><code>J0.1</code> <code>J0.2</code> <code>J1.2</code> <code>J1.3</code> <code>J3.1</code> <code>J3.2</code></td>
+              <td>Review IoU/yaw (<code>J2.2</code>), cứu Colab nếu kẹt (<code>J2.1</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Hoàng Thuận Thiên</strong></td>
+              <td>Docs/Slide 5 · Thống kê 4 · Annotate 4 · 3D 3</td>
+              <td><code>J1.1</code> <code>J1.5</code> <code>J2.2</code> <code>J4.4</code></td>
+              <td>Chốt ngưỡng (<code>J1.3</code>), soát số liệu biểu đồ (<code>J4.3</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Hoàng Bá Đạt</strong></td>
+              <td>Streamlit/Plotly 4 · Chart/Docs 4 · Py 3</td>
+              <td><code>J4.1</code> <code>J4.2</code> <code>J4.3</code></td>
+              <td>Thiết kế Slide (<code>J4.4</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Nguyễn Đức Anh</strong></td>
+              <td>Đều mức 3/5 (Git, Py, Streamlit, Stat, Annotate)</td>
+              <td><code>J1.4</code> <code>J2.1</code></td>
+              <td>Chấm chéo (<code>J1.5</code>), vẽ bấm giờ (<code>J3.3</code>), phụ UI (<code>J4.1</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Thành viên #5</strong></td>
+              <td>No-code · Thực nghiệm tay &amp; đóng gói cuối</td>
+              <td><code>J3.3</code></td>
+              <td>Chấm mù (<code>J1.5</code>), quay video backup (<code>J4.2</code>), hậu cần/Dry-run (<code>J4.4</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Bảng phân công 16 Job (lọc theo tên)</h2>
+      <div class="filters" id="teamFilters">
+        <button class="f-btn active" data-person="all">Tất cả (16)</button>
+        <button class="f-btn" data-person="khiem">Khiêm</button>
+        <button class="f-btn" data-person="thien">Thiên</button>
+        <button class="f-btn" data-person="dat">Đạt</button>
+        <button class="f-btn" data-person="ducanh">Đức Anh</button>
+        <button class="f-btn" data-person="p5">Thành viên #5</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="teamTable">
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th>Luồng</th>
+              <th>Làm chính</th>
+              <th>Hỗ trợ</th>
+              <th>Ghi chú nhanh</th>
+            </tr>
+          </thead>
+          <tbody id="teamTableBody"></tbody>
+        </table>
+      </div>
+
+      <h2>Bảng tick nhanh Job × Kỹ năng</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th class="c">Git/Env</th>
+              <th class="c">Py/Pandas</th>
+              <th class="c">nuScenes</th>
+              <th class="c">3D Geo</th>
+              <th class="c">Thống kê</th>
+              <th class="c">ML/GPU</th>
+              <th class="c">Streamlit</th>
+              <th class="c">No-code</th>
+              <th class="c">Chart/Docs</th>
+            </tr>
+          </thead>
+          <tbody id="skillTickBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CHI TIẾT 16 JOB ==================== -->
+    <section class="panel" id="tab-jobs">
+      <div class="split">
+        <aside class="job-list" id="jobList"></aside>
+        <div class="detail-card" id="jobDetail"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const PEOPLE = {
+      khiem: "Khiêm",
+      thien: "Thiên",
+      dat: "Đạt",
+      ducanh: "Đức Anh",
+      p5: "Người #5"
+    };
+
+    const GROUPS = [
+      { id: "g0", label: "Nhóm 0 · Nền tảng" },
+      { id: "g1", label: "Nhóm 1 · Precision (Critical Path)" },
+      { id: "g2", label: "Nhóm 2 · Correlation" },
+      { id: "g3", label: "Nhóm 3 · Multi-sweep" },
+      { id: "g4", label: "Nhóm 4 · Sản phẩm" }
+    ];
+
+    // skills order: [git, py, nusc, geo, stat, ml, ui, nocode, docs]
+    const JOBS = [
+      {
+        id: "J0.1", group: "g0", crit: true, title: "Setup repo & tải nuScenes-mini",
+        dri: "khiem", sup: [], note: "Git 5/5; chốt cấu trúc thư mục & requirements.txt.",
+        skills: [1,0,0,0,0,0,0,0,0], up: [],
+        input: "Không có.",
+        output: "Repo đúng cấu trúc + nuScenes v1.0-mini (~4GB) giải nén chạy được cục bộ.",
+        steps: [
+          "Khóa cấu trúc thư mục; thêm thư mục data raw (~4GB) vào .gitignore.",
+          "Cài môi trường Python + nuscenes-devkit, numpy, pandas, scipy, plotly, streamlit.",
+          "Chạy thử NuScenes('v1.0-mini') xác nhận đọc đủ 404 sample."
+        ],
+        trap: "Không bao giờ push raw ~4GB lên Git."
+      },
+      {
+        id: "J0.2", group: "g0", crit: true, title: "extract.py → objects.csv",
+        dri: "khiem", sup: ["thien"], note: "Mở khóa dữ liệu cho EDA & Scoring; Thiên hỗ trợ API.",
+        skills: [0,1,1,0,0,0,0,0,0], up: ["J0.1"],
+        input: "nuScenes v1.0-mini (404 sample).",
+        output: "data/objects.csv đủ cột: sample_token, ann_token, class, dist, num_pts, size_wlh, visibility.",
+        steps: [
+          "Duyệt 404 sample, lấy toàn bộ sample_annotation.",
+          "Tính khoảng cách dist tới xe ego, lấy num_lidar_pts, size (w,l,h), class, visibility.",
+          "Xuất CSV và kiểm tra đủ 404 sample_token, không NaN bất thường."
+        ],
+        trap: "Không nhầm num_lidar_pts với num_radar_pts."
+      },
+      {
+        id: "J1.1", group: "g1", crit: true, title: "EDA phân bố mật độ điểm",
+        dri: "thien", sup: [], note: "Thống kê 4/5; ra ngưỡng P10/P25 cho Khiêm code scoring.",
+        skills: [0,1,0,0,1,0,0,0,0], up: ["J0.2"],
+        input: "data/objects.csv.",
+        output: "3 CSV: density_by_dist, density_by_class, zero_pts_ratio + đề xuất ngưỡng Tier.",
+        steps: [
+          "Chia bin khoảng cách (0–15m, 15–30m, 30–50m, >50m) tính median, P10, P25, P75.",
+          "Thống kê riêng theo class (car, truck, pedestrian...) để thấy chênh lệch kích thước.",
+          "Tính tỷ lệ 0 điểm (zero_pts_ratio) làm mốc đặt ngưỡng Baseline & Pilot."
+        ],
+        trap: "Dùng median & percentile, đừng chỉ dùng mean dễ bị lệch bởi xe đứng sát."
+      },
+      {
+        id: "J1.2", group: "g1", crit: true, title: "Prototype PCA L-shape + chiếu 3D→2D",
+        dri: "khiem", sup: [], note: "3D Geo 5/5; lõi toán học khó nhất bài.",
+        skills: [0,0,1,1,0,0,0,0,0], up: ["J0.2"],
+        input: "5–10 object mẫu từ nuScenes-mini.",
+        output: "Prototype ~30 dòng chạy ổn + chốt công thức độ trải XY & chiếu 2D.",
+        steps: [
+          "Lấy point cloud bên trong box của 5–10 object mẫu, chiếu xuống mặt phẳng BEV (X, Y).",
+          "Chạy PCA / L-shape đo độ trải 2 trục chính để bắt ca chỉ dính 1 cạnh khó đoán yaw.",
+          "Dùng get_sample_data & Box.render của nuscenes-devkit chiếu box 3D lên ảnh camera 2D."
+        ],
+        trap: "Không tự viết ma trận chiếu 3D→2D dễ lệch hệ tọa độ. Quá 4h chưa xong PCA → adapt repo L-shape Zhang et al."
+      },
+      {
+        id: "J1.3", group: "g1", crit: true, title: "Code scoring.py (Baseline vs Pilot)",
+        dri: "khiem", sup: ["thien"], note: "Ghép công thức J1.2 + ngưỡng J1.1 vào 1 script sạch.",
+        skills: [0,1,0,1,0,0,0,0,0], up: ["J1.1", "J1.2"],
+        input: "objects.csv + ngưỡng J1.1 + công thức J1.2.",
+        output: "src/scoring.py + outputs/reports/hard_case_list.csv (tier_baseline, tier_pilot + lý do).",
+        steps: [
+          "Tách toàn bộ ngưỡng vào file config riêng để dễ tinh chỉnh.",
+          "Chạy chấm điểm cả Baseline (num_pts) và Pilot (mật độ diện tích + PCA + check 2D).",
+          "Xuất hard_case_list.csv kèm cột giải thích lý do gắn cờ."
+        ],
+        trap: "Object có 0–2 điểm không chạy được PCA → bắt buộc gắn thẳng Tier Đỏ để không crash."
+      },
+      {
+        id: "J1.4", group: "g1", crit: true, title: "Xuất bộ 60 ảnh test mù",
+        dri: "ducanh", sup: ["khiem"], note: "Giảm tải Critical Path cho Khiêm; Khiêm đưa hàm crop.",
+        skills: [0,1,1,0,0,0,0,0,0], up: ["J1.3"],
+        input: "hard_case_list.csv + ảnh/LiDAR nuScenes-mini.",
+        output: "60 ảnh ghép (30 Baseline + 30 Pilot, Camera 2D + BEV LiDAR, trộn ngẫu nhiên ẩn nhãn) + key đối chiếu.",
+        steps: [
+          "Chọn 30 ca Đỏ Baseline + 30 ca Đỏ Pilot (ưu tiên ca 2 thuật toán đánh giá khác nhau).",
+          "Ghép 2 khung: trái = crop Camera 2D, phải = góc nhìn BEV LiDAR.",
+          "Đặt tên ẩn danh case_01..case_60, lưu file mapping key riêng."
+        ],
+        trap: "Tuyệt đối không để lộ chữ Baseline/Pilot trên tên file hoặc ảnh."
+      },
+      {
+        id: "J1.5", group: "g1", crit: true, title: "Chấm mù 60 mẫu & Chốt Pilot",
+        dri: "thien", sup: ["ducanh", "p5"], note: "Thiên Annotate 4 + Stat 4 chủ trì; Đức Anh & #5 chấm chéo.",
+        skills: [0,0,0,0,0,0,0,1,0], up: ["J1.4"],
+        input: "60 ảnh ghép từ J1.4.",
+        output: "verify_60_cases.xlsx (60/60 dòng 0/1) + bảng % Hard-case Precision → KHÓA công thức Pilot.",
+        steps: [
+          "Chấm 1 nếu thực sự khó đoán yaw/kích thước, chấm 0 nếu dễ vẽ (báo giả).",
+          "Ghép mapping key tính % Precision = (Số ca khó thật) / 30 cho Baseline và Pilot.",
+          "Chốt cứng công thức Pilot — từ mốc này không sửa scoring.py nữa."
+        ],
+        trap: "Fallback nếu chậm tiến độ: Khiêm tự chấm nhanh 40 mẫu để không tắc nhánh Multi-sweep."
+      },
+      {
+        id: "J2.1", group: "g2", crit: false, title: "Lấy predictions_3d.json (CenterPoint)",
+        dri: "ducanh", sup: ["khiem"], note: "Chạy ngay sau J0.1; ưu tiên tìm pre-computed JSON; Khiêm (ML 4) cứu nếu cần Colab.",
+        skills: [0,0,1,0,0,1,0,0,0], up: ["J0.1"],
+        input: "nuScenes-mini (404 sample).",
+        output: "data/predictions_3d.json khớp đủ 404 sample.",
+        steps: [
+          "Ưu tiên tìm pre-computed CenterPoint predictions công khai khớp 404 sample mini.",
+          "Nếu không có sẵn mới chạy Colab GPU (≤ 2h) xuất box dự đoán.",
+          "Kiểm tra format JSON nuScenes và khớp đủ 404 sample_token."
+        ],
+        trap: "Tốn quá 3h sửa lỗi CUDA trên Colab → dừng ngay, chuyển sang dùng pre-computed hoặc tăng mẫu vẽ tay J3.3 lên 40 cuboid."
+      },
+      {
+        id: "J2.2", group: "g2", crit: false, title: "eval_corr.py — Đo tương quan lỗi",
+        dri: "thien", sup: ["khiem"], note: "Thiên Thống kê 4/5 + 3D 3/5; Khiêm review hàm góc yaw/IoU.",
+        skills: [0,1,0,1,1,0,0,0,0], up: ["J2.1", "J1.5"],
+        input: "predictions_3d.json + GT nuScenes + cột Pilot từ hard_case_list.csv.",
+        output: "src/eval_corr.py + outputs/reports/correlation_metrics.csv (IoU, lỗi yaw, Pearson/Spearman, p-value).",
+        steps: [
+          "Viết phần khớp box dự đoán với Ground Truth trong từng sample.",
+          "Tính 3D IoU và sai số góc yaw (chuẩn hóa wrap-around [-π, π]).",
+          "Join cột mật độ/tier Pilot → tính Pearson/Spearman + p-value."
+        ],
+        trap: "Lệch góc ở biên ±180° (+179° vs -179° là lệch 2°, không phải 358°)."
+      },
+      {
+        id: "J3.1", group: "g3", crit: false, title: "Lõi gộp Multi-sweep (1 / 3 / 5 sweeps)",
+        dri: "khiem", sup: [], note: "Chạy song song sau J0.1; đòi hỏi 3D Geo 5/5.",
+        skills: [0,0,1,1,0,0,0,0,0], up: ["J0.1"],
+        input: "nuScenes-mini (404 sample).",
+        output: "Hàm lõi src/multisweep.py gộp 1/3/5 sweeps (bù ego-pose) + hướng dẫn 5 bước.",
+        steps: [
+          "Dùng LidarPointCloud.from_file_multisweep() gộp 1, 3, 5 sweeps về hệ tọa độ frame hiện tại.",
+          "Kiểm tra trực quan 5–10 object xem có bị bóng ma do lệch ego-pose không.",
+          "Đóng gói hàm sạch nhận (sample_token, nsweeps) trả về point cloud đã gộp."
+        ],
+        trap: "Transform sai thứ tự ego-pose làm point cloud nhòe khỏi xe — luôn đối chiếu bằng hàm chuẩn nuscenes-devkit."
+      },
+      {
+        id: "J3.2", group: "g3", crit: true, title: "Chấm lại Rescue Rate (1→3→5 sweeps)",
+        dri: "khiem", sup: [], note: "Import trực tiếp scoring.py đã chốt ở J1.5.",
+        skills: [0,1,0,0,0,0,0,0,0], up: ["J3.1", "J1.5"],
+        input: "Lõi gộp sweep J3.1 + công thức Pilot J1.5.",
+        output: "outputs/reports/multisweep_rescue.csv (% ca Đỏ nâng lên Vàng/Xanh) + list 15–20 ca tiêu biểu.",
+        steps: [
+          "Chạy lại hàm Pilot ở 3 mức 1, 3, 5 sweeps trên toàn bộ 404 sample.",
+          "Tính bảng chuyển hạng: % Đỏ → Vàng, % Đỏ → Xanh, % vẫn Đỏ.",
+          "Chọn 15–20 ca Đỏ được cứu rõ nhất đưa sang J3.3 (bấm giờ) và J4.2 (Demo)."
+        ],
+        trap: "Bắt buộc import trực tiếp hàm từ src/scoring.py để số liệu không tự mâu thuẫn."
+      },
+      {
+        id: "J3.3", group: "g3", crit: false, title: "Bấm giờ vẽ 15 cuboid khó (1 vs 5 sweep)",
+        dri: "p5", sup: ["ducanh", "thien"], note: "No-code; Người #5 làm đầu mối log, Đức Anh & Thiên cùng vẽ cho đủ ≥ 2 người.",
+        skills: [0,0,0,0,0,0,0,1,0], up: ["J3.2"],
+        input: "15 ca khó từ J3.2 + hướng dẫn từ J3.1.",
+        output: "human_timing_log.xlsx (giây/cuboid + độ lệch IoU/yaw, 1-sweep vs 5-sweep, ≥ 2 người).",
+        steps: [
+          "Mỗi người vẽ 15 cuboid khó ở chế độ 1-sweep và 5-sweep, bấm giờ từng ca.",
+          "Đổi thứ tự nhóm (người A làm 1-sweep trước, người B làm 5-sweep trước) để tránh nhớ hình.",
+          "Tổng hợp % giảm thời gian vẽ và độ lệch góc yaw so với GT."
+        ],
+        trap: "Không để 1 người vẽ 1-sweep rồi vẽ ngay 5-sweep đúng thứ tự cũ gây thiên lệch thời gian."
+      },
+      {
+        id: "J4.1", group: "g4", crit: false, title: "Dựng khung UI Streamlit + Plotly",
+        dri: "dat", sup: ["ducanh"], note: "Đạt Streamlit 4/5 cao nhất nhóm; dựng song song từ đầu bằng 2–3 sample mẫu.",
+        skills: [0,0,0,0,0,0,1,0,0], up: ["J0.1"],
+        input: "2–3 sample mẫu từ nuScenes-mini.",
+        output: "app/app.py chạy mượt: Camera 2D + Point Cloud 3D xoay được, filter Tier, nút gạt 1↔5 sweep.",
+        steps: [
+          "Dựng layout 2 cột: trái Camera 2D (có box), phải Plotly 3D Scatter xoay/zoom.",
+          "Thêm sidebar chọn Tier, chọn ca, nút gạt 1-sweep ↔ 5-sweep, hiện lý do gắn cờ.",
+          "Dùng @st.cache_data để gạt sweep đổi hình tức thì."
+        ],
+        trap: "Vẽ toàn bộ 30,000+ điểm cả khung cảnh sẽ lag trình duyệt — chỉ cắt ROI bán kính 10–15m quanh object."
+      },
+      {
+        id: "J4.2", group: "g4", crit: false, title: "Cắm data thật vào Demo + Video backup",
+        dri: "dat", sup: ["khiem", "p5"], note: "Khiêm xuất JSON nhẹ ≥ 10 ca; Đạt nối UI; Người #5 quay demo_backup.mp4.",
+        skills: [0,0,0,0,0,0,1,0,1], up: ["J4.1", "J3.2"],
+        input: "Khung app J4.1 + dữ liệu chốt J3.2.",
+        output: "App chạy offline ≥ 10 ca khó tiêu biểu + docs/demo_backup.mp4 (60–90s, 1080p).",
+        steps: [
+          "Pre-extract ≥ 10 ca khó thành file nhẹ trong app/demo_cases/ để không cần load 4GB raw lúc thi.",
+          "Test chạy thực tế trên máy mang đi trình chiếu.",
+          "Quay sẵn video dự phòng 1080p phòng sự cố máy chiếu/mạng."
+        ],
+        trap: "Đừng load trực tiếp 4GB nuScenes trong lúc demo trực tiếp."
+      },
+      {
+        id: "J4.3", group: "g4", crit: false, title: "Vẽ bộ biểu đồ báo cáo (≥ 6 PNG 300 DPI)",
+        dri: "dat", sup: ["thien"], note: "Đạt Chart 4/5 vẽ đồng bộ màu/font; Thiên soát số liệu.",
+        skills: [0,0,0,0,0,0,0,0,1], up: ["J1.1", "J1.5", "J2.2", "J3.2", "J3.3"],
+        input: "Các CSV/Excel đã chốt.",
+        output: "≥ 6 PNG 300 DPI trong outputs/figures/ đồng bộ bảng màu Xanh/Vàng/Đỏ.",
+        steps: [
+          "Chốt 1 bảng màu & font chuẩn ngay từ bước EDA.",
+          "Vẽ đủ 6 biểu đồ: mật độ theo khoảng cách, boxplot class, Precision Baseline vs Pilot, Scatter density–error, Bar Rescue Rate, Giảm thời gian vẽ.",
+          "Xuất 300 DPI, tiêu đề nêu rõ kết luận, font đủ to để đọc trên slide."
+        ],
+        trap: "Mỗi biểu đồ 1 tông màu hoặc chữ nhỏ xíu chiếu lên slide không đọc được."
+      },
+      {
+        id: "J4.4", group: "g4", crit: false, title: "Báo cáo + Auto-Routing Policy + Slide + Q&A",
+        dri: "thien", sup: ["p5", "dat", "khiem"], note: "Thiên (Docs 5) viết chính; Đạt làm slide; #5 hậu cần/Dry-run; Khiêm soát số & Q&A kỹ thuật.",
+        skills: [0,0,0,0,0,0,0,0,1], up: ["J4.2", "J4.3"],
+        input: "Số liệu chốt + biểu đồ J4.3 + App/Video J4.2.",
+        output: "final_report.md (4 phần + Auto-Routing Policy) + Slide 12–15 trang + README.md + 10 câu Q&A.",
+        steps: [
+          "Viết báo cáo 4 phần: Pain point → Phương pháp → Thực nghiệm → Auto-Routing Policy.",
+          "Làm Slide 12–15 trang ít chữ, tập trung biểu đồ & hình 2D–3D.",
+          "Dry-run bấm giờ, chốt 10 câu Q&A (VD: multi-sweep bị nhòe vật thể động xử lý sao?) và dọn repo sạch."
+        ],
+        trap: "Thiếu phương án trả lời cho câu hỏi kinh điển: 'vật thể đang di chuyển nhanh khi gộp 5 sweeps thì bị kéo vệt sao?'."
+      }
+    ];
+
+    const jobById = Object.fromEntries(JOBS.map(j => [j.id, j]));
+    const downMap = Object.fromEntries(JOBS.map(j => [j.id, []]));
+    JOBS.forEach(j => j.up.forEach(u => { if (downMap[u]) downMap[u].push(j.id); }));
+
+    // ---- Tabs ----
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = {
+      overview: document.getElementById("tab-overview"),
+      team: document.getElementById("tab-team"),
+      jobs: document.getElementById("tab-jobs")
+    };
+    function switchTab(name) {
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle("active", k === name));
+    }
+    tabBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // ---- Tab 2: Team Table & Skill Tick Table ----
+    const teamBody = document.getElementById("teamTableBody");
+    teamBody.innerHTML = JOBS.map(j => {
+      const supText = j.sup.length ? j.sup.map(s => PEOPLE[s]).join(", ") : "—";
+      const badge = j.crit ? `<span class="tag tag-crit">Critical</span>` : `<span class="tag">Song song</span>`;
+      return `
+        <tr data-dri="${j.dri}" data-sup="${j.sup.join(",")}">
+          <td><code>${j.id}</code> ${j.title}</td>
+          <td>${badge}</td>
+          <td><strong>${PEOPLE[j.dri]}</strong></td>
+          <td style="color:var(--muted)">${supText}</td>
+          <td style="color:var(--ink-2)">${j.note}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const teamFilterBtns = document.querySelectorAll("#teamFilters .f-btn");
+    const teamRows = teamBody.querySelectorAll("tr");
+    teamFilterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.person;
+        teamFilterBtns.forEach(b => b.classList.toggle("active", b === btn));
+        teamRows.forEach(r => {
+          if (p === "all") { r.classList.remove("hidden"); return; }
+          const match = r.dataset.dri === p || (r.dataset.sup || "").split(",").includes(p);
+          r.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const tickBody = document.getElementById("skillTickBody");
+    const totals = Array(9).fill(0);
+    tickBody.innerHTML = JOBS.map(j => {
+      j.skills.forEach((v, i) => totals[i] += v);
+      const cells = j.skills.map(v => `<td class="c">${v ? '<span class="tick">✓</span>' : '<span class="no-tick">·</span>'}</td>`).join("");
+      return `<tr><td><code>${j.id}</code> ${j.title}</td>${cells}</tr>`;
+    }).join("") + `
+      <tr style="background:var(--bg-subtle);font-weight:700;">
+        <td>Tổng số job</td>
+        ${totals.map(t => `<td class="c">${t}</td>`).join("")}
+      </tr>
+    `;
+
+    // ---- Tab 3: Job Explorer ----
+    let selectedJob = "J0.1";
+    const jobListEl = document.getElementById("jobList");
+    const jobDetailEl = document.getElementById("jobDetail");
+
+    function renderJobList() {
+      jobListEl.innerHTML = GROUPS.map(g => {
+        const list = JOBS.filter(j => j.group === g.id);
+        return `
+          <div class="job-group-label">${g.label}</div>
+          ${list.map(j => `
+            <div class="job-row ${j.id === selectedJob ? "active" : ""}" data-id="${j.id}">
+              <span><span class="jid">${j.id}</span>${j.title}</span>
+              <span class="jowner">${PEOPLE[j.dri]}</span>
+            </div>
+          `).join("")}
+        `;
+      }).join("");
+
+      jobListEl.querySelectorAll(".job-row").forEach(el => {
+        el.addEventListener("click", () => selectJob(el.dataset.id));
+      });
+    }
+
+    function renderJobDetail() {
+      const j = jobById[selectedJob];
+      const downs = downMap[j.id] || [];
+      const supText = j.sup.length ? ` · Hỗ trợ: ${j.sup.map(s => PEOPLE[s]).join(", ")}` : "";
+
+      const upHtml = j.up.length
+        ? j.up.map(id => `<span class="jump-link" data-jump="${id}">← ${id}</span>`).join("")
+        : `<span style="color:var(--muted)">Không bị chặn</span>`;
+      const downHtml = downs.length
+        ? downs.map(id => `<span class="jump-link" data-jump="${id}">${id} →</span>`).join("")
+        : `<span style="color:var(--muted)">Kết thúc</span>`;
+
+      jobDetailEl.innerHTML = `
+        <div class="detail-head">
+          <div>
+            <div class="detail-title">${j.id} — ${j.title}</div>
+            <div class="detail-sub">Làm chính: <strong>${PEOPLE[j.dri]}</strong>${supText}</div>
+          </div>
+          ${j.crit ? '<span class="tag tag-crit">Critical Path</span>' : '<span class="tag">Song song</span>'}
+        </div>
+
+        <div class="detail-sec" style="display:flex;gap:18px;flex-wrap:wrap;font-size:13px;">
+          <div><span style="color:var(--muted);font-weight:600;">Chặn bởi:</span> ${upHtml}</div>
+          <div><span style="color:var(--muted);font-weight:600;">Mở khóa:</span> ${downHtml}</div>
+        </div>
+
+        <div class="detail-sec grid-2">
+          <div class="box-subtle">
+            <div class="detail-label">Input</div>
+            <div style="font-size:13.5px;">${j.input}</div>
+          </div>
+          <div class="box-subtle">
+            <div class="detail-label">Output (DoD)</div>
+            <div style="font-size:13.5px;">${j.output}</div>
+          </div>
+        </div>
+
+        <div class="detail-sec">
+          <div class="detail-label">Các bước làm</div>
+          <ol class="detail-steps">${j.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+        </div>
+
+        <div class="detail-sec">
+          <div class="detail-label">Bẫy hay dính &amp; Fallback</div>
+          <div class="note-warn">${j.trap}</div>
+        </div>
+      `;
+
+      jobDetailEl.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => selectJob(el.dataset.jump));
+      });
+    }
+
+    function selectJob(id) {
+      selectedJob = id;
+      renderJobList();
+      renderJobDetail();
+    }
+
+    renderJobList();
+    renderJobDetail();
+  </script>
+</body>
+</html>
