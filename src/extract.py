@@ -18,7 +18,10 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from nusc_utils import load_config, load_gt_boxes_in_lidar, load_nuscenes
+try:
+    from src.nusc_utils import load_config, load_gt_boxes_in_lidar, load_nuscenes
+except ImportError:
+    from nusc_utils import load_config, load_gt_boxes_in_lidar, load_nuscenes
 
 
 def extract_objects(dataroot: str | Path, version: str = "v1.0-mini") -> pd.DataFrame:

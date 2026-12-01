@@ -18,14 +18,24 @@ from typing import Dict, Tuple
 import numpy as np
 import pandas as pd
 
-from nusc_utils import (
-    load_config,
-    load_gt_boxes_in_lidar,
-    load_lidar_points,
-    load_nuscenes,
-    points_in_local_box,
-    project_box_to_camera,
-)
+try:
+    from src.nusc_utils import (
+        load_config,
+        load_gt_boxes_in_lidar,
+        load_lidar_points,
+        load_nuscenes,
+        points_in_local_box,
+        project_box_to_camera,
+    )
+except ImportError:
+    from nusc_utils import (
+        load_config,
+        load_gt_boxes_in_lidar,
+        load_lidar_points,
+        load_nuscenes,
+        points_in_local_box,
+        project_box_to_camera,
+    )
 
 
 def compute_pca_spread_ratio(local_pts_xy: np.ndarray, min_pts: int = 3) -> float:

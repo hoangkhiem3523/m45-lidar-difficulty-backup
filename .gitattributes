@@ -1,0 +1,19 @@
+# Normalize line endings to LF for source, config, and docs
+* text=auto
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.html text eol=lf
+
+# Keep binary assets untouched
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.npz binary
+*.bin binary
+*.mp4 binary
+*.xlsx binary

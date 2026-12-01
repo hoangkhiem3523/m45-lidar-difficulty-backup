@@ -27,14 +27,24 @@ import pandas as pd
 from nuscenes.nuscenes import NuScenes
 from nuscenes.utils.data_classes import Box
 
-from geometry_pilot import compute_pilot_features
-from nusc_utils import (
-    load_config,
-    load_gt_boxes_in_lidar,
-    load_lidar_points,
-    load_nuscenes,
-    points_in_local_box,
-)
+try:
+    from src.geometry_pilot import compute_pilot_features
+    from src.nusc_utils import (
+        load_config,
+        load_gt_boxes_in_lidar,
+        load_lidar_points,
+        load_nuscenes,
+        points_in_local_box,
+    )
+except ImportError:
+    from geometry_pilot import compute_pilot_features
+    from nusc_utils import (
+        load_config,
+        load_gt_boxes_in_lidar,
+        load_lidar_points,
+        load_nuscenes,
+        points_in_local_box,
+    )
 
 
 def extract_sample_multisweep_features(
