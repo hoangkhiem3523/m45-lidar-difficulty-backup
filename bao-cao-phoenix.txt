@@ -1,0 +1,45 @@
+================================================================================
+              NỘI DUNG ĐIỀN BÁO CÁO PHOENIX (CUỐI TUẦN 03 - 29/11/2026)
+                             Nhóm A-058 (Group 7)
+               Người nộp: Hoàng Thuận Thiên (MSSV: 2A202603270)
+================================================================================
+
+[HƯỚNG DẪN]: 
+Copy từng phần bên dưới dán vào các ô tương ứng trên form Phoenix.
+Mọi ô đều đã được tính toán kỹ để vượt qua yêu cầu số ký tự tối thiểu của hệ thống.
+
+--------------------------------------------------------------------------------
+MỤC 1: ĐÃ LÀM (Yêu cầu tối thiểu: 100 ký tự)
+--------------------------------------------------------------------------------
+Trong tuần 03, nhóm A-058 (Group 7) đã hoàn thành 100% khối lượng gán nhãn với 200/200 ảnh của Task W3-Cuboid3d-G7-T1 (do Nguyễn Trọng Hùng làm Lead) qua 5 jobs (2816, 2817, 2818, 2819, 2820), mỗi thành viên hoàn thành 40 ảnh. Nhóm cũng đã phân công đầy đủ vòng Reviewer chéo cho cả 5/5 jobs. Bản thân tôi đã hoàn thành 40/40 ảnh của Job 2817, nhận review chéo Job 2820, đồng thời tổng hợp edge case phát sinh (P-020: cách vẽ truck và trailer) và tiến độ tuần 03 lên Google Sheet và GitHub.
+
+
+--------------------------------------------------------------------------------
+MỤC 2: ĐANG LÀM (Yêu cầu tối thiểu: 80 ký tự)
+--------------------------------------------------------------------------------
+Nhóm đang triển khai review chéo toàn bộ 5/5 jobs (2816–2820) của Task W3-Cuboid3d-G7-T1, cập nhật trạng thái Review và Lead Accept lên Google Sheet, đồng thời chờ chốt quy chuẩn cho ca đầu kéo + rơ-moóc (P-020) để đồng bộ lại toàn bộ task trước khi nghiệm thu Complete.
+
+
+--------------------------------------------------------------------------------
+MỤC 3: ĐANG VƯỚNG (Yêu cầu tối thiểu: 30 ký tự)
+--------------------------------------------------------------------------------
+Đang vướng 1 edge case ở Job 2817 (P-020): tình huống xe đầu kéo nối với thân rơ-moóc (truck và trailer) chưa rõ nên tách 2 cuboid hay gộp thành 1 cuboid; ngoài ra các job đang trong quá trình chờ hoàn tất cập nhật kết quả review chéo trên Google Sheet.
+
+
+--------------------------------------------------------------------------------
+MỤC 4: LINK (Tối đa 5 link)
+--------------------------------------------------------------------------------
+https://github.com/AI20K-Build-Phase-Cohort-5/A-058
+https://docs.google.com/spreadsheets/d/13k1hD0St-UsLqLsiJYgnMikl6_yPTfiATxO-zaxuk_E/edit?gid=2085677865#gid=2085677865
+https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/nhat-ky-tuan/tuan-03.md
+https://github.com/AI20K-Build-Phase-Cohort-5/A-058/blob/main/problem-backlog.md
+
+
+--------------------------------------------------------------------------------
+MỤC 5: CÂU HỎI CHO MENTOR (Yêu cầu tối thiểu: 30 ký tự)
+--------------------------------------------------------------------------------
+1. Trong bài toán Cuboid 3D (Job 2817 / P-020), khi gặp xe có đầu kéo (truck) nối với thân rơ-moóc (trailer), nhóm nên vẽ tách riêng 2 cuboid (đầu là truck, thân là trailer) hay chỉ vẽ 1 cuboid duy nhất? Nếu vẽ 1 cái thì chọn nhãn nào?
+2. Định hướng và khối lượng bài toán tuần 04 sắp tới sẽ là dạng dữ liệu gì để nhóm chuẩn bị trước tài liệu và quy chuẩn?
+
+
+================================================================================
