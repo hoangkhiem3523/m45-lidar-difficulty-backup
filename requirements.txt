@@ -10,6 +10,7 @@ openpyxl>=3.1
 # nuScenes & 2D/3D visualization
 nuscenes-devkit>=1.1.11
 opencv-python-headless>=4.8
+pillow>=10.0.0
 matplotlib>=3.8
 seaborn>=0.13
 plotly>=5.18
