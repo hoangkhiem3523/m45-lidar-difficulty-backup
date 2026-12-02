@@ -1,6 +1,6 @@
 # M45 — Centralized Thresholds & Pipeline Config
-# Lưu ý: các ngưỡng bên dưới là giá trị khởi tạo (TBD).
-# Sẽ cập nhật và KHÓA CHÍNH THỨC sau J1.1 (EDA) & J1.5 (Chấm mù 60 mẫu).
+# Ngưỡng Baseline & Pilot mật độ đã chốt đề xuất sau J1.1 (02/12/2026).
+# Sẽ KHÓA CỨNG toàn bộ công thức Pilot sau J1.5 (Chấm mù 60 mẫu).
 
 dataset:
   version: "v1.0-mini"
@@ -8,15 +8,15 @@ dataset:
   num_samples: 404
 
 baseline:
-  # Chỉ đếm số điểm LiDAR trong cuboid (num_pts)
-  red_max_pts: 5        # <= 5 điểm -> Đỏ (TBD sau J1.1)
-  yellow_max_pts: 15    # 6..15 điểm -> Vàng; > 15 -> Xanh (TBD sau J1.1)
+  # Chỉ đếm số điểm LiDAR trong cuboid (num_pts) — chốt sau J1.1 (P50=4, P75=17)
+  red_max_pts: 5        # <= 5 điểm -> Đỏ (57.44%)
+  yellow_max_pts: 15    # 6..15 điểm -> Vàng (16.44%); > 15 -> Xanh (26.11%)
 
 pilot:
   # Chấm theo mật độ diện tích + hình học PCA L-shape + chiếu Camera 2D
-  min_pts_for_pca: 3            # < 3 điểm -> bỏ qua PCA, gắn thẳng Đỏ
-  red_max_density: 0.5          # pts / m^2 diện tích đáy w*l (TBD sau J1.1)
-  yellow_max_density: 2.0       # pts / m^2 (TBD sau J1.1)
+  min_pts_for_pca: 3            # < 3 điểm (42.40%) -> bỏ qua PCA, gắn thẳng Đỏ
+  red_max_density: 0.5          # pts / m^2 diện tích đáy w*l — chốt sau J1.1 (~P10 của tập >=3 pts)
+  yellow_max_density: 2.0       # pts / m^2 — chốt sau J1.1 (~P25 của tập >=3 pts)
   min_pca_spread_ratio: 0.15    # lambda2 / lambda1 < 0.15 -> chỉ dính 1 cạnh, khó đoán yaw (TBD sau J1.2)
   require_camera_visible: true  # Kiểm tra chéo chiếu 3D->2D bằng nuscenes-devkit
 

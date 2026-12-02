@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M45 — Project Playbook, Tooling &amp; Sprint Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --text: #334155;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --ruby: #e11d48;
+      --ruby-dark: #be123c;
+      --crimson: #dc2626;
+      --ruby-bg: #fff1f2;
+      --teal: #0d9488;
+      --teal-bg: #f0fdfa;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --slate: #1e293b;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--navy);
+      margin-top: 0;
+      letter-spacing: -0.02em;
+    }
+
+    code, pre {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.14em 0.42em;
+      border-radius: 5px;
+      font-size: 0.86em;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: var(--ruby);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.38rem 0.68rem;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-card-alt);
+      color: var(--navy);
+    }
+
+    .nav-link.active {
+      background: var(--ruby-bg);
+      color: var(--ruby-dark);
+    }
+
+    .mode-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-alt);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-ruby {
+      background: var(--ruby);
+      color: #ffffff;
+      border-color: var(--ruby);
+    }
+
+    .btn-ruby:hover {
+      background: var(--ruby-dark);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Slide Card */
+    .slide {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 2.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    body.presentation-mode .slide {
+      display: none;
+      min-height: calc(100vh - 130px);
+    }
+
+    body.presentation-mode .slide.active-slide {
+      display: block;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .category-tag {
+      display: inline-block;
+      color: var(--ruby);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.45rem;
+    }
+
+    .slide-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.65rem;
+      line-height: 1.22;
+    }
+
+    .ruby-bar {
+      width: 68px;
+      height: 4px;
+      background: var(--ruby);
+      border-radius: 99px;
+    }
+
+    .slide-subtitle {
+      margin-top: 0.85rem;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .slide-number {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+      background: var(--bg-card-alt);
+      padding: 0.25rem 0.6rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-alt {
+      background: var(--bg-card-alt);
+    }
+
+    /* Left Border Accents (Tooling Map Style) */
+    .accent-ruby   { border-left: 5px solid var(--ruby); }
+    .accent-teal   { border-left: 5px solid var(--teal); }
+    .accent-indigo { border-left: 5px solid var(--indigo); }
+    .accent-slate  { border-left: 5px solid var(--slate); }
+    .accent-amber  { border-left: 5px solid var(--amber); }
+    .accent-emerald{ border-left: 5px solid var(--emerald); }
+    .accent-blue   { border-left: 5px solid var(--blue); }
+    .accent-purple { border-left: 5px solid var(--purple); }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Meta Pills */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+    }
+
+    .pill-ruby {
+      background: var(--ruby-bg);
+      border-color: #fecdd3;
+      color: var(--ruby-dark);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--ruby-bg);
+      border: 1px solid #fecdd3;
+      border-left: 5px solid var(--ruby);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.15rem;
+      font-size: 0.9rem;
+      color: var(--navy-soft);
+      margin-top: 1rem;
+    }
+
+    .callout-info {
+      background: var(--blue-bg);
+      border-color: #bfdbfe;
+      border-left-color: var(--blue);
+    }
+
+    .callout-amber {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+      border-left-color: var(--amber);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* Badges & Labels */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-blue    { background: var(--blue-bg); color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-emerald { background: var(--emerald-bg); color: #047857; border: 1px solid #a7f3d0; }
+    .badge-purple  { background: var(--purple-bg); color: #6d28d9; border: 1px solid #ddd6fe; }
+    .badge-ruby    { background: var(--ruby-bg); color: var(--ruby-dark); border: 1px solid #fecdd3; }
+    .badge-teal    { background: var(--teal-bg); color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-amber   { background: var(--amber-bg); color: #b45309; border: 1px solid #fde68a; }
+    .badge-slate   { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .badge-indigo  { background: var(--indigo-bg); color: #4338ca; border: 1px solid #c7d2fe; }
+
+    /* Kanban Flow */
+    .kanban-flow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .kanban-col {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--navy);
+    }
+
+    .kanban-col.done {
+      background: var(--emerald-bg);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .kanban-arrow {
+      color: var(--ruby);
+      font-weight: 800;
+    }
+
+    /* Code Tree & Templates */
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    pre.template-block {
+      background: #ffffff;
+      color: var(--navy-soft);
+      border: 1px solid var(--border-strong);
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin: 0.65rem 0 0;
+    }
+
+    /* Filter Bar for WBS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-card-alt);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .filter-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.36rem 0.75rem;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .sprint-section {
+      margin-bottom: 1.6rem;
+    }
+
+    .sprint-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sprint-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .sprint-heading h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+
+    ul.clean-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    /* Checklist items */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      background: #ffffff;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--ruby);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ruby);
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    /* Presentation Bottom Bar */
+    .deck-controls {
+      display: none;
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 0.5rem 0.9rem;
+      border-radius: 99px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      align-items: center;
+      gap: 0.85rem;
+      z-index: 200;
+    }
+
+    body.presentation-mode .deck-controls {
+      display: flex;
+    }
+
+    .deck-controls button {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      border-radius: 99px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .deck-controls button:hover:not(:disabled) {
+      background: var(--ruby);
+    }
+
+    .deck-controls button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .deck-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .grid-3, .grid-4, .grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .slide {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4, .grid-5 {
+        grid-template-columns: 1fr;
+      }
+      .slide-title {
+        font-size: 1.4rem;
+      }
+      .slide-number {
+        position: static;
+        display: inline-block;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    @media print {
+      .topbar, .deck-controls, .filter-bar, .copy-btn {
+        display: none !important;
+      }
+      body.presentation-mode .slide {
+        display: block !important;
+        min-height: auto;
+      }
+      .slide {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-badge">M45</span>
+      <span class="brand-title">Tooling, Process &amp; Sprint Plan</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Điều hướng phần">
+      <a class="nav-link active" href="#slide-1" data-slide="0">Tổng quan</a>
+      <a class="nav-link" href="#slide-2" data-slide="1">Công cụ</a>
+      <a class="nav-link" href="#slide-3" data-slide="2">GitHub &amp; Sheets</a>
+      <a class="nav-link" href="#slide-4" data-slide="3">Nhân sự &amp; RACI</a>
+      <a class="nav-link" href="#slide-5" data-slide="4">Handoff &amp; SLA</a>
+      <a class="nav-link" href="#slide-6" data-slide="5">WBS 3 Sprint</a>
+      <a class="nav-link" href="#slide-7" data-slide="6">Gate &amp; Rủi ro</a>
+      <a class="nav-link" href="#slide-8" data-slide="7">Mẫu tin nhắn</a>
+    </nav>
+
+    <div class="mode-controls">
+      <button class="btn btn-primary" id="toggleModeBtn" type="button">Chế độ Slide</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SLIDE 1: OVERVIEW -->
+    <section class="slide active-slide" id="slide-1">
+      <span class="slide-number">01 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">M45 • Project Charter &amp; Objectives</span>
+        <h1 class="slide-title">LiDAR Point Density &amp; Annotation Difficulty Analyzer</h1>
+        <div class="ruby-bar"></div>
+        <p class="slide-subtitle">
+          Tài liệu hợp nhất từ <code>m45_tooling_and_process.md</code> và <code>m45_wbs_sprint_plan.md</code> — chuẩn hóa bộ công cụ, cơ cấu nhân sự, quy trình vận hành và kế hoạch triển khai 3 tuần.
+        </p>
+      </div>
+
+      <div class="meta-row">
+        <span class="pill pill-ruby">Dữ liệu: nuScenes (v1.0-mini)</span>
+        <span class="pill">Thời gian: 3 tuần (30/11/2026 &ndash; 20/12/2026)</span>
+        <span class="pill">Quy mô: 5 Thành viên (2 Dev &bull; 3 Non-dev)</span>
+      </div>
+
+      <div class="card accent-ruby" style="margin-bottom: 1.25rem;">
+        <div class="card-title">Mục tiêu cốt lõi</div>
+        <p class="card-text">
+          Giải quyết điểm nghẽn thiếu nhân sự gán nhãn 3D bằng hệ thống tự động chấm độ khó hình học, loại bỏ thời gian đoán mò góc hướng (<code>yaw</code>) ở các ca thưa điểm và giải cứu ca khó bằng gộp nhiều frame LiDAR (<code>multi-sweep</code>).
+        </p>
+      </div>
+
+      <h3 style="font-size: 1.05rem; margin-bottom: 0.75rem;">3 Chỉ số đánh giá chính (Core Metrics)</h3>
+      <div class="grid-3">
+        <div class="card accent-indigo">
+          <div class="card-title">1. Hard-case Precision</div>
+          <p class="card-text">
+            Đối chứng <strong>Baseline</strong> (đếm điểm đơn thuần) vs <strong>Pilot</strong> (hình học 3D + chiếu camera 2D) trên 60 mẫu kiểm chứng mù.
+          </p>
+        </div>
+        <div class="card accent-teal">
+          <div class="card-title">2. Correlation density&ndash;error</div>
+          <p class="card-text">
+            Đo tương quan (Pearson/Spearman) giữa mật độ/độ trải điểm với sai số <code>3D IoU</code>, sai số góc <code>yaw</code> và thời gian vẽ thực tế.
+          </p>
+        </div>
+        <div class="card accent-emerald">
+          <div class="card-title">3. Multi-sweep Rescue Rate</div>
+          <p class="card-text">
+            Tỷ lệ % vật thể khó (Tier Đỏ) được giải cứu lên mức dễ vẽ (Vàng/Xanh) sau khi gộp <code>3&ndash;5 sweeps</code> có bù ego-pose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: TOOLING MAP -->
+    <section class="slide" id="slide-2">
+      <span class="slide-number">02 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">Single Source of Truth</span>
+        <h2 class="slide-title">Bộ Công cụ &amp; Hệ thống Quản lý Tập trung</h2>
+        <div class="ruby-bar"></div>
+        <p class="slide-subtitle">
+          Nguyên tắc: <strong>mỗi công cụ có đúng 1 vai trò</strong>, không nhập liệu 2 lần giữa các nền tảng để loại bỏ rào cản sử dụng công cụ.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-slate">
+          <div class="card-title">
+            <span>GitHub Projects &amp; Repository</span>
+            <span class="badge badge-slate">Thực thi &amp; Mã nguồn</span>
+          </div>
+          <p class="card-text">
+            <strong>Vai trò duy nhất:</strong> Quản lý toàn bộ task chi tiết (Issues), trạng thái Kanban 5 cột, link PR/commit, cờ <code>blocked</code>, lưu trữ mã nguồn và CSV/báo cáo.<br />
+            <strong>Ai dùng chính:</strong> Cả team (2 Dev dùng full Git/PR; 3 Non-dev thao tác Issue trực tiếp trên web UI).
+          </p>
+        </div>
+
+        <div class="card accent-emerald">
+          <div class="card-title">
+            <span>Google Sheets — Master Tracker</span>
+            <span class="badge badge-emerald">Tổng quan &amp; KPI</span>
+          </div>
+          <p class="card-text">
+            <strong>Vai trò duy nhất:</strong> Quản lý tầng Milestone lớn, Scorecard đánh giá đóng góp tự động và Decision Log chốt kỹ thuật.<br />
+            <strong>Ai dùng chính:</strong> PM Ops cập nhật; cả team theo dõi để minh bạch đóng góp.
+          </p>
+        </div>
+
+        <div class="card accent-blue">
+          <div class="card-title">
+            <span>Zalo — Kênh Điều phối Nhanh</span>
+            <span class="badge badge-blue">Tỷ lệ đọc 100%</span>
+          </div>
+          <p class="card-text">
+            <strong>Vai trò duy nhất:</strong> Nhắc deadline, check-in async 3 buổi/tuần, thông báo khẩn.<br />
+            <strong>Quy tắc:</strong> Ghim cố định 1 tin nhắn chứa 3 link (Sheets, GitHub Project, Meet dự phòng). Giao việc mới qua tính năng <em>Giao việc / Nhắc hẹn</em>. Thảo luận kỹ thuật dài &rarr; chuyển sang comment GitHub Issue.
+          </p>
+        </div>
+
+        <div class="card accent-amber">
+          <div class="card-title">
+            <span>Google Meet — Họp Đồng bộ</span>
+            <span class="badge badge-amber">1 buổi / tuần</span>
+          </div>
+          <p class="card-text">
+            <strong>Vai trò duy nhất:</strong> Họp đồng bộ tuần (20&ndash;30 phút) và pair-debug khi cần chia sẻ màn hình.<br />
+            <strong>Ai dùng chính:</strong> Cả team tham gia đầy đủ.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Lưu ý loại bỏ công cụ thừa:</strong> Nhóm <strong>không dùng Discord</strong> &mdash; tránh overhead không cần thiết với quy mô 5 người vốn giao tiếp chính trên Zalo.
+      </div>
+    </section>
+
+    <!-- SLIDE 3: GITHUB, REPO & SHEETS DETAILS -->
+    <section class="slide" id="slide-3">
+      <span class="slide-number">03 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">Configuration &amp; Structure</span>
+        <h2 class="slide-title">Cấu trúc Chi tiết: GitHub, Repo &amp; Google Sheets</h2>
+        <div class="ruby-bar"></div>
+      </div>
+
+      <!-- Kanban -->
+      <h3 style="font-size: 1.02rem; margin-bottom: 0.4rem;">2.1. GitHub Projects &mdash; Kanban 5 Cột &amp; Labels</h3>
+      <div class="kanban-flow">
+        <span class="kanban-col">Backlog</span>
+        <span class="kanban-arrow">&rarr;</span>
+        <span class="kanban-col">Ready (Tuần này)</span>
+        <span class="kanban-arrow">&rarr;</span>
+        <span class="kanban-col">In Progress</span>
+        <span class="kanban-arrow">&rarr;</span>
+        <span class="kanban-col">In Review</span>
+        <span class="kanban-arrow">&rarr;</span>
+        <span class="kanban-col done">Done</span>
+      </div>
+
+      <div class="meta-row" style="margin-top: 0;">
+        <span class="badge badge-blue">area:dev &bull; Code Python</span>
+        <span class="badge badge-emerald">area:data &bull; Xử lý/kiểm thử data</span>
+        <span class="badge badge-purple">area:docs &bull; Tài liệu, slide, biểu đồ</span>
+        <span class="badge badge-ruby">blocked &bull; Bị chặn bởi task khác</span>
+        <span class="badge badge-teal">good-for-non-dev &bull; Không cần Git CLI</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.35rem;">
+        <div class="card accent-indigo">
+          <div class="card-title">Quy tắc cho 2 Dev</div>
+          <ul class="clean-list">
+            <li>Làm việc trên nhánh <code>feat/&lt;mã-task&gt;</code> (VD: <code>feat/t1-4-scoring</code>).</li>
+            <li>PR ghi <code>Closes #&lt;số-issue&gt;</code> &rarr; merge xong thẻ tự nhảy sang <code>Done</code>.</li>
+            <li>Dev 1 và Dev 2 review chéo PR trước khi merge vào <code>main</code>.</li>
+            <li><code>main</code> luôn ở trạng thái chạy được &mdash; không push thẳng lên main.</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <div class="card-title">Quy tắc cho 3 Non-dev</div>
+          <ul class="clean-list">
+            <li>Không cần dùng Git CLI &mdash; chỉ vào Issue được gắn tên mình trên web UI.</li>
+            <li>Làm xong: dán link Drive/file vào comment của Issue và tag <code>@PM_Ops</code>.</li>
+            <li>PM Ops kiểm tra và kéo thẻ sang <code>In Review</code> &rarr; <code>Done</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Repo Structure -->
+        <div>
+          <h3 style="font-size: 1.02rem; margin-bottom: 0.55rem;">2.2. Cấu trúc GitHub Repository (Khóa cứng từ ngày 1)</h3>
+          <pre class="code-block">m45-lidar-difficulty/
+├── configs/             # Cấu hình ngưỡng Baseline / Pilot
+├── data/                # Chỉ lưu CSV/JSON đã xử lý (KHÔNG push raw ~4GB)
+├── src/
+│   ├── extract.py       # Đọc nuScenes-mini -> objects.csv
+│   ├── scoring.py       # Baseline vs Pilot (PCA L-shape + chiếu 2D-3D)
+│   ├── multisweep.py    # Gộp 3-5 sweeps (bù ego-pose) & đo tỷ lệ cứu
+│   └── eval_corr.py     # Tính Correlation density-error (3D IoU, yaw)
+├── notebooks/           # Notebook chạy GPU Colab (3D detector benchmark)
+├── app/                 # Demo tương tác (Streamlit + Plotly)
+├── outputs/
+│   ├── figures/         # Toàn bộ biểu đồ PNG chuẩn báo cáo (300 DPI)
+│   └── reports/         # hard_case_list.csv, bảng EDA, SOP Auto-Routing
+└── docs/                # Slide thuyết trình, Q&A, video demo dự phòng</pre>
+        </div>
+
+        <!-- Google Sheets 3 Tabs -->
+        <div>
+          <h3 style="font-size: 1.02rem; margin-bottom: 0.55rem;">2.3. Google Sheets &mdash; Đúng 3 Tab (Không hơn)</h3>
+          <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+            <div class="card accent-emerald" style="padding: 0.85rem 1rem;">
+              <div class="card-title" style="font-size: 0.94rem;">Tab 1 &mdash; <code>Milestones</code></div>
+              <p class="card-text" style="font-size: 0.84rem;">
+                Quản lý deliverable lớn (15&ndash;20 dòng). Cột: <code>ID</code> | <code>Tuần</code> | <code>Đầu ra lớn</code> | <code>DRI</code> | <code>Link Issue</code> | <code>Hạn</code> | <code>Trạng thái</code> | <code>PM Duyệt</code>.
+              </p>
+            </div>
+            <div class="card accent-blue" style="padding: 0.85rem 1rem;">
+              <div class="card-title" style="font-size: 0.94rem;">Tab 2 &mdash; <code>Member_Scorecard</code></div>
+              <p class="card-text" style="font-size: 0.84rem;">
+                Tự động tính bằng <code>COUNTIFS</code> (cơ sở duy nhất đánh giá cuối kỳ):<br />
+                &bull; Tỷ lệ hoàn thành đúng hạn (%)<br />
+                &bull; Tỷ lệ đạt nghiệm thu ngay lần đầu (%)<br />
+                &bull; Tỷ lệ tham gia check-in đầy đủ (%)
+              </p>
+            </div>
+            <div class="card accent-amber" style="padding: 0.85rem 1rem;">
+              <div class="card-title" style="font-size: 0.94rem;">Tab 3 &mdash; <code>Decision_Log</code></div>
+              <p class="card-text" style="font-size: 0.84rem;">
+                Ghi mọi quyết định kỹ thuật đã chốt (30/11: Dùng Streamlit + Plotly vì Rerun có learning curve dốc; Bỏ Discord dùng Zalo + GitHub + Meet). <em>Không tạo tab Risk Register riêng</em> &mdash; dùng label <code>blocked</code> trên GitHub Issues.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ROLES & RACI -->
+    <section class="slide" id="slide-4">
+      <span class="slide-number">04 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">Organization &amp; Ownership</span>
+        <h2 class="slide-title">Cơ cấu Nhân sự &amp; Ma trận Phân quyền (RACI)</h2>
+        <div class="ruby-bar"></div>
+      </div>
+
+      <div class="grid-5" style="margin-bottom: 1.35rem;">
+        <div class="card accent-ruby" style="padding: 0.95rem;">
+          <div class="card-title" style="font-size: 0.92rem;">Dev 1 &mdash; Tech Lead</div>
+          <p class="card-text" style="font-size: 0.82rem;">Kiến trúc hệ thống, code lõi (extract, scoring, multisweep, eval), review PR Dev 2, Gatekeeper, dùng AI agent cho code + research.</p>
+        </div>
+        <div class="card accent-indigo" style="padding: 0.95rem;">
+          <div class="card-title" style="font-size: 0.92rem;">Dev 2 &mdash; Core Dev</div>
+          <p class="card-text" style="font-size: 0.82rem;">Module độc lập (Colab notebook, UI Streamlit scaffold, eval_corr), review chéo cho Dev 1, dùng AI agent cho code + research.</p>
+        </div>
+        <div class="card accent-amber" style="padding: 0.95rem;">
+          <div class="card-title" style="font-size: 0.92rem;">PM Ops</div>
+          <p class="card-text" style="font-size: 0.82rem;">Nhắc deadline Zalo, cập nhật Sheets Milestones, tổ chức họp tuần, kéo thẻ Kanban, không làm kỹ thuật.</p>
+        </div>
+        <div class="card accent-teal" style="padding: 0.95rem;">
+          <div class="card-title" style="font-size: 0.92rem;">QA / Data</div>
+          <p class="card-text" style="font-size: 0.82rem;">Chấm 60 mẫu kiểm chứng (T1.6), bấm giờ vẽ cuboid (T2.4), kiểm thử output của Dev.</p>
+        </div>
+        <div class="card accent-purple" style="padding: 0.95rem;">
+          <div class="card-title" style="font-size: 0.92rem;">Docs / Visual</div>
+          <p class="card-text" style="font-size: 0.82rem;">Vẽ biểu đồ từ CSV (T2.5), thiết kế slide (T3.3), quay video demo (T3.4), viết tài liệu.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.02rem; margin-bottom: 0.5rem;">Ma trận RACI</h3>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0; margin-bottom: 0.75rem;">
+        <strong>R</strong> (Responsible &mdash; Trực tiếp thực hiện) &bull;
+        <strong>A</strong> (Accountable &mdash; Duyệt cuối) &bull;
+        <strong>C</strong> (Consulted &mdash; Tham vấn) &bull;
+        <strong>I</strong> (Informed &mdash; Nhận thông báo)
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục đầu ra (Deliverable)</th>
+              <th style="text-align:center;">Dev 1 (Tech Lead)</th>
+              <th style="text-align:center;">Dev 2 (Core Dev)</th>
+              <th style="text-align:center;">PM Ops</th>
+              <th style="text-align:center;">QA / Data</th>
+              <th style="text-align:center;">Docs / Visual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kiến trúc hệ thống &amp; Bộ lọc hình học (Baseline/Pilot)</strong></td>
+              <td style="text-align:center;"><span class="badge badge-ruby">R / A</span></td>
+              <td style="text-align:center;"><span class="badge badge-slate">C</span></td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;">I</td>
+            </tr>
+            <tr>
+              <td><strong>Kiểm chứng <code>hard-case precision</code> (chấm 60 ca mẫu)</strong></td>
+              <td style="text-align:center;"><span class="badge badge-amber">A</span></td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;"><span class="badge badge-blue">R</span></td>
+              <td style="text-align:center;">I</td>
+            </tr>
+            <tr>
+              <td><strong>Chạy 3D Detector trên Colab &amp; đo <code>Correlation</code></strong></td>
+              <td style="text-align:center;"><span class="badge badge-amber">A</span></td>
+              <td style="text-align:center;"><span class="badge badge-blue">R</span></td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;">I</td>
+            </tr>
+            <tr>
+              <td><strong>Thực nghiệm bấm giờ vẽ cuboid (1-sweep vs 5-sweep)</strong></td>
+              <td style="text-align:center;"><span class="badge badge-amber">A</span></td>
+              <td style="text-align:center;"><span class="badge badge-slate">C</span></td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;"><span class="badge badge-blue">R</span></td>
+              <td style="text-align:center;"><span class="badge badge-slate">C</span></td>
+            </tr>
+            <tr>
+              <td><strong>Module gộp Multi-sweep &amp; Demo App Streamlit + Plotly</strong></td>
+              <td style="text-align:center;"><span class="badge badge-ruby">R / A</span></td>
+              <td style="text-align:center;"><span class="badge badge-slate">C</span></td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;">I</td>
+            </tr>
+            <tr>
+              <td><strong>Báo cáo EDA, SOP Auto-Routing, Slide &amp; Video Backup</strong></td>
+              <td style="text-align:center;"><span class="badge badge-amber">A</span></td>
+              <td style="text-align:center;"><span class="badge badge-slate">C</span></td>
+              <td style="text-align:center;"><span class="badge badge-slate">C</span></td>
+              <td style="text-align:center;">I</td>
+              <td style="text-align:center;"><span class="badge badge-blue">R</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Nguyên tắc 1 DRI (Directly Responsible Individual):</strong> Không bao giờ ghi 2&ndash;3 tên cùng chịu trách nhiệm cho 1 đầu việc. Có thể làm chung nhưng luôn có <strong>1 người duy nhất</strong> đứng tên DRI chịu trách nhiệm về tiến độ và chất lượng.
+      </div>
+    </section>
+
+    <!-- SLIDE 5: HANDOFF & CADENCE -->
+    <section class="slide" id="slide-5">
+      <span class="slide-number">05 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">Execution Rhythm &amp; SLA</span>
+        <h2 class="slide-title">Handoff Checklist, Nhịp Vận hành &amp; Kỷ luật Nhóm</h2>
+        <div class="ruby-bar"></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.25rem;">
+        <div class="card accent-teal">
+          <div class="card-title">Handoff Checklist (Dev &rarr; Non-dev)</div>
+          <p class="card-text" style="margin-bottom: 0.5rem;">Bắt buộc đủ 3 điều kiện trước mỗi lần Dev bàn giao output:</p>
+          <ul class="checklist">
+            <li><span class="check-box">&check;</span><span>Chạy thử thông suốt 1 lượt trên máy Dev trước khi giao.</span></li>
+            <li><span class="check-box">&check;</span><span>Có hướng dẫn tối đa 5 bước (comment Issue hoặc README ngắn).</span></li>
+            <li><span class="check-box">&check;</span><span>Chỉ rõ: nộp kết quả ở đâu, tên file định dạng gì.</span></li>
+          </ul>
+        </div>
+
+        <div class="card accent-indigo">
+          <div class="card-title">Các mốc Bàn giao Cụ thể</div>
+          <div class="table-wrap" style="margin-top: 0.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thời điểm</th>
+                  <th>Dev giao</th>
+                  <th>Nhận</th>
+                  <th>Task</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sau T1.4 (04/12)</strong></td>
+                  <td>60 ảnh kiểm chứng + hướng dẫn chấm</td>
+                  <td>QA / Data</td>
+                  <td><code>T1.6</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Sau T2.1 (08/12)</strong></td>
+                  <td><code>multisweep</code> tool + hướng dẫn 5 bước</td>
+                  <td>QA / Data</td>
+                  <td><code>T2.4</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Sau T2.3 (10/12)</strong></td>
+                  <td><code>correlation_metrics.csv</code> + density CSVs</td>
+                  <td>Docs / Visual</td>
+                  <td><code>T2.5</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 1.25rem;">
+        <div class="card accent-blue">
+          <div class="card-title">Check-in Async (Zalo)</div>
+          <p class="card-text">
+            <strong>21:00 Thứ 2 &ndash; Thứ 4 &ndash; Thứ 6</strong><br />
+            Gửi đúng 3 dòng (Đã xong / Đang vướng / 48h tới).<br />
+            <em>Quy tắc:</em> Không có link hoặc ảnh đính kèm = chưa tính hoàn thành.
+          </p>
+        </div>
+        <div class="card accent-slate">
+          <div class="card-title">Họp Đồng bộ Tuần</div>
+          <p class="card-text">
+            <strong>1 buổi/tuần (20&ndash;30p) trên Google Meet</strong><br />
+            Mở thẳng GitHub Projects + Sheets, rà thẻ <code>In Progress</code> &amp; <code>blocked</code>, chốt việc tuần tới. Không đọc lại tin Zalo.
+          </p>
+        </div>
+        <div class="card accent-amber">
+          <div class="card-title">Quy tắc "Báo kẹt sau 2 giờ"</div>
+          <p class="card-text">
+            &bull; <strong>Dev:</strong> Hỏi AI agent trước 30p &rarr; chưa ra báo nhóm ngay.<br />
+            &bull; <strong>Non-dev:</strong> Báo PM Ops ngay khi không chạy được.<br />
+            <em>Hỏi sớm không bị trừ điểm; giấu lỗi làm trễ hạn mới ghi Scorecard.</em>
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.02rem; margin-bottom: 0.55rem;">Xử lý Vi phạm &mdash; Đèn Giao thông (SLA 24h)</h3>
+      <div class="grid-3">
+        <div class="card accent-emerald" style="background: var(--emerald-bg);">
+          <div class="card-title">🟢 Xanh</div>
+          <p class="card-text">Đúng hạn, đủ bằng chứng &rarr; Không cần làm gì.</p>
+        </div>
+        <div class="card accent-amber" style="background: var(--amber-bg);">
+          <div class="card-title">🟡 Vàng</div>
+          <p class="card-text">Trễ 24h hoặc gắn cờ <code>blocked</code> mà không báo &rarr; PM Ops nhắn 1-1 gỡ vướng ngay; cắt nhỏ task nếu quá tải.</p>
+        </div>
+        <div class="card accent-ruby" style="background: var(--ruby-bg);">
+          <div class="card-title">🔴 Đỏ</div>
+          <p class="card-text">Trễ &gt;48h không báo / Bỏ 2 check-in liên tiếp &rarr; Ghi <code>Member_Scorecard</code>, thu hồi task, kích hoạt fallback ngay.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: WBS & SPRINT PLAN -->
+    <section class="slide" id="slide-6">
+      <span class="slide-number">06 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">Work Breakdown Structure (3 Weeks)</span>
+        <h2 class="slide-title">Kế hoạch Triển khai Chi tiết (WBS &amp; DoD)</h2>
+        <div class="ruby-bar"></div>
+        <p class="slide-subtitle">
+          Mọi đầu việc chỉ chuyển sang <code>Done</code> khi có đường dẫn file cụ thể trên GitHub/Drive và đạt đủ <strong>Definition of Done (DoD)</strong>.
+        </p>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group" id="sprintFilterGroup">
+          <strong style="font-size: 0.82rem; color: var(--navy); margin-right: 0.25rem;">Sprint:</strong>
+          <button class="filter-btn active" data-sprint="all" type="button">Tất cả (19 task)</button>
+          <button class="filter-btn" data-sprint="s1" type="button">Sprint 1 (30/11&ndash;06/12)</button>
+          <button class="filter-btn" data-sprint="s2" type="button">Sprint 2 (07/12&ndash;13/12)</button>
+          <button class="filter-btn" data-sprint="s3" type="button">Sprint 3 (14/12&ndash;20/12)</button>
+        </div>
+        <div class="filter-group" id="ownerFilterGroup">
+          <strong style="font-size: 0.82rem; color: var(--navy); margin-right: 0.25rem;">Owner:</strong>
+          <button class="filter-btn active" data-owner="all" type="button">Tất cả</button>
+          <button class="filter-btn" data-owner="Dev 1" type="button">Dev 1</button>
+          <button class="filter-btn" data-owner="Dev 2" type="button">Dev 2</button>
+          <button class="filter-btn" data-owner="PM Ops" type="button">PM Ops</button>
+          <button class="filter-btn" data-owner="QA / Data" type="button">QA / Data</button>
+          <button class="filter-btn" data-owner="Docs / Visual" type="button">Docs / Visual</button>
+        </div>
+      </div>
+
+      <!-- Sprint 1 -->
+      <div class="sprint-section" data-sprint="s1">
+        <div class="sprint-heading">
+          <h3>Sprint 1: Xây lõi hình học &amp; Kiểm chứng Hard-case</h3>
+          <span class="badge badge-ruby">30/11 &ndash; 06/12/2026</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 85px;">Task ID</th>
+                <th>Đầu việc cụ thể</th>
+                <th style="width: 120px;">Owner</th>
+                <th style="width: 95px;">Deadline</th>
+                <th>Đầu ra (Output) &amp; Tiêu chuẩn nghiệm thu (DoD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-owner="PM Ops">
+                <td><code>T1.1</code></td>
+                <td>Khởi tạo Repo GitHub, Google Sheets Tracker, kênh giao tiếp &amp; phân công RACI</td>
+                <td><span class="badge badge-amber">PM Ops</span></td>
+                <td>30/11 (T2)</td>
+                <td>Link Sheet và Repo hoạt động; 100% thành viên tham gia và xác nhận vai trò.</td>
+              </tr>
+              <tr data-owner="Dev 1">
+                <td><code>T1.2</code></td>
+                <td>Tải <code>nuScenes-mini</code> (~4GB), viết <code>src/extract.py</code> quét toàn bộ 404 sample</td>
+                <td><span class="badge badge-ruby">Dev 1</span></td>
+                <td>01/12 (T3)</td>
+                <td>File <code>data/objects.csv</code> đủ cột (<code>sample_token</code>, <code>ann_token</code>, <code>class</code>, <code>dist</code>, <code>num_pts</code>, <code>size_wlh</code>, <code>visibility</code>), chạy không lỗi.</td>
+              </tr>
+              <tr data-owner="Dev 2">
+                <td><code>T1.3</code></td>
+                <td>Thống kê EDA thô: phân bố mật độ điểm theo khoảng cách và theo từng class</td>
+                <td><span class="badge badge-indigo">Dev 2</span></td>
+                <td>02/12 (T4)</td>
+                <td>Notebook + 3 bảng CSV (<code>density_by_dist</code>, <code>density_by_class</code>, <code>zero_pts_ratio</code>).</td>
+              </tr>
+              <tr data-owner="Dev 1">
+                <td><code>T1.4-pre</code></td>
+                <td>Research &amp; prototype PCA L-shape fitting bằng AI agent (numpy/sklearn) trên 5&ndash;10 object mẫu, chọn approach</td>
+                <td><span class="badge badge-ruby">Dev 1</span></td>
+                <td>03/12 (T4)</td>
+                <td>Đoạn code prototype ~30 dòng chạy được; ghi rõ approach đã chọn và lý do vào <code>Decision_Log</code> trước khi viết <code>scoring.py</code>.</td>
+              </tr>
+              <tr data-owner="Dev 1">
+                <td><code>T1.4</code></td>
+                <td>Code <code>src/scoring.py</code>: <strong>Baseline</strong> (ngưỡng <code>num_pts</code>) vs <strong>Pilot</strong> (mật độ chuẩn hóa + độ trải XY bằng PCA + chiếu camera 2D dùng <code>nuscenes-devkit</code>)</td>
+                <td><span class="badge badge-ruby">Dev 1</span></td>
+                <td>04/12 (T6)</td>
+                <td>File <code>outputs/reports/hard_case_list.csv</code> đủ cột <code>tier_baseline</code>, <code>tier_pilot</code> (Xanh/Vàng/Đỏ) và cột giải thích lý do gắn cờ.</td>
+              </tr>
+              <tr data-owner="Dev 1">
+                <td><code>T1.5</code></td>
+                <td>Xuất bộ ảnh kiểm chứng mù gồm 60 object (30 Baseline, 30 Pilot, ẩn nhãn thuật toán)</td>
+                <td><span class="badge badge-ruby">Dev 1</span></td>
+                <td>05/12 (T7)</td>
+                <td><span class="badge badge-ruby">Blocked by T1.4</span> Thư mục 60 ảnh ghép (crop camera 2D + BEV 3D LiDAR) đã tải lên Drive.</td>
+              </tr>
+              <tr data-owner="QA / Data">
+                <td><code>T1.6</code></td>
+                <td>Chấm điểm mù 60 mẫu: đánh dấu ca thực sự khó xác định góc <code>yaw</code>/kích thước để tính <strong>Hard-case Precision</strong></td>
+                <td><span class="badge badge-teal">QA / Data</span></td>
+                <td>06/12 (CN)</td>
+                <td>File <code>verify_60_cases.xlsx</code> điền đủ 60/60 dòng (<code>0/1</code> + ghi chú lỗi), ra bảng so sánh % Precision Baseline vs Pilot.</td>
+              </tr>
+              <tr data-owner="Cả team">
+                <td><code>T1.7</code></td>
+                <td><strong>Gate Review Sprint 1 (Họp 30p &mdash; 20:00 CN):</strong> Chốt công thức Pilot &amp; số liệu Precision</td>
+                <td><span class="badge badge-slate">Cả team</span></td>
+                <td>06/12 (CN)</td>
+                <td>Cập nhật biên bản chốt trên <code>Decision_Log</code>; toàn bộ task Sprint 1 chuyển <code>Done</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sprint 2 -->
+      <div class="sprint-section" data-sprint="s2">
+        <div class="sprint-heading">
+          <h3>Sprint 2: Chứng minh tương quan lỗi &amp; Giải cứu bằng Multi-sweep</h3>
+          <span class="badge badge-indigo">07/12 &ndash; 13/12/2026</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 85px;">Task ID</th>
+                <th>Đầu việc cụ thể</th>
+                <th style="width: 120px;">Owner</th>
+                <th style="width: 95px;">Deadline</th>
+                <th>Đầu ra (Output) &amp; Tiêu chuẩn nghiệm thu (DoD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-owner="Dev 1">
+                <td><code>T2.1</code></td>
+                <td>Viết <code>src/multisweep.py</code> gộp 1, 3, 5 sweeps (bù ego-pose) &amp; chấm lại toàn bộ object bằng Pilot</td>
+                <td><span class="badge badge-ruby">Dev 1</span></td>
+                <td>08/12 (T3)</td>
+                <td>File <code>multisweep_rescue.csv</code> thống kê rõ tỷ lệ % ca Tier Đỏ được nâng hạng lên Vàng/Xanh khi tăng số sweep.</td>
+              </tr>
+              <tr data-owner="Dev 2">
+                <td><code>T2.2</code></td>
+                <td>Dựng Colab Notebook: ưu tiên pre-computed CenterPoint predictions trên nuScenes-mini; chỉ inference nếu thiếu format</td>
+                <td><span class="badge badge-indigo">Dev 2</span></td>
+                <td>09/12 (T4)</td>
+                <td>File <code>predictions_3d.json</code> khớp đủ 404 sample (giới hạn dưới 2 giờ GPU L4/A100).</td>
+              </tr>
+              <tr data-owner="Dev 2">
+                <td><code>T2.3</code></td>
+                <td>Code <code>src/eval_corr.py</code>: ghép box dự đoán với GT, tính <code>3D IoU</code>, sai số góc <code>yaw</code> &amp; tương quan Pearson/Spearman</td>
+                <td><span class="badge badge-indigo">Dev 2</span></td>
+                <td>10/12 (T5)</td>
+                <td>File <code>correlation_metrics.csv</code> kèm p-value chứng minh tương quan giữa mật độ/độ trải điểm với sai số.</td>
+              </tr>
+              <tr data-owner="QA / Data">
+                <td><code>T2.4</code></td>
+                <td>Thực nghiệm người thật: chọn 15 cuboid khó, bấm giờ vẽ ở 2 chế độ (1-sweep gốc vs 5-sweep)</td>
+                <td><span class="badge badge-teal">QA / Data</span></td>
+                <td>11/12 (T6)</td>
+                <td><span class="badge badge-ruby">Blocked by T2.1</span> File <code>human_timing_log.xlsx</code> ghi đủ thời gian vẽ (giây/cuboid) &amp; độ lệch IoU/yaw của 2&ndash;3 người vẽ.</td>
+              </tr>
+              <tr data-owner="Docs / Visual">
+                <td><code>T2.5</code></td>
+                <td>Thiết kế bộ biểu đồ báo cáo (Scatter density&ndash;error, Boxplot theo class, Bar chart cứu ca khó, Giảm thời gian vẽ)</td>
+                <td><span class="badge badge-purple">Docs / Visual</span></td>
+                <td>13/12 (CN)</td>
+                <td>Tối thiểu 6 ảnh PNG (300 DPI), đồng bộ bảng màu và cỡ chữ lưu tại <code>outputs/figures/</code>.</td>
+              </tr>
+              <tr data-owner="Cả team">
+                <td><code>T2.6</code></td>
+                <td><strong>Gate Review Sprint 2 (Họp 30p &mdash; 20:00 CN):</strong> Khóa sổ toàn bộ dữ liệu thực nghiệm</td>
+                <td><span class="badge badge-slate">Cả team</span></td>
+                <td>13/12 (CN)</td>
+                <td>Chốt sạch 100% số liệu; đóng băng phần thuật toán để tập trung đóng gói ở Sprint 3.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sprint 3 -->
+      <div class="sprint-section" data-sprint="s3">
+        <div class="sprint-heading">
+          <h3>Sprint 3: Xây dựng Demo, Đóng gói &amp; Tổng duyệt</h3>
+          <span class="badge badge-emerald">14/12 &ndash; 20/12/2026</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 85px;">Task ID</th>
+                <th>Đầu việc cụ thể</th>
+                <th style="width: 145px;">Owner</th>
+                <th style="width: 95px;">Deadline</th>
+                <th>Đầu ra (Output) &amp; Tiêu chuẩn nghiệm thu (DoD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-owner="Dev 1 Docs / Visual">
+                <td><code>T3.1</code></td>
+                <td>Demo tương tác <strong>Streamlit + Plotly</strong>: lọc Tier, hiển thị Camera 2D + Point Cloud 3D xoay trực tiếp + gạt 1-sweep / 5-sweep</td>
+                <td><span class="badge badge-ruby">Dev 1</span> <span class="badge badge-purple">Docs</span></td>
+                <td>16/12 (T4)</td>
+                <td>Chạy mượt trên máy cá nhân, không lỗi văng, hiển thị sẵn tối thiểu 10 ca khó tiêu biểu.</td>
+              </tr>
+              <tr data-owner="PM Ops Docs / Visual">
+                <td><code>T3.2</code></td>
+                <td>Biên soạn tài liệu chính sách <strong>Auto-Routing Policy</strong> + hoàn thiện <code>README.md</code></td>
+                <td><span class="badge badge-amber">PM Ops</span> <span class="badge badge-purple">Docs</span></td>
+                <td>17/12 (T5)</td>
+                <td>File <code>outputs/reports/final_report.md</code> (hoặc PDF) đủ 4 phần: Pain point &rarr; Phương pháp &rarr; Thực nghiệm &rarr; Giá trị vận hành.</td>
+              </tr>
+              <tr data-owner="Docs / Visual">
+                <td><code>T3.3</code></td>
+                <td>Thiết kế Slide thuyết trình (12&ndash;15 slide, tối giản chữ, tập trung biểu đồ và ảnh 2D&ndash;3D)</td>
+                <td><span class="badge badge-purple">Docs / Visual</span></td>
+                <td>18/12 (T6)</td>
+                <td>Bản slide hoàn chỉnh trong <code>docs/</code>, đã qua vòng soát lỗi số liệu và chính tả của Dev 1.</td>
+              </tr>
+              <tr data-owner="QA / Data Docs / Visual">
+                <td><code>T3.4</code></td>
+                <td>Quay video demo dự phòng (60&ndash;90 giây, 1080p) toàn bộ luồng tương tác của app</td>
+                <td><span class="badge badge-teal">QA</span> <span class="badge badge-purple">Docs</span></td>
+                <td>18/12 (T6)</td>
+                <td>File <code>docs/demo_backup.mp4</code> rõ nét, phát mượt offline phòng sự cố phần cứng/mạng lúc thi.</td>
+              </tr>
+              <tr data-owner="Cả team">
+                <td><code>T3.5</code></td>
+                <td><strong>Dry-run (Tổng duyệt):</strong> Chạy thử thuyết trình bấm giờ thực tế + diễn tập Q&amp;A phản biện</td>
+                <td><span class="badge badge-slate">Cả team</span></td>
+                <td>19/12 (T7)</td>
+                <td>Khớp đúng khung thời gian quy định; chốt danh sách 10 câu hỏi phản biện trọng tâm và câu trả lời.</td>
+              </tr>
+              <tr data-owner="Cả team">
+                <td><code>T3.6</code></td>
+                <td>Chỉnh sửa cuối cùng sau Dry-run, dọn dẹp repo và bàn giao sản phẩm nộp thi</td>
+                <td><span class="badge badge-slate">Cả team</span></td>
+                <td>20/12 (CN)</td>
+                <td>Repo sạch, mã nguồn chạy tái lập được 100%, toàn bộ link và file nộp sẵn sàng.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: GATE REVIEW & RISK REGISTER -->
+    <section class="slide" id="slide-7">
+      <span class="slide-number">07 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">Governance &amp; Contingency</span>
+        <h2 class="slide-title">Gate Review &amp; Quản trị Rủi ro (Risk Register)</h2>
+        <div class="ruby-bar"></div>
+      </div>
+
+      <h3 style="font-size: 1.02rem; margin-bottom: 0.65rem;">Gate Review &mdash; Chốt Cuối Mỗi Sprint</h3>
+      <div class="grid-3" style="margin-bottom: 1rem;">
+        <div class="card accent-ruby">
+          <div class="card-title">06/12 (CN) &bull; Sprint 1</div>
+          <p class="card-text">Chốt công thức Pilot, ngưỡng Tier Xanh/Vàng/Đỏ &rarr; ghi <code>Decision_Log</code>, không sửa lại sau.<br /><strong>Chốt:</strong> Dev 1 + cả team xác nhận.</p>
+        </div>
+        <div class="card accent-indigo">
+          <div class="card-title">13/12 (CN) &bull; Sprint 2</div>
+          <p class="card-text">Đóng băng toàn bộ số liệu thực nghiệm &rarr; không chạy lại experiment sau mốc này.<br /><strong>Chốt:</strong> Dev 1 + PM Ops.</p>
+        </div>
+        <div class="card accent-emerald">
+          <div class="card-title">20/12 (CN) &bull; Sprint 3</div>
+          <p class="card-text">Repo sạch, <code>README</code> đủ để tái lập được, toàn bộ link nộp sẵn sàng.<br /><strong>Chốt:</strong> Cả team.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info" style="margin-top: 0; margin-bottom: 1.35rem;">
+        <strong>Tiêu chuẩn Gate:</strong> PM Ops mở GitHub Projects, filter theo Sprint tương ứng, xác nhận <strong>100% thẻ ở cột <code>Done</code></strong> trước khi tuyên bố sprint xong.
+      </div>
+
+      <h3 style="font-size: 1.02rem; margin-bottom: 0.65rem;">Quản trị Rủi ro (Risk Register &amp; Fallback Plans)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Rủi ro tiềm ẩn</th>
+              <th style="width: 26%;">Dấu hiệu cảnh báo sớm</th>
+              <th>Phương án dự phòng (Fallback Plan)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lỗi tương thích CUDA / thư viện 3D trên Colab</strong></td>
+              <td>Tốn quá <strong>3 giờ</strong> ở <code>T2.2</code> vẫn chưa chạy được inference</td>
+              <td>Dừng sửa môi trường. Dùng pre-computed predictions công khai trên nuScenes hoặc tăng cỡ mẫu thí nghiệm gán tay từ 15 lên 40 cuboid để tính tương quan trực tiếp.</td>
+            </tr>
+            <tr>
+              <td><strong>QA / Data chậm hoặc bỏ ngang T1.6 / T2.4</strong></td>
+              <td>Quá hạn 21:00 tối Thứ 6 vẫn chưa nộp file Excel</td>
+              <td>Dev 1 tự chấm nhanh 40 mẫu và tự bấm giờ đối chiếu để giữ tiến độ; ghi nhận 0% hoàn thành cho đầu việc bị bỏ trên <code>Member_Scorecard</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>App Demo Streamlit giật, lag hoặc crash tại phòng thi</strong></td>
+              <td>Máy quá nóng hoặc lỗi driver khi kết nối máy chiếu</td>
+              <td>Chuyển ngay sang phát video dự phòng <code>docs/demo_backup.mp4</code> (T3.4) và thuyết minh trực tiếp đè lên video.</td>
+            </tr>
+            <tr>
+              <td><strong>Lệch hệ tọa độ khi chiếu hộp 3D sang ảnh camera 2D</strong></td>
+              <td>Hộp 2D bị dịch vị trí hoặc xoay sai góc khi kiểm tra trực quan</td>
+              <td>Sử dụng trực tiếp các hàm chuẩn của <code>nuscenes-devkit</code> (<code>get_sample_data</code>, <code>Box.render</code>) làm chuẩn đối chiếu trước khi tính toán tùy chỉnh.</td>
+            </tr>
+            <tr>
+              <td><strong>PCA L-shape fitting mất quá nhiều thời gian implement</strong></td>
+              <td>Dev 1 tốn quá 4 giờ ở <code>T1.4-pre</code> mà chưa có prototype chạy được</td>
+              <td>Dùng AI agent tra cứu repo có sẵn (ví dụ: L-shape fitting từ paper Zhang et al.), adapt trực tiếp thay vì viết từ đầu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: QUICK TEMPLATES -->
+    <section class="slide" id="slide-8">
+      <span class="slide-number">08 / 08</span>
+      <div class="slide-header">
+        <span class="category-tag">Ready-to-Use Templates</span>
+        <h2 class="slide-title">Mẫu Tin nhắn Nhanh trên Zalo</h2>
+        <div class="ruby-bar"></div>
+        <p class="slide-subtitle">
+          Chuẩn hóa giao tiếp ngắn gọn, có deadline rõ ràng và bằng chứng đính kèm. Bấm nút <strong>Copy</strong> để sao chép nhanh.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card accent-blue">
+          <div class="card-title">
+            <span>1. Giao việc chống trì hoãn</span>
+            <button class="btn copy-btn" data-target="tpl-1" type="button">Copy</button>
+          </div>
+          <pre class="template-block" id="tpl-1">@Tên — Giao việc #[Số Issue]
+- Việc: Mở [file/link], hoàn thành [cụ thể: số dòng, cột nào, bao nhiêu mẫu]
+- Ước tính: ~[X] phút
+- Deadline: 21:00 ngày DD/MM
+- Nộp: Dán link vào comment Issue #[số] và tag @PM_Ops</pre>
+        </div>
+
+        <div class="card accent-ruby">
+          <div class="card-title">
+            <span>2. Báo kẹt (Sau 2 giờ)</span>
+            <button class="btn copy-btn" data-target="tpl-2" type="button">Copy</button>
+          </div>
+          <pre class="template-block" id="tpl-2">🔴 KẸT — [Tên] — Issue #[số]
+- Đang làm: [mô tả ngắn]
+- Vướng ở: [lỗi cụ thể / câu hỏi cụ thể]
+- Đã thử: [liệt kê 1-2 cách đã thử]
+- Cần: [hỏi ai / cần gì để tiếp tục]</pre>
+        </div>
+
+        <div class="card accent-emerald">
+          <div class="card-title">
+            <span>3. Check-in Async (21:00 T2-4-6)</span>
+            <button class="btn copy-btn" data-target="tpl-3" type="button">Copy</button>
+          </div>
+          <pre class="template-block" id="tpl-3">[CHECK-IN - DD/MM] - Tên:
+1. Đã xong: [Mã Issue] + [Link/Ảnh bằng chứng]
+2. Đang vướng: [Ghi rõ hoặc "Không"]
+3. 48h tới: [Issue sẽ hoàn thành]</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Presentation Controls -->
+  <div class="deck-controls" aria-label="Điều khiển slide">
+    <button id="prevSlideBtn" type="button">&larr; Trước</button>
+    <span class="deck-counter" id="slideCounter">1 / 8</span>
+    <button id="nextSlideBtn" type="button">Sau &rarr;</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const toggleModeBtn = document.getElementById('toggleModeBtn');
+      const prevBtn = document.getElementById('prevSlideBtn');
+      const nextBtn = document.getElementById('nextSlideBtn');
+      const counter = document.getElementById('slideCounter');
+
+      let currentSlide = 0;
+      let isPresentation = false;
+
+      function updateSlideUI() {
+        slides.forEach((s, idx) => {
+          s.classList.toggle('active-slide', idx === currentSlide);
+        });
+        navLinks.forEach((link, idx) => {
+          link.classList.toggle('active', idx === currentSlide);
+        });
+        counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+      }
+
+      function goToSlide(idx) {
+        currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+        updateSlideUI();
+        if (isPresentation) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      toggleModeBtn.addEventListener('click', () => {
+        isPresentation = !isPresentation;
+        document.body.classList.toggle('presentation-mode', isPresentation);
+        toggleModeBtn.textContent = isPresentation ? 'Chế độ Tài liệu' : 'Chế độ Slide';
+        toggleModeBtn.classList.toggle('btn-ruby', isPresentation);
+        toggleModeBtn.classList.toggle('btn-primary', !isPresentation);
+        updateSlideUI();
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const idx = Number(link.dataset.slide);
+          if (isPresentation) {
+            e.preventDefault();
+          }
+          goToSlide(idx);
+        });
+      });
+
+      prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (!isPresentation) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          goToSlide(currentSlide - 1);
+        }
+      });
+
+      // WBS Sprint & Owner Filters
+      let activeSprint = 'all';
+      let activeOwner = 'all';
+
+      const sprintBtns = Array.from(document.querySelectorAll('#sprintFilterGroup .filter-btn'));
+      const ownerBtns = Array.from(document.querySelectorAll('#ownerFilterGroup .filter-btn'));
+      const sprintSections = Array.from(document.querySelectorAll('.sprint-section'));
+
+      function applyWbsFilters() {
+        sprintSections.forEach((sec) => {
+          const secSprint = sec.dataset.sprint;
+          const sprintMatch = activeSprint === 'all' || secSprint === activeSprint;
+          if (!sprintMatch) {
+            sec.style.display = 'none';
+            return;
+          }
+          const rows = Array.from(sec.querySelectorAll('tbody tr'));
+          let visibleCount = 0;
+          rows.forEach((row) => {
+            const rowOwner = row.dataset.owner || '';
+            const ownerMatch = activeOwner === 'all' || rowOwner.includes(activeOwner);
+            row.style.display = ownerMatch ? '' : 'none';
+            if (ownerMatch) visibleCount++;
+          });
+          sec.style.display = visibleCount > 0 ? '' : 'none';
+        });
+      }
+
+      sprintBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSprint = btn.dataset.sprint;
+          sprintBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          applyWbsFilters();
+        });
+      });
+
+      ownerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeOwner = btn.dataset.owner;
+          ownerBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          applyWbsFilters();
+        });
+      });
+
+      // Copy template buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.target;
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          try {
+            await navigator.clipboard.writeText(el.textContent);
+            const orig = btn.textContent;
+            btn.textContent = 'Đã copy!';
+            setTimeout(() => { btn.textContent = orig; }, 1400);
+          } catch {
+            btn.textContent = 'Lỗi copy';
+          }
+        });
+      });
+
+      updateSlideUI();
+    })();
+  </script>
+</body>
+</html>
