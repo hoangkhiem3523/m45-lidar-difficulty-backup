@@ -8,15 +8,25 @@ import csv
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = ROOT / "configs" / "thresholds.yaml"
 REPORTS_DIR = ROOT / "outputs" / "reports"
 FIGURES_DIR = ROOT / "outputs" / "figures"
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
-# Ngưỡng Pilot chuẩn theo configs/thresholds.yaml
-RED_MAX_DENSITY = 0.5
-YELLOW_MAX_DENSITY = 2.0
+
+def load_pilot_density_thresholds(config_path: Path = CONFIG_PATH) -> tuple[float, float]:
+    """Đọc ngưỡng Pilot mật độ từ configs/thresholds.yaml (không hard-code)."""
+    with config_path.open("r", encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    pilot = cfg["pilot"]
+    return float(pilot["red_max_density"]), float(pilot["yellow_max_density"])
+
+
+# Ngưỡng Pilot chuẩn đọc trực tiếp từ configs/thresholds.yaml
+RED_MAX_DENSITY, YELLOW_MAX_DENSITY = load_pilot_density_thresholds()
 
 # Bảng màu đồng bộ toàn dự án M45 (Xanh / Vàng / Đỏ)
 COLOR_RED = "#DC2626"
@@ -87,7 +97,7 @@ def draw_dashed_line(draw: ImageDraw.ImageDraw, p1, p2, fill, width=4, dash=18, 
 
 
 def tier_color_by_density(val: float) -> str:
-    if val < RED_MAX_DENSITY:
+    if val <= RED_MAX_DENSITY:
         return COLOR_RED
     if val <= YELLOW_MAX_DENSITY:
         return COLOR_YELLOW
@@ -95,7 +105,7 @@ def tier_color_by_density(val: float) -> str:
 
 
 def tier_bg_by_density(val: float) -> str:
-    if val < RED_MAX_DENSITY:
+    if val <= RED_MAX_DENSITY:
         return COLOR_RED_BG
     if val <= YELLOW_MAX_DENSITY:
         return COLOR_YELLOW_BG
@@ -133,7 +143,10 @@ def plot_fig01_density_by_distance():
     )
     draw.text(
         (110, 155),
-        "Phân tích 18,538 vật thể 3D trên nuScenes v1.0-mini (404 samples)  |  Ngưỡng Pilot: Đỏ < 0.5  ·  Vàng 0.5–2.0  ·  Xanh > 2.0 pts/m²",
+        (
+            f"Phân tích 18,538 vật thể 3D trên nuScenes v1.0-mini (404 samples)  |  "
+            f"Ngưỡng Pilot: Đỏ ≤ {RED_MAX_DENSITY:g}  ·  Vàng {RED_MAX_DENSITY:g}–{YELLOW_MAX_DENSITY:g}  ·  Xanh > {YELLOW_MAX_DENSITY:g} pts/m²"
+        ),
         fill=COLOR_MUTED,
         font=f_sub,
     )
@@ -167,8 +180,8 @@ def plot_fig01_density_by_distance():
     # 2 đường ngưỡng Pilot nét đứt
     draw_dashed_line(draw, (p1_x0, y_red), (p1_x1, y_red), fill=COLOR_RED, width=5)
     draw_dashed_line(draw, (p1_x0, y_yel), (p1_x1, y_yel), fill=COLOR_YELLOW, width=5)
-    draw.text((p1_x1 - 360, y_red - 44), "Ngưỡng Đỏ (0.5)", fill=COLOR_RED, font=f_legend)
-    draw.text((p1_x1 - 385, y_yel - 44), "Ngưỡng Vàng (2.0)", fill=COLOR_YELLOW, font=f_legend)
+    draw.text((p1_x1 - 360, y_red - 44), f"Ngưỡng Đỏ ({RED_MAX_DENSITY:g})", fill=COLOR_RED, font=f_legend)
+    draw.text((p1_x1 - 385, y_yel - 44), f"Ngưỡng Vàng ({YELLOW_MAX_DENSITY:g})", fill=COLOR_YELLOW, font=f_legend)
 
     # Vẽ 4 cột khoảng cách
     slot_w = (p1_x1 - p1_x0) / len(rows)
@@ -355,6 +368,12 @@ def plot_fig02_density_by_class():
         tb = draw.textbbox((0, 0), lbl, font=f_tick)
         draw.text((xt - (tb[2] - tb[0]) // 2, y_bot + 18), lbl, fill=COLOR_MUTED, font=f_tick)
 
+    # Legend gọn cho Panel B (tông đỏ đơn sắc theo mức độ, không trùng bảng màu Tier của Panel A)
+    draw.rectangle([p2_x0, y_top - 44, p2_x0 + 28, y_top - 16], fill=COLOR_RED, outline=COLOR_TEXT, width=2)
+    draw.text((p2_x0 + 38, y_top - 46), "≥ 40% (Rất cao)", fill=COLOR_TEXT, font=f_legend)
+    draw.rectangle([p2_x0 + 340, y_top - 44, p2_x0 + 368, y_top - 16], fill="#F87171", outline=COLOR_TEXT, width=2)
+    draw.text((p2_x0 + 378, y_top - 46), "< 40%", fill=COLOR_TEXT, font=f_legend)
+
     # Vẽ từng dòng class
     row_h = (y_bot - y_top) / len(top10)
     box_half = int(row_h * 0.25)
@@ -402,12 +421,13 @@ def plot_fig02_density_by_class():
         med_txt = f"{med:.2f} (IQR: {p25:.1f}–{p75:.1f})"
         draw.text((max(x75, xmed) + 18, cy - 20), med_txt, fill=c_tier, font=f_val)
 
-        # ---- Panel B: Thanh ngang % ≤ 2 điểm ----
+        # ---- Panel B: Thanh ngang % ≤ 2 điểm (tông đỏ theo mức độ) ----
         le2_pct = float(r["le2_pts_ratio"]) * 100.0
-        bar_c = COLOR_RED if le2_pct >= 40.0 else (COLOR_YELLOW if le2_pct >= 25.0 else COLOR_GREEN)
+        bar_c = COLOR_RED if le2_pct >= 40.0 else "#F87171"
+        txt_c = COLOR_RED_DARK if le2_pct >= 40.0 else COLOR_MUTED
         x_end = x_for_pct(le2_pct)
         draw.rectangle([p2_x0, cy - box_half, x_end, cy + box_half], fill=bar_c, outline=COLOR_TEXT, width=2)
-        draw.text((x_end + 16, cy - 20), f"{le2_pct:.1f}%", fill=bar_c, font=f_val)
+        draw.text((x_end + 16, cy - 20), f"{le2_pct:.1f}%", fill=txt_c, font=f_val)
 
     # Chú thích trục X & Legend dưới cùng
     draw.text((p1_x0 + 540, y_bot + 65), "Mật độ điểm LiDAR (pts/m², thang log)", fill=COLOR_MUTED, font=f_label)
