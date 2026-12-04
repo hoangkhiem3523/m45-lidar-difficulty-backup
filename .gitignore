@@ -19,5 +19,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Blind-test answer key (never push before J1.5 finishes)
-outputs/blind_test/mapping_key_SECRET.csv
+# Blind-test answer keys & rendered image packs (never push SECRET keys before J1.5 finishes)
+outputs/blind_test/*SECRET*.csv
+outputs/blind_test/images*/

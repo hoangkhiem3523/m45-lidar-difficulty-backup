@@ -1,6 +1,7 @@
-# M45 — Centralized Thresholds & Pipeline Config
-# Ngưỡng Baseline & Pilot mật độ đã chốt đề xuất sau J1.1 (02/12/2026).
-# Sẽ KHÓA CỨNG toàn bộ công thức Pilot sau J1.5 (Chấm mù 60 mẫu).
+# M45 — Centralized Thresholds & Pipeline Config (v2 — Master Audit P0)
+# Mọi ngưỡng phân loại, lọc mặt đường, camera occlusion, motion & blind test
+# đều tập trung tại đây (Zero Hardcoding trong Python).
+# Lưu ý: Sẽ KHÓA CỨNG (freeze) sau J1.5 Blind Test; SHA-256 của file này được lưu vào hard_case_list.csv (D4).
 
 dataset:
   version: "v1.0-mini"
@@ -8,22 +9,75 @@ dataset:
   num_samples: 404
 
 baseline:
-  # Chỉ đếm số điểm LiDAR trong cuboid (num_pts) — chốt sau J1.1 (P50=4, P75=17)
-  red_max_pts: 5        # <= 5 điểm -> Đỏ (57.44%)
-  yellow_max_pts: 15    # 6..15 điểm -> Vàng (16.44%); > 15 -> Xanh (26.11%)
+  # Chỉ đếm số điểm LiDAR trong cuboid sau khi lọc thống nhất (A7)
+  # num_pts == 0 -> Unobservable (tách riêng trước khi chấm tier - A5)
+  red_max_pts: 5                # 1..5 điểm -> Red
+  yellow_max_pts: 15            # 6..15 điểm -> Yellow; > 15 -> Green
+
+ground_filter:
+  # B4 + E4: Cắt lớp sát mặt đất thích nghi theo chiều cao vật thể
+  # z_cut = min(z_cut_max_m, z_cut_height_ratio * h)
+  # Giữ nguyên traffic_cone (~0.75m -> cắt ~0.11m thay vì 0.15m) & chặn nhiễu mặt đường dưới gầm xe
+  z_cut_max_m: 0.15
+  z_cut_height_ratio: 0.15
+
+camera:
+  # B1 + E6: Kiểm tra kích thước tối thiểu 2D bbox + đồng nhất độ sâu LiDAR (chặn nhìn xuyên vật cản)
+  img_width: 1600
+  img_height: 900
+  min_bbox_w_px: 20             # Bbox 2D phải rộng >= 20px
+  min_bbox_h_px: 20             # Bbox 2D phải cao >= 20px
+  depth_occl_margin_m: 1.5      # Điểm LiDAR gần hơn (front_depth - 1.5m) coi là vật cản phía trước
+  depth_occl_max_ratio: 0.55    # Nếu > 55% điểm LiDAR trong bbox 2D là vật cản -> cam_visible = False
+  depth_occl_min_pts: 5         # Chỉ áp dụng depth occlusion nếu có >= 5 điểm LiDAR rơi vào bbox 2D
 
 pilot:
-  # Chấm theo mật độ diện tích + hình học PCA L-shape + chiếu Camera 2D
-  min_pts_for_pca: 3            # < 3 điểm (42.40%) -> bỏ qua PCA, gắn thẳng Đỏ
-  red_max_density: 0.5          # pts / m^2 diện tích đáy w*l — chốt sau J1.1 (~P10 của tập >=3 pts)
-  yellow_max_density: 2.0       # pts / m^2 — chốt sau J1.1 (~P25 của tập >=3 pts)
-  min_pca_spread_ratio: 0.15    # lambda2 / lambda1 < 0.15 -> chỉ dính 1 cạnh, khó đoán yaw (TBD sau J1.2)
-  require_camera_visible: true  # Kiểm tra chéo chiếu 3D->2D bằng nuscenes-devkit
+  # Chấm theo mật độ diện tích + hình học L-shape chuẩn hóa (B2+E4+E5) + chiếu Camera 2D (B1+E6)
+  min_pts_for_pca: 3            # 1..2 điểm -> bỏ qua PCA, gắn thẳng Red
+  red_max_density: 0.5          # pts / m^2 diện tích đáy w*l
+  yellow_max_density: 2.0       # pts / m^2
+
+  # B2 + E4 + E5: L-shape check chuẩn hóa trong hệ cục bộ (chỉ áp dụng cho xe có phương hướng rõ)
+  l_shape_class_prefixes:
+    - "vehicle."
+  min_pca_spread_ratio: 0.15    # lambda2 / lambda1 trên tọa độ chuẩn hóa (x_local/l, y_local/w)
+  min_span_x: 0.35              # Độ phủ dọc chiều dài (P95-P05)/l >= 0.35
+  min_span_y: 0.35              # Độ phủ ngang bề rộng (P95-P05)/w >= 0.35
+  span_quantile_min_pts: 10     # Dùng P95-P05 khi n >= 10, ngược lại dùng max-min (E4)
+  span_q_low: 0.05
+  span_q_high: 0.95
+  bev_grid_nx: 4                # Lưới BEV cục bộ 4x2 (8 ô) chống tụ điểm giả L-shape (E5)
+  bev_grid_ny: 2
+  min_bev_grid_occ: 0.375       # Tối thiểu 3/8 ô có điểm (0.375)
+  min_z_span_ratio: 0.25        # B5-lite: z_span / h (theo dõi mức độ cụt chiều cao)
+
+  require_camera_visible: true  # Kiểm tra chéo chiếu 3D->2D có lọc occlusion
+
+  # D2-lite: Trọng số continuous risk_score trong [0, 1] (cao = càng khó)
+  risk_weights:
+    density: 0.45
+    geometry: 0.35
+    camera: 0.20
+
+motion:
+  # E11: Phân trạng thái chuyển động từ box_velocity (NaN -> Unknown_Velocity, không gán 0)
+  moving_speed_mps: 0.5         # > 0.5 m/s -> Moving; <= 0.5 m/s -> Static
 
 multisweep:
-  sweeps: [1, 3, 5]             # Số frame LiDAR gộp (có bù ego-pose)
+  sweeps: [1, 3, 5]             # Số frame LiDAR gộp (có bù ego-pose; hỗ trợ 2 chiều symmetric E2)
   min_distance_m: 1.0           # Bỏ điểm nhiễu quá sát cảm biến ego
 
+blind_test:
+  # A1 + A4 + A5 + E9: Thiết kế Blind Test chống bias, có nhóm Control & Warm-up/Sentinel
+  n_baseline_red: 30            # Baseline=Red, Pilot!=Red
+  n_pilot_red: 30               # Pilot=Red, Baseline!=Red
+  n_control: 20                 # Pilot!=Red (đo False Negative / Miss Rate - A4)
+  n_warmup: 5                   # 5 ca khởi động cho annotator (loại khỏi metric chính - E9)
+  n_sentinel: 5                 # 5 ca lặp bí mật đo Intra-annotator consistency (E9)
+  random_seed: 42
+  dist_bins_m: [0, 20, 40, 1000]
+  annotators: ["A", "B", "C"]
+
 demo:
-  roi_radius_m: 12.0            # Chỉ render point cloud quanh object để Plotly 3D mượt
+  roi_radius_m: 12.0            # Bán kính ROI quanh object (BEV & Plotly 3D)
   num_showcase_cases: 12        # Số ca khó tiêu biểu pre-extract vào app/demo_cases/

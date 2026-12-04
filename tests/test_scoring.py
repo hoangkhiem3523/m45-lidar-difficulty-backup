@@ -8,6 +8,7 @@ from src.scoring import (
     DATA_CONTRACT_COLUMNS,
     TIER_GREEN,
     TIER_RED,
+    TIER_UNOBSERVABLE,
     TIER_YELLOW,
     classify_baseline,
     classify_pilot,
@@ -29,7 +30,8 @@ class TestScoringRules(unittest.TestCase):
         }
 
     def test_baseline_thresholds(self) -> None:
-        self.assertEqual(classify_baseline(0, self.baseline_cfg), TIER_RED)
+        self.assertEqual(classify_baseline(0, self.baseline_cfg), TIER_UNOBSERVABLE)
+        self.assertEqual(classify_baseline(1, self.baseline_cfg), TIER_RED)
         self.assertEqual(classify_baseline(5, self.baseline_cfg), TIER_RED)
         self.assertEqual(classify_baseline(6, self.baseline_cfg), TIER_YELLOW)
         self.assertEqual(classify_baseline(15, self.baseline_cfg), TIER_YELLOW)
@@ -40,8 +42,18 @@ class TestScoringRules(unittest.TestCase):
         self.assertEqual(classify_baseline(3, custom), TIER_YELLOW)
         self.assertEqual(classify_baseline(5, custom), TIER_GREEN)
 
-    def test_pilot_forces_red_for_lt_min_pts_for_pca(self) -> None:
-        for n in (0, 1, 2):
+    def test_pilot_separates_unobservable_and_forces_red_for_lt_min_pts_for_pca(self) -> None:
+        tier0, reason0 = classify_pilot(
+            num_pts=0,
+            density=0.0,
+            pca_ratio=0.0,
+            cam_visible=True,
+            pilot_cfg=self.pilot_cfg,
+        )
+        self.assertEqual(tier0, TIER_UNOBSERVABLE)
+        self.assertIn("unobservable", reason0)
+
+        for n in (1, 2):
             tier, reason = classify_pilot(
                 num_pts=n,
                 density=10.0,  # even with high density on tiny object
